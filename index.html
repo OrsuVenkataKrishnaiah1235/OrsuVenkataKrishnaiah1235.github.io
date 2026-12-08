@@ -44,7 +44,7 @@
    TYPE   Space Grotesk display, Inter text, JetBrains Mono telemetry
    LAYOUT laptop: name and story left, globe right; phone: globe, name, story, stats */
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
-:root{--bg:#05070d;--ink:#eaf2ff;--soft:#c9d4e6;--mute:#9aa8bf;--dim:#7a89a3;--line:rgba(150,180,255,.12);--line-2:rgba(150,180,255,.22);--cyan:#38e1ff;--blue:#5b8cff;--orange:#ff7a45;--green:#3ee6a0;--grad:linear-gradient(110deg,#38e1ff 0%,#5b8cff 48%,#ff7a45 100%);--card:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));--r:22px;color-scheme:dark}
+:root{--bg:#05070d;--ink:#eaf2ff;--soft:#c9d4e6;--mute:#9aa8bf;--dim:#7a89a3;--line:rgba(150,180,255,.12);--line-2:rgba(150,180,255,.22);--cyan:#38e1ff;--blue:#5b8cff;--orange:#ff7a45;--green:#3ee6a0;--grad:linear-gradient(110deg,#38e1ff 0%,#5b8cff 48%,#ff7a45 100%);--card:linear-gradient(180deg,rgba(19,26,43,.9),rgba(9,13,24,.92));--r:22px;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -119,7 +119,7 @@ p{margin:0}
 .intro b{color:var(--soft);font-weight:600}
 .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
 .stats{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:560px}
-.stat{padding:16px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.stat{padding:16px 18px;border-radius:18px;background:linear-gradient(180deg,rgba(20,28,46,.9),rgba(10,15,28,.9));border:1px solid var(--line)}
 .stat b{display:block;font:700 clamp(28px,3vw,38px)/1 "Space Grotesk",sans-serif;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
 .stat>span{display:block;margin-top:8px;font-size:13.5px;line-height:1.35;color:var(--mute)}
 
@@ -132,7 +132,7 @@ p{margin:0}
 .chip-tr{top:3%;right:2%;color:var(--mute)}
 .hint{position:absolute;right:3%;bottom:20%;font-size:12px;color:var(--dim);letter-spacing:.05em;display:flex;align-items:center;gap:6px}
 .hint svg{width:15px;height:15px}
-.telemetry{position:absolute;left:3%;right:3%;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:16px;overflow:hidden;background:rgba(10,15,28,.66);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.telemetry{position:absolute;left:3%;right:3%;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:16px;overflow:hidden;background:rgba(10,15,28,.86);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .telemetry div{padding:11px 14px;border-left:1px solid var(--line)}
 .telemetry div:first-child{border-left:0}
 .telemetry span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -194,8 +194,12 @@ p{margin:0}
 .job.cur .dot{border-color:var(--orange);box-shadow:0 0 16px rgba(255,122,69,.9)}
 .job-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:flex-start}
 .job h3{font-size:clamp(22px,2.2vw,26px);font-weight:600}
-.co{margin-top:6px;font-weight:600;color:var(--soft)}
-.co span{color:var(--mute);font-weight:400}
+.co-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:14px;min-height:26px}
+.co-logo{display:block;height:24px;width:auto}
+.co-name{font:700 18px/1.1 "Space Grotesk",sans-serif;letter-spacing:.01em;color:#fff}
+.co-loc{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mute)}
+.co-loc::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--mute)}
+@media (max-width:480px){.co-row{flex-direction:column;align-items:flex-start;gap:6px}.co-loc::before{display:none}}
 .when{display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-size:13.5px;color:var(--mute)}
 .bul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:11px}
 .bul li{position:relative;padding-left:24px;color:var(--soft);font-size:15.5px;line-height:1.55}
@@ -317,7 +321,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 @media (max-width:920px){
   .hero{padding-top:36px}
   .hero-in{grid-template-columns:minmax(0,1fr)}
-  .globe-wrap{order:-1;max-width:540px}
+  .globe-wrap{max-width:540px;margin-top:8px}
   .exp{grid-template-columns:minmax(0,1fr)}
   .exp-side{position:static}
   .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -407,9 +411,9 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
   <div class="hero-in">
     <div class="hero-text">
       <a class="status" href="#experience"><span class="pulse"></span><span>Satellite Mission Operations Engineer at Digantara</span></a>
-      <h1 class="name"><span>Orsu Venkata</span><span class="grad-text">Krishnaiah</span></h1>
+      <h1 class="name"><span>Orsu Venkata</span> <span class="grad-text">Krishnaiah</span></h1>
       <p class="typer mono" aria-label="Spacecraft operations, LEOP, EM and FM testing, mission planning, telemetry and telecommand"><span class="pr" aria-hidden="true">&gt;</span><span id="typed" aria-hidden="true">Spacecraft operations</span><span class="caret" aria-hidden="true"></span></p>
-      <p class="intro">I'm Venkata Krishnaiah, a satellite mission operations engineer with <b>3+ years on LEO spacecraft</b>. At <b>Azista</b> I worked on in-orbit operations for over two years: health monitoring, command uplinks, telemetry analysis and 24/7 anomaly support. At <b>Digantara</b> I cover the full SCOT mission lifecycle, from CDR and <b>EM and FM testing</b> to <b>LEOP on SCOT-2</b>.</p>
+      <p class="intro">I'm Venkata Krishnaiah, a satellite mission operations engineer in Bengaluru with <b>3+ years on LEO spacecraft</b>. At <b>Azista</b> I worked on in-orbit operations for over two years: health monitoring, command uplinks, telemetry and 24/7 anomaly support. At <b>Digantara</b> I cover the full SCOT lifecycle, from CDR and <b>EM and FM testing</b> to <b>LEOP on SCOT-2</b>.</p>
       <div class="cta">
         <a class="btn btn-grad" href="ORSU_Venkata_Krishnaiah_Resume.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download résumé</a>
         <a class="btn" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Get in touch</a>
@@ -482,7 +486,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
       <article class="job card spot cur reveal">
         <span class="dot"></span>
         <div class="job-top">
-          <div><h3>Satellite Operations Engineer</h3><p class="co">Digantara <span>Bengaluru</span></p></div>
+          <div><div class="co-row"><img class="co-logo" src="images/digantara-logo.webp" alt="Digantara" width="148" height="24" loading="lazy" decoding="async"><span class="co-loc">Bengaluru, India</span></div><h3>Satellite Operations Engineer</h3></div>
           <div class="when mono"><span class="tag live"><span class="pulse o"></span>Current</span>Jan 2026 – Present</div>
         </div>
         <ul class="bul">
@@ -501,7 +505,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
       <article class="job card spot reveal">
         <span class="dot"></span>
         <div class="job-top">
-          <div><h3>Satellite Operations Engineer</h3><p class="co">Azista Industries Pvt. Ltd. <span>Hyderabad</span></p></div>
+          <div><div class="co-row"><span class="co-name">Azista Industries Pvt. Ltd.</span><span class="co-loc">Hyderabad, India</span></div><h3>Satellite Operations Engineer</h3></div>
           <div class="when mono">Sep 2023 – Dec 2025</div>
         </div>
         <ul class="bul">
@@ -1083,7 +1087,8 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
       if (!still) last = ts;
       const sy = scrollY, maxS = Math.max(0, document.documentElement.scrollHeight - H);
       // the ground shows at the top and the end of the page; where the hero stacks (phones, tablets) it fills the first screen, so only at the end
-      const off = Math.max(0, Math.min(W <= 920 ? Infinity : sy, maxS - sy) - H * .3) * .55;
+      // at the end of the page the ground scrolls in with the footer, so it never sits behind the contact card
+      const offTop = W <= 920 ? Infinity : Math.max(0, sy - H * .3) * .55, off = Math.min(offTop, Math.max(0, maxS - sy));
       const B0 = H - 170 * S * .34, B = B0 + off, L = 66 * S;
       const padX = Math.max(small ? 14 : 26, W * .03) + 14 * S, towerX = padX + 12 * S;
       // the launch complex stays in the bottom-left corner for the whole page, on every screen size
@@ -1102,7 +1107,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
       const s0 = sats[0];
       g.setLineDash([2, 6]); g.strokeStyle = 'rgba(150,200,255,.10)'; g.lineWidth = 1;
       g.beginPath(); g.moveTo(s0.a[0] * W, s0.a[1] * H); g.quadraticCurveTo(s0.c[0] * W, s0.c[1] * H, s0.b[0] * W, s0.b[1] * H); g.stroke(); g.setLineDash([]);
-      sats.forEach((st, i) => { g.globalAlpha = .9; drawSat(sp[i], st.s, st.foil, time, st.ph); });
+      sats.forEach((st, i) => { g.globalAlpha = small ? .75 : .9; drawSat(sp[i], st.s, st.foil, time, st.ph); });
       g.globalAlpha = 1;
 
       if (!RM) {
@@ -1402,6 +1407,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
     const nav = document.querySelector('.nav-in'), btn = document.querySelector('.menu');
     btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); });
     links.forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }));
+    addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); } });
     const bar = document.querySelector('.progress span'); let queued = false;
     const upd = () => { const h = document.documentElement, m = h.scrollHeight - h.clientHeight; bar.style.transform = 'scaleX(' + (m > 0 ? h.scrollTop / m : 0).toFixed(4) + ')'; queued = false; };
     addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(upd); } }, { passive: true });
