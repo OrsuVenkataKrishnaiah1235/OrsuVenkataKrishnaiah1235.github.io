@@ -306,7 +306,7 @@ p{margin:0}
 .acts{margin-top:30px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .toast{position:fixed;left:50%;bottom:28px;z-index:80;display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;background:rgba(10,15,28,.92);border:1px solid rgba(62,230,160,.4);color:#c4f7e0;font-size:14.5px;font-weight:500;transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .35s}
 .toast.show{transform:translate(-50%,0);opacity:1}
-footer{padding:34px max(5vw,16px) clamp(112px,13.4vw,165px);border-top:1px solid var(--line)}
+footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid var(--line)}
 .foot{width:min(1240px,100%);margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 28px;font-size:14px;color:var(--mute)}
 .foot .sky{display:flex;align-items:center;gap:10px;font:600 16px/1 "Space Grotesk",sans-serif;color:var(--ink)}
 .foot .sky svg{width:26px;height:26px}
@@ -895,9 +895,22 @@ footer{padding:34px max(5vw,16px) clamp(112px,13.4vw,165px);border-top:1px solid
       if ((time * .9) % 1 < .5) { g.fillStyle = 'rgba(255,80,80,.35)'; g.beginPath(); g.arc(tx + w / 2, B - h - 3 * S, 5, 0, TAU); g.fill(); g.fillStyle = '#ff5a5a'; g.beginPath(); g.arc(tx + w / 2, B - h - 3 * S, 1.8, 0, TAU); g.fill(); }
     }
 
+    function drawMound(padX, PB) {
+      // the launch complex hill that stays in the corner while the rest of the ground scrolls away
+      const x1 = padX + 110 * S;
+      const glow = g.createRadialGradient(padX, PB, 0, padX, PB, 130 * S); glow.addColorStop(0, 'rgba(60,140,255,.12)'); glow.addColorStop(1, 'rgba(60,140,255,0)');
+      g.fillStyle = glow; g.fillRect(padX - 130 * S, PB - 130 * S, 260 * S, 260 * S);
+      g.fillStyle = '#0a1226'; g.beginPath(); g.moveTo(-10, H + 10); g.lineTo(-10, PB - 18 * S);
+      g.quadraticCurveTo(padX + 50 * S, PB - 42 * S, x1 + 40 * S, H + 10); g.closePath(); g.fill();
+      const top = () => { g.moveTo(-10, PB + 1.5 * S); g.lineTo(padX + 46 * S, PB + 1.5 * S); g.quadraticCurveTo(x1 - 8 * S, PB + 3 * S, x1, H + 10); };
+      g.fillStyle = '#050913'; g.beginPath(); top(); g.lineTo(-10, H + 10); g.closePath(); g.fill();
+      g.strokeStyle = 'rgba(120,180,255,.16)'; g.lineWidth = 1; g.beginPath(); top(); g.stroke();
+    }
+
     function drawMCC(cx, B, time) {
-      const w = 170 * S, h = 56 * S, x0 = cx - w / 2, y0 = B - h;
-      g.fillStyle = '#0d172c'; g.fillRect(x0 + w, y0 + h * .35, w * .26, h * .65); g.fillRect(x0 - w * .2, y0 + h * .45, w * .2, h * .55);
+      // mission control: office floors on top, and a glass control room where an operator watches the subsystem screens
+      const w = 232 * S, h = 88 * S, x0 = cx - w / 2, y0 = B - h;
+      g.fillStyle = '#0d172c'; g.fillRect(x0 + w, y0 + h * .42, w * .2, h * .58); g.fillRect(x0 - w * .16, y0 + h * .5, w * .16, h * .5);
       const bg = g.createLinearGradient(0, y0, 0, B); bg.addColorStop(0, '#17233d'); bg.addColorStop(1, '#0a1222');
       g.fillStyle = bg; g.fillRect(x0, y0, w, h);
       g.fillStyle = '#22304f'; g.fillRect(x0 - 5 * S, y0 - 4 * S, w + 10 * S, 4 * S);
@@ -905,19 +918,83 @@ footer{padding:34px max(5vw,16px) clamp(112px,13.4vw,165px);border-top:1px solid
       for (let r = 0; r < 2; r++) for (let c = 0; c < cols; c++) {
         const wi = wins[r * cols + c], on = RM ? wi.on > .35 : ((time / wi.per + wi.ph) % 1) < .45 + .5 * wi.on;
         g.fillStyle = on ? wi.c : 'rgba(40,60,95,.6)';
-        g.fillRect(x0 + 8 * S + c * cw + 1.5 * S, y0 + 7 * S + r * 11 * S, cw - 3 * S, 6 * S);
+        g.fillRect(x0 + 8 * S + c * cw + 1.5 * S, y0 + 6 * S + r * 9 * S, cw - 3 * S, 5 * S);
       }
-      const gx = x0 + 8 * S, gy = y0 + 31 * S, gw = w - 16 * S, gh = h - 35 * S;
-      g.fillStyle = 'rgba(56,225,255,.08)'; g.fillRect(gx, gy, gw, gh);
-      g.strokeStyle = 'rgba(56,225,255,.4)'; g.lineWidth = 1; g.strokeRect(gx, gy, gw, gh);
-      const sw = gw / 4, cols4 = ['#3ee6a0', '#38e1ff', '#ffcf6b', '#ff7a45'];
-      for (let i = 0; i < 4; i++) {
-        const sx = gx + i * sw + 3 * S, sw2 = sw - 6 * S, sh = gh - 6 * S, top = gy + 3 * S;
-        g.fillStyle = 'rgba(5,12,24,.92)'; g.fillRect(sx, top, sw2, sh);
-        g.strokeStyle = cols4[i]; g.beginPath();
-        for (let k = 0; k <= 10; k++) { const px = sx + 1 + k * (sw2 - 2) / 10, py = top + sh / 2 + Math.sin(k * .9 + time * (1.5 + i * .4) + i) * sh * .32; k ? g.lineTo(px, py) : g.moveTo(px, py); }
-        g.stroke();
+      const gx = x0 + 8 * S, gy = y0 + 25 * S, gw = w - 16 * S, gh = h - 28 * S;
+      const rg = g.createLinearGradient(0, gy, 0, gy + gh); rg.addColorStop(0, '#081326'); rg.addColorStop(1, '#040912');
+      g.fillStyle = rg; g.fillRect(gx, gy, gw, gh);
+
+      // the subsystem video wall
+      const subs = [['EPS', '#3ee6a0'], ['ADCS', '#38e1ff'], ['TT&C', '#7aa2ff'], ['OBC', '#ffcf6b'], ['TCS', '#ff8a5c']];
+      const gap = 3 * S, pw = (gw - 8 * S - gap * 4) / 5, ph = 25 * S, py = gy + 4 * S;
+      const fs = Math.max(6, Math.round(6.5 * S + 1.5));
+      g.save(); g.font = '600 ' + fs + 'px "JetBrains Mono", Consolas, monospace'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.lineWidth = 1;
+      for (let i = 0; i < 5; i++) {
+        const name = subs[i][0], col = subs[i][1], px = gx + 4 * S + i * (pw + gap);
+        g.fillStyle = 'rgba(10,22,42,.96)'; g.fillRect(px, py, pw, ph);
+        g.globalAlpha = .6; g.strokeStyle = col; g.strokeRect(px + .5, py + .5, pw - 1, ph - 1); g.globalAlpha = 1;
+        g.fillStyle = col; g.fillText(name, px + 3 * S, py + 2 * S + fs * .85);
+        const warn = i === 4 && !RM && Math.sin(time * .45) > .82;
+        g.fillStyle = warn ? '#ffb020' : '#3ee6a0'; g.beginPath(); g.arc(px + pw - 4 * S, py + 4.5 * S, 1.7 * S, 0, TAU); g.fill();
+        const vx = px + 3 * S, vy = py + 12 * S, vw = pw - 6 * S, vh = ph - 15 * S;
+        g.strokeStyle = col; g.fillStyle = col;
+        if (i === 0) {            // EPS: battery state of charge
+          const lv = .62 + .3 * Math.sin(time * .3);
+          g.strokeRect(vx + .5, vy + .5, vw * .8, vh - 1); g.fillRect(vx + vw * .8 + .5, vy + vh * .3, 2 * S, vh * .4);
+          g.globalAlpha = .85; g.fillRect(vx + 2, vy + 2, Math.max(0, (vw * .8 - 3) * lv), vh - 4); g.globalAlpha = 1;
+        } else if (i === 2) {     // TT&C: link strength
+          const lit = 3 + Math.round(2 * (.5 + .5 * Math.sin(time * 1.3)));
+          for (let k = 0; k < 5; k++) { const bh = vh * (k + 1) / 5; g.globalAlpha = k < lit ? 1 : .22; g.fillRect(vx + k * vw / 5 + .5, vy + vh - bh, vw / 5 - 1.5, bh); }
+          g.globalAlpha = 1;
+        } else if (i === 3) {     // OBC: task activity
+          for (let r = 0; r < 2; r++) for (let c = 0; c < 6; c++) { const on = RM ? (r + c) % 3 : Math.sin(time * 2.3 + r * 3.1 + c * 1.7) > -.2; g.globalAlpha = on ? .9 : .2; g.fillRect(vx + c * vw / 6 + .5, vy + r * vh / 2 + .5, vw / 6 - 1.5, vh / 2 - 1.5); }
+          g.globalAlpha = 1;
+        } else {                  // ADCS attitude and TCS temperatures: live traces
+          const n = i === 1 ? 2 : 1;
+          for (let k = 0; k < n; k++) {
+            g.globalAlpha = k ? .5 : 1; g.beginPath();
+            for (let s = 0; s <= 12; s++) { const xx = vx + s * vw / 12, yy = vy + vh / 2 + Math.sin(s * .8 + time * (i === 1 ? 1.6 : .7) + k * 1.7) * vh * .38; s ? g.lineTo(xx, yy) : g.moveTo(xx, yy); }
+            g.stroke();
+          }
+          g.globalAlpha = 1;
+        }
       }
+      g.restore();
+
+      // console desk with small monitors
+      const dy = gy + 41 * S, mons = ['#38e1ff', '#3ee6a0', '#ffcf6b', '#38e1ff'];
+      for (let k = 0; k < 4; k++) {
+        const mw = 15 * S, mh = 8 * S, mx = gx + 12 * S + k * (gw - 24 * S) / 4 + ((gw - 24 * S) / 4 - mw) / 2;
+        g.fillStyle = '#0f1a30'; g.fillRect(mx - 1, dy - mh - 1, mw + 2, mh + 2);
+        g.globalAlpha = .4 + .15 * Math.sin(time * 1.1 + k); g.fillStyle = mons[k]; g.fillRect(mx, dy - mh, mw, mh); g.globalAlpha = 1;
+      }
+      g.fillStyle = '#1b2846'; g.fillRect(gx + 6 * S, dy, gw - 12 * S, 3 * S);
+      g.fillStyle = '#0d1629'; g.fillRect(gx + 10 * S, dy + 3 * S, gw - 20 * S, gy + gh - dy - 3 * S);
+
+      // the operator, seen from behind, watching the wall; the head moves between screens
+      const ox = gx + gw * .43, hy = dy - 3 * S, look = RM ? 0 : Math.sin(time * .35) * 2.4 * S, end = gy + gh, hr = 5.6 * S;
+      const lg = g.createRadialGradient(ox, hy - 8 * S, 0, ox, hy - 8 * S, 34 * S); lg.addColorStop(0, 'rgba(56,225,255,.26)'); lg.addColorStop(1, 'rgba(56,225,255,0)');
+      g.fillStyle = lg; g.fillRect(ox - 34 * S, hy - 42 * S, 68 * S, 68 * S);
+      g.fillStyle = '#0b1324';
+      g.beginPath(); g.moveTo(ox - 10 * S, end); g.lineTo(ox - 9 * S, dy + 8 * S); g.quadraticCurveTo(ox, dy + 5 * S, ox + 9 * S, dy + 8 * S); g.lineTo(ox + 10 * S, end); g.closePath(); g.fill();
+      const body = () => { g.beginPath(); g.moveTo(ox - 12 * S, end); g.lineTo(ox - 12 * S, hy + 11 * S); g.quadraticCurveTo(ox - 11.5 * S, hy + 5 * S, ox - 4 * S, hy + 4.5 * S); g.lineTo(ox + 4 * S, hy + 4.5 * S); g.quadraticCurveTo(ox + 11.5 * S, hy + 5 * S, ox + 12 * S, hy + 11 * S); g.lineTo(ox + 12 * S, end); };
+      const shirt = g.createLinearGradient(0, hy, 0, end); shirt.addColorStop(0, '#2c3d63'); shirt.addColorStop(1, '#18223b');
+      g.fillStyle = shirt; body(); g.closePath(); g.fill();
+      g.strokeStyle = 'rgba(120,235,255,.75)'; g.lineWidth = 1.2; body(); g.stroke();
+      const tap = RM ? 0 : Math.max(0, Math.sin(time * 2.1)) * 1.6 * S;
+      g.strokeStyle = '#2a3a5e'; g.lineWidth = 3.6 * S; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(ox + 9 * S, hy + 9 * S); g.lineTo(ox + 18 * S, dy + 1 * S - tap); g.stroke(); g.lineCap = 'butt';
+      g.fillStyle = '#2b3858'; g.beginPath(); g.arc(ox + look, hy - S, hr, 0, TAU); g.fill();
+      g.fillStyle = '#141c30'; g.beginPath(); g.arc(ox + look, hy - S, hr, Math.PI, TAU); g.fill();
+      g.strokeStyle = 'rgba(120,235,255,.8)'; g.lineWidth = 1.2; g.beginPath(); g.arc(ox + look, hy - S, hr, Math.PI * 1.08, Math.PI * 1.92); g.stroke();
+      g.strokeStyle = '#7f93bd'; g.lineWidth = 1.4 * S; g.beginPath(); g.arc(ox + look, hy - S, hr + 1.1 * S, Math.PI * 1.04, Math.PI * 1.96); g.stroke();
+      g.fillStyle = '#7f93bd'; g.fillRect(ox + look - hr - 2.3 * S, hy - 3 * S, 2.4 * S, 4.4 * S); g.fillRect(ox + look + hr - .1 * S, hy - 3 * S, 2.4 * S, 4.4 * S);
+      g.strokeStyle = '#7f93bd'; g.lineWidth = 1; g.beginPath(); g.moveTo(ox + look + hr + 1.2 * S, hy + 1.2 * S); g.quadraticCurveTo(ox + look + hr + 2 * S, hy + 4.5 * S, ox + look + 2 * S, hy + 5 * S); g.stroke();
+      g.fillStyle = '#3ee6a0'; g.beginPath(); g.arc(ox + look + hr + 1.2 * S, hy - .8 * S, .9 * S, 0, TAU); g.fill();
+
+      // glass: a soft reflection and the frame
+      g.fillStyle = 'rgba(160,210,255,.045)'; g.beginPath(); g.moveTo(gx + gw * .7, gy); g.lineTo(gx + gw * .78, gy); g.lineTo(gx + gw * .68, gy + gh); g.lineTo(gx + gw * .6, gy + gh); g.closePath(); g.fill();
+      g.strokeStyle = 'rgba(56,225,255,.45)'; g.lineWidth = 1; g.strokeRect(gx, gy, gw, gh);
       g.strokeStyle = 'rgba(150,170,210,.7)'; g.beginPath(); g.moveTo(x0 + w * .86, y0 - 4 * S); g.lineTo(x0 + w * .86, y0 - 28 * S); g.moveTo(x0 + w * .86 - 5 * S, y0 - 20 * S); g.lineTo(x0 + w * .86 + 5 * S, y0 - 20 * S); g.stroke();
       if (((time * .7) % 1) < .45) { g.fillStyle = 'rgba(255,80,80,.35)'; g.beginPath(); g.arc(x0 + w * .86, y0 - 29 * S, 5, 0, TAU); g.fill(); g.fillStyle = '#ff5a5a'; g.beginPath(); g.arc(x0 + w * .86, y0 - 29 * S, 1.8, 0, TAU); g.fill(); }
       g.save(); g.font = '700 ' + Math.round(10 * S + 4) + 'px "JetBrains Mono", Consolas, monospace'; g.textAlign = 'center';
@@ -1007,9 +1084,11 @@ footer{padding:34px max(5vw,16px) clamp(112px,13.4vw,165px);border-top:1px solid
       const sy = scrollY, maxS = Math.max(0, document.documentElement.scrollHeight - H);
       // the ground shows at the top and the end of the page; where the hero stacks (phones, tablets) it fills the first screen, so only at the end
       const off = Math.max(0, Math.min(W <= 920 ? Infinity : sy, maxS - sy) - H * .3) * .55;
-      const B = H - 170 * S * .34 + off, L = 66 * S;
+      const B0 = H - 170 * S * .34, B = B0 + off, L = 66 * S;
       const padX = Math.max(26, W * .03) + 14 * S, towerX = padX + 12 * S;
-      const padY = Math.min(B, H + L + 24);
+      // on desktop the launch complex stays in the bottom-left corner for the whole page; on phones and tablets it rides with the ground
+      const pin = W > 920, PB = pin ? B0 : B;
+      const padY = Math.min(PB, H + L + 24);
       const groundVis = B - 150 * S < H;
       // smoke and the falling stage move with the launch pad, like the rocket does
       const dP = padPrev === null ? 0 : padY - padPrev; padPrev = padY;
@@ -1048,9 +1127,6 @@ footer{padding:34px max(5vw,16px) clamp(112px,13.4vw,165px);border-top:1px solid
         g.fillStyle = '#0a1226'; g.beginPath(); g.moveTo(0, bottom);
         for (let X = 0; X <= W + 24; X += 24) g.lineTo(X, B - 22 * S - 13 * S * Math.sin(X / 190 + 1.3) - 7 * S * Math.sin(X / 67 + .4));
         g.lineTo(W + 24, bottom); g.closePath(); g.fill();
-        cone(padX - 28 * S, B, padX, B - 90 * S, .22);
-        cone(towerX + 30 * S, B, padX + 4 * S, B - 100 * S, .2);
-        drawTower(towerX, B, padX, time);
         drawMCC(W * .52, B, time);
         const d1x = W * .885, d2x = W * .955, z1 = S, z2 = .72 * S;
         const aim = (dx, sz, p) => { const fy = B - 26 * sz, vis = p.y < B - 60 * S && p.x > -20 && p.x < W + 20; let t = vis ? Math.atan2(p.y - fy, p.x - dx) : -Math.PI / 2; t = Math.max(-Math.PI + .2, Math.min(-.2, t)); return { t, vis }; };
@@ -1067,6 +1143,13 @@ footer{padding:34px max(5vw,16px) clamp(112px,13.4vw,165px);border-top:1px solid
         g.strokeStyle = 'rgba(120,180,255,.14)'; g.lineWidth = 1; g.beginPath();
         for (let X = 0; X <= W + 30; X += 30) { const y = B + 1.5 * S + 2 * S * Math.sin(X / 110); X ? g.lineTo(X, y) : g.moveTo(X, y); }
         g.stroke();
+      }
+
+      if (pin || groundVis) {
+        if (pin && B > B0 + 1) drawMound(padX, PB);
+        cone(padX - 28 * S, PB, padX, PB - 90 * S, .22);
+        cone(towerX + 30 * S, PB, padX + 4 * S, PB - 100 * S, .2);
+        drawTower(towerX, PB, padX, time);
       }
 
       drawParts();
