@@ -27,6 +27,7 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Orsu Venkata Krishnaiah",
+  "url": "https://orsuvenkatakrishnaiah1235.github.io/",
   "jobTitle": "Satellite Operations Engineer",
   "worksFor": {"@type": "Organization", "name": "Digantara"},
   "address": {"@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN"},
@@ -54,6 +55,9 @@ h1,h2,h3{margin:0;font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.
 p{margin:0}
 .mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+.skip{position:fixed;left:16px;top:-80px;z-index:100;padding:12px 18px;border-radius:12px;background:#0b1222;border:1px solid var(--cyan);color:var(--ink);font-weight:600;text-decoration:none;transition:top .2s}
+.skip:focus{top:16px}
+main:focus{outline:none}
 ::selection{background:rgba(56,225,255,.3)}
 
 #stars{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
@@ -276,7 +280,7 @@ p{margin:0}
 .more:hover svg{transform:translate(3px,-3px)}
 .sub-h{margin:72px 0 22px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px}
 .sub-h h3{font-size:clamp(24px,2.6vw,32px);font-weight:600}
-.sub-h a{color:var(--cyan);font-weight:600;text-decoration:none;font-size:15px}
+.sub-h a{color:var(--cyan);font-weight:600;text-decoration:none;font-size:15px;display:inline-block;padding:10px 0;margin:-10px 0}
 .repos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .repo{display:flex;flex-direction:column;gap:8px;padding:20px 22px;text-decoration:none;transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s}
 .repo:hover{transform:translateY(-4px);border-color:rgba(56,225,255,.38)}
@@ -306,7 +310,7 @@ p{margin:0}
 .contact-card h2{margin-top:18px;font-size:clamp(36px,5.4vw,72px);font-weight:700;line-height:1;letter-spacing:-.04em}
 .contact-card .lede{margin:20px auto 0}
 .mailrow{margin:34px auto 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
-.mail{font:600 clamp(15px,4.2vw,30px)/1.25 "Space Grotesk",sans-serif;text-decoration:none;overflow-wrap:anywhere;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mail{display:inline-block;padding:10px 0;margin:-10px 0;font:600 clamp(15px,4.2vw,30px)/1.25 "Space Grotesk",sans-serif;text-decoration:none;overflow-wrap:anywhere;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .acts{margin-top:30px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .toast{position:fixed;left:50%;bottom:28px;z-index:80;display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;background:rgba(10,15,28,.92);border:1px solid rgba(62,230,160,.4);color:#c4f7e0;font-size:14.5px;font-weight:500;transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .35s}
 .toast.show{transform:translate(-50%,0);opacity:1}
@@ -314,7 +318,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 .foot{width:min(1240px,100%);margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 28px;font-size:14px;color:var(--mute)}
 .foot .sky{display:flex;align-items:center;gap:10px;font:600 16px/1 "Space Grotesk",sans-serif;color:var(--ink)}
 .foot .sky svg{width:26px;height:26px}
-.foot a{color:var(--mute);text-decoration:none}
+.foot a{color:var(--mute);text-decoration:none;display:inline-block;padding:12px 0;margin:-12px 0}
 .foot a:hover{color:var(--ink)}
 
 @media (max-width:1100px){.track{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.rail{display:none}}
@@ -387,6 +391,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 <div class="cursor-glow" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><span></span></div>
 
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <nav class="nav-in" aria-label="Main">
     <a class="logo" href="#top" aria-label="Orsu Venkata Krishnaiah, back to top">
@@ -404,7 +409,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
   </nav>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <div class="ticker" aria-hidden="true"><div class="tk-track"><span style="--c:#38e1ff">Critical Design Review</span><span style="--c:#5b8cff">CONOPS</span><span style="--c:#a78bfa">Flatsat testing</span><span style="--c:#3ee6a0">EM testing</span><span style="--c:#ff7a45">FM testing</span><span style="--c:#ffcf6b">Pre-launch readiness</span><span style="--c:#f472b6">LEOP: SCOT-2</span><span style="--c:#3ee6a0">Routine operations</span><span style="--c:#38e1ff">SOO preparation</span><span style="--c:#5b8cff">Command uplink planning</span><span style="--c:#ffcf6b">Telemetry analysis</span><span style="--c:#ff7a45">Anomaly resolution</span><span style="--c:#f472b6">24/7 ground ops</span><span style="--c:#a78bfa">STK</span><span style="--c:#38e1ff">GMAT</span><span style="--c:#3ee6a0">Gpredict</span><span style="--c:#5b8cff">CCSDS TM/TC</span><span style="--c:#cbd5e1">SLE protocols</span><span style="--c:#f472b6">UHF / S / X-band</span><span style="--c:#ffcf6b">Python</span><span style="--c:#94a3b8">C</span><span style="--c:#ff7a45">GitLab</span><span style="--c:#e2e8f0">Linux</span><span style="--c:#a78bfa">I2C · SPI · UART</span><span style="--c:#38e1ff">Verilog</span></div></div>
 
 <section class="hero" id="top">
@@ -653,7 +658,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
               <li>Designed a dynamic CMOS circuit that detects even parity in binary inputs, written in Verilog HDL.</li>
               <li>Simulated and verified in DSCH and Microwind, with low power and a reduced transistor count.</li>
             </ul>
-            <a class="more" href="https://lnkd.in/gFnsmpJU" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="more" href="https://github.com/OrsuVenkataKrishnaiah1235/Btech_Projects/tree/main/Implementation%20of%20even%20parity%20Generator%20Using%20Nora%20Dynamic%20Cmos%20Technology" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
           </div>
         </article>
       </div>
@@ -677,7 +682,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
               <li>Designed a router with FIFO buffers, an FSM, registers and synchronizers that routes one input to three outputs.</li>
               <li>Simulated and verified in Questasim and synthesized with Xilinx ISE.</li>
             </ul>
-            <a class="more" href="https://lnkd.in/ghEYU92S" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="more" href="https://github.com/OrsuVenkataKrishnaiah1235/Router1-3-using-verilog" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
           </div>
         </article>
       </div>
@@ -698,7 +703,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
               <li>Built an embedded system that adjusts cooling fan speed from real-time temperature sensor input.</li>
               <li>Programmed in C with PWM motor control, simulated in Proteus and deployed via Arduino IDE.</li>
             </ul>
-            <a class="more" href="https://lnkd.in/gWJMbD4g" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="more" href="https://github.com/OrsuVenkataKrishnaiah1235/Btech_Projects/tree/main/Implementation%20of%20temperature%20based%2012vDc%20Fan%20Speed%20Controller%20using%20Arduino%20Microcontroller" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
           </div>
         </article>
       </div>
@@ -765,7 +770,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 <footer>
   <div class="foot">
     <span class="sky"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#0b1222" stroke="rgba(150,180,255,.25)"/><circle cx="32" cy="32" r="10" fill="url(#lg)"/><ellipse cx="32" cy="32" rx="23" ry="8.5" fill="none" stroke="url(#lg)" stroke-width="3" transform="rotate(-28 32 32)"/><circle cx="51.5" cy="21.5" r="4.5" fill="#ff7a45"/></svg>Clear skies ahead.</span>
-    <span>© 2026 Orsu Venkata Krishnaiah, Bengaluru</span>
+    <span>© <span id="yr">2026</span> Orsu Venkata Krishnaiah, Bengaluru</span>
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>
@@ -1393,6 +1398,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
     const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
     els.forEach(e => io.observe(e));
   });
+  safe('year', () => { document.getElementById('yr').textContent = new Date().getFullYear(); });
   safe('count', () => {
     if (RM) return;
     const run = el => { const to = +el.dataset.count, t0 = performance.now(); const step = t => { const q = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - q, 3))); if (q < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
