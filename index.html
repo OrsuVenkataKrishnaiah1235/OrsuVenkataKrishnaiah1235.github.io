@@ -1085,10 +1085,9 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
       // the ground shows at the top and the end of the page; where the hero stacks (phones, tablets) it fills the first screen, so only at the end
       const off = Math.max(0, Math.min(W <= 920 ? Infinity : sy, maxS - sy) - H * .3) * .55;
       const B0 = H - 170 * S * .34, B = B0 + off, L = 66 * S;
-      const padX = Math.max(26, W * .03) + 14 * S, towerX = padX + 12 * S;
-      // on desktop the launch complex stays in the bottom-left corner for the whole page; on phones and tablets it rides with the ground
-      const pin = W > 920, PB = pin ? B0 : B;
-      const padY = Math.min(PB, H + L + 24);
+      const padX = Math.max(small ? 14 : 26, W * .03) + 14 * S, towerX = padX + 12 * S;
+      // the launch complex stays in the bottom-left corner for the whole page, on every screen size
+      const PB = B0, padY = PB;
       const groundVis = B - 150 * S < H;
       // smoke and the falling stage move with the launch pad, like the rocket does
       const dP = padPrev === null ? 0 : padY - padPrev; padPrev = padY;
@@ -1145,12 +1144,10 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
         g.stroke();
       }
 
-      if (pin || groundVis) {
-        if (pin && B > B0 + 1) drawMound(padX, PB);
-        cone(padX - 28 * S, PB, padX, PB - 90 * S, .22);
-        cone(towerX + 30 * S, PB, padX + 4 * S, PB - 100 * S, .2);
-        drawTower(towerX, PB, padX, time);
-      }
+      if (B > B0 + 1) drawMound(padX, PB);
+      cone(padX - 28 * S, PB, padX, PB - 90 * S, .22);
+      cone(towerX + 30 * S, PB, padX + 4 * S, PB - 100 * S, .2);
+      drawTower(towerX, PB, padX, time);
 
       drawParts();
       if (debris) drawRocket(debris.x, debris.y, debris.th, L, 'lower', 0, Math.max(0, 1 - debris.age / 4));
