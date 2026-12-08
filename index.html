@@ -152,6 +152,15 @@ main:focus{outline:none}
 .sec-head{max-width:780px;margin-bottom:clamp(40px,6vw,72px)}
 .kicker{display:inline-flex;align-items:center;gap:12px;font:500 13px/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
 .kicker::before{content:"";width:30px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan))}
+.kicker.roll{gap:10px;padding:9px 6px 9px 14px;border-radius:999px;border:1px solid rgba(56,225,255,.35);background:rgba(56,225,255,.06);box-shadow:0 0 26px -10px rgba(56,225,255,.7)}
+.kicker.roll::before{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);flex:none}
+.kr-win{display:block;width:min(236px,60vw);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.kr-track{display:flex;width:max-content}
+.js .kr-track{animation:slide 10s linear infinite}
+.kicker.roll:hover .kr-track{animation-play-state:paused}
+.kr-track span{display:inline-flex;align-items:center;gap:14px;padding-right:14px;white-space:nowrap}
+.kr-track span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--orange);box-shadow:0 0 8px var(--orange)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .sec-head h2{margin-top:18px;font-size:clamp(36px,5vw,64px);font-weight:700;line-height:1.02;letter-spacing:-.035em}
 .lede{margin-top:18px;max-width:62ch;color:var(--mute);font-size:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
@@ -381,6 +390,10 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
   .js .art [pathLength]{stroke-dashoffset:0}
   .js .art .f,.js .art .fr{opacity:1}
   .rail i{transform:scaleX(1)}
+  .kr-win{width:auto;-webkit-mask-image:none;mask-image:none}
+  .kr-track span+span{display:none}
+  .kr-track span{padding-right:8px}
+  .kr-track span::after{display:none}
   html{scroll-behavior:auto}
 }
 </style>
@@ -453,7 +466,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 <section class="section" id="missions">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker">Mission lifecycle</span>
+      <span class="kicker roll"><span class="sr-only">Mission lifecycle</span><span class="kr-win" aria-hidden="true"><span class="kr-track"><span>Mission lifecycle</span><span>Mission lifecycle</span></span></span></span>
       <h2>From design review <span class="grad-text">to orbit</span></h2>
       <p class="lede">Six phases of a spacecraft's life that I have worked in: in-orbit operations at Azista since 2023, then the whole SCOT lifecycle at Digantara, from the Critical Design Review to LEOP and daily passes.</p>
     </div>
@@ -1435,7 +1448,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
   });
 
   /* marquee rows loop seamlessly */
-  safe('marquee', () => { document.querySelectorAll('.mrow,.tk-track,.ls-track').forEach(r => { r.innerHTML += r.innerHTML; }); });
+  safe('marquee', () => { document.querySelectorAll('.mrow,.tk-track,.ls-track,.kr-track').forEach(r => { r.innerHTML += r.innerHTML; }); });
 
   /* copy email */
   safe('copy', () => {
