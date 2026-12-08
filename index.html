@@ -66,6 +66,13 @@ p{margin:0}
 .nav-in{pointer-events:auto;position:relative;display:flex;align-items:center;gap:6px;width:min(1180px,100%);padding:7px 7px 7px 14px;border-radius:999px;background:rgba(10,15,28,.62);border:1px solid var(--line);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 10px 40px -12px rgba(0,0,0,.6)}
 .logo{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;font:600 17px/1 "Space Grotesk",sans-serif;letter-spacing:-.01em;white-space:nowrap}
 .logo svg{width:30px;height:30px}
+.logo-t{display:flex;flex-direction:column;gap:5px;min-width:0}
+.logo-sub{display:block;width:0;min-width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.ls-track{display:flex;width:max-content}
+.js .ls-track{animation:slide 14s linear infinite}
+.logo:hover .ls-track{animation-play-state:paused}
+.ls-track span{display:inline-flex;align-items:center;gap:14px;padding-right:14px;font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.03em;color:#9eeaff;white-space:nowrap}
+.ls-track span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--orange);box-shadow:0 0 8px var(--orange)}
 .links{display:flex;gap:2px}
 .links a{padding:9px 14px;border-radius:999px;color:var(--mute);text-decoration:none;font-size:14.5px;font-weight:500;transition:color .2s,background .2s,box-shadow .2s}
 .links a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
@@ -163,7 +170,9 @@ p{margin:0}
 .step h3{font-size:18px;font-weight:600;line-height:1.2}
 .step p{font-size:14.5px;line-height:1.5;color:var(--mute)}
 .tag{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;border:1px solid var(--line-2);font:500 12px/1 "JetBrains Mono",monospace;color:var(--mute);white-space:nowrap}
-.step .tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}.step .tags .tag{margin-top:0}border-color:rgba(56,225,255,.4);background:rgba(56,225,255,.08)}
+.step .tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+.step .tags .tag{margin-top:0}
+.tag.hl{color:#bfefff;border-color:rgba(56,225,255,.4);background:rgba(56,225,255,.08)}
 .tag.live{color:#ffd6c4;border-color:rgba(255,122,69,.5);background:rgba(255,122,69,.12)}
 .tag .pulse{width:6px;height:6px}
 
@@ -377,7 +386,7 @@ footer{padding:34px max(5vw,16px) clamp(112px,13.4vw,165px);border-top:1px solid
 <header class="nav">
   <nav class="nav-in" aria-label="Main">
     <a class="logo" href="#top" aria-label="Orsu Venkata Krishnaiah, back to top">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38e1ff"/><stop offset=".55" stop-color="#5b8cff"/><stop offset="1" stop-color="#ff7a45"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="#0b1222" stroke="rgba(150,180,255,.25)"/><circle cx="32" cy="32" r="10" fill="url(#lg)"/><ellipse cx="32" cy="32" rx="23" ry="8.5" fill="none" stroke="url(#lg)" stroke-width="3" transform="rotate(-28 32 32)"/><circle cx="51.5" cy="21.5" r="4.5" fill="#ff7a45"/></svg><span>Orsu Venkata Krishnaiah</span></a>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38e1ff"/><stop offset=".55" stop-color="#5b8cff"/><stop offset="1" stop-color="#ff7a45"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="#0b1222" stroke="rgba(150,180,255,.25)"/><circle cx="32" cy="32" r="10" fill="url(#lg)"/><ellipse cx="32" cy="32" rx="23" ry="8.5" fill="none" stroke="url(#lg)" stroke-width="3" transform="rotate(-28 32 32)"/><circle cx="51.5" cy="21.5" r="4.5" fill="#ff7a45"/></svg><span class="logo-t"><span>Orsu Venkata Krishnaiah</span><span class="logo-sub" aria-hidden="true"><span class="ls-track"><span>3+ yrs · Satellite Mission Operations Engineer</span></span></span></span></a>
     <div class="links" id="links">
       <a href="#missions">Missions</a>
       <a href="#experience">Experience</a>
@@ -1334,7 +1343,7 @@ footer{padding:34px max(5vw,16px) clamp(112px,13.4vw,165px);border-top:1px solid
   });
 
   /* marquee rows loop seamlessly */
-  safe('marquee', () => { document.querySelectorAll('.mrow,.tk-track').forEach(r => { r.innerHTML += r.innerHTML; }); });
+  safe('marquee', () => { document.querySelectorAll('.mrow,.tk-track,.ls-track').forEach(r => { r.innerHTML += r.innerHTML; }); });
 
   /* copy email */
   safe('copy', () => {
