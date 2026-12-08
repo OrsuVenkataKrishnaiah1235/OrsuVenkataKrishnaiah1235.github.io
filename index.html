@@ -16,11 +16,12 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#16191c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316191c'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23d5dbe0'/%3E%3Cellipse cx='32' cy='32' rx='25' ry='10' fill='none' stroke='%23d5dbe0' stroke-width='3' transform='rotate(-28 32 32)'/%3E%3Ccircle cx='53' cy='21' r='5' fill='%23ff4d40'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338e1ff'/%3E%3Cstop offset='.55' stop-color='%235b8cff'/%3E%3Cstop offset='1' stop-color='%23ff7a45'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2305070d'/%3E%3Ccircle cx='32' cy='32' r='11' fill='url(%23g)'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='9' fill='none' stroke='url(%23g)' stroke-width='3' transform='rotate(-28 32 32)'/%3E%3Ccircle cx='52' cy='21' r='4.5' fill='%23ff7a45'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500..700&family=Inter:wght@400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,565 +38,1051 @@
 }
 </script>
 <style>
-/* VOICE work: a professional portfolio read by recruiters and space-industry engineers
-   IDEA a mission operations console: pass plot, phase board, spec sheets
-   PICTURE a live az/el sky plot of a LEO ground station pass with readouts
-   COLOUR white ground, black ink, steel #d5dbe0 panels, signal red #e8251a; night #16191c
-   TYPE Inter Tight display + Inter text
-   LAYOUT laptop: name and summary left, three figures right, console below (plot 40%, phase board 60%); phone: name, plot, buttons, figures, board */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--ink:light-dark(#0c0e10,#eef1f3);--mute:light-dark(#4a535b,#a7b1b9);--panel:light-dark(#d5dbe0,#22282d);--panel-2:light-dark(#eef1f3,#1b2024);--line:light-dark(#b3bcc4,#3a434b);--red:light-dark(#d61e13,#ff4d40)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* VOICE  a modern, cinematic personal portfolio for a satellite operations engineer
+   IDEA   a mission control screen at night: live orbit, telemetry, phase tracker
+   PICTURE a rotating dotted Earth with an SSO orbit, satellite, footprint and Bengaluru ground-station link
+   COLOUR deep space #05070d, ink #eaf2ff, cyan #38e1ff, blue #5b8cff, thruster orange #ff7a45, link green #3ee6a0
+   TYPE   Space Grotesk display, Inter text, JetBrains Mono telemetry
+   LAYOUT laptop: name and story left, globe right; phone: globe, name, story, stats */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{--bg:#05070d;--ink:#eaf2ff;--soft:#c9d4e6;--mute:#9aa8bf;--dim:#7a89a3;--line:rgba(150,180,255,.12);--line-2:rgba(150,180,255,.22);--cyan:#38e1ff;--blue:#5b8cff;--orange:#ff7a45;--green:#3ee6a0;--grad:linear-gradient(110deg,#38e1ff 0%,#5b8cff 48%,#ff7a45 100%);--card:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));--r:22px;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
-a{color:inherit;text-underline-offset:3px}
-a:focus-visible,.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:650;letter-spacing:-.02em;line-height:1.05;margin:0}
+a{color:inherit}
+h1,h2,h3{margin:0;font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.025em}
 p{margin:0}
-ul{margin:0}
-.wrap{max-width:1240px;margin-inline:auto}
-.band{padding-block:clamp(40px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
-.nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
-.mark{display:flex;align-items:center;gap:10px;font:650 18px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
-.mark svg{width:28px;height:28px}
-.links{display:flex;gap:2px;margin-left:auto}
-.links a{padding:8px 11px;border-radius:4px;text-decoration:none;font-size:15px;color:var(--mute);white-space:nowrap}
-.links a:hover{color:var(--ink);background:var(--panel-2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:4px;border:1.5px solid var(--ink);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+::selection{background:rgba(56,225,255,.3)}
+
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.nebula{position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(60vw 50vw at 88% 6%,rgba(56,225,255,.11),transparent 62%),radial-gradient(50vw 45vw at -5% 38%,rgba(91,140,255,.10),transparent 60%),radial-gradient(45vw 40vw at 70% 105%,rgba(255,122,69,.08),transparent 60%),var(--bg)}
+.cursor-glow{position:fixed;left:0;top:0;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;background:radial-gradient(circle,rgba(56,225,255,.075),transparent 62%);pointer-events:none;z-index:-1;transform:translate3d(-999px,-999px,0)}
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:70;pointer-events:none}
+.progress span{display:block;height:100%;background:var(--grad);transform-origin:0 50%;transform:scaleX(0);box-shadow:0 0 12px rgba(56,225,255,.7)}
+
+.nav{position:fixed;top:14px;left:0;right:0;z-index:60;display:flex;justify-content:center;padding-inline:16px;pointer-events:none}
+.nav-in{pointer-events:auto;position:relative;display:flex;align-items:center;gap:6px;width:min(1180px,100%);padding:7px 7px 7px 14px;border-radius:999px;background:rgba(10,15,28,.62);border:1px solid var(--line);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 10px 40px -12px rgba(0,0,0,.6)}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;font:700 17px/1 "Space Grotesk",sans-serif;letter-spacing:.04em}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:2px}
+.links a{padding:9px 14px;border-radius:999px;color:var(--mute);text-decoration:none;font-size:14.5px;font-weight:500;transition:color .2s,background .2s,box-shadow .2s}
+.links a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.links a.active{color:var(--ink);background:rgba(56,225,255,.1);box-shadow:inset 0 0 0 1px rgba(56,225,255,.28)}
+.menu{display:none;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--ink);cursor:pointer}
+.menu svg{width:20px;height:20px}
+
+.btn{--h:50px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:var(--h);padding:0 24px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:var(--ink);font:600 15px/1 Inter,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;overflow:hidden;isolation:isolate;transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,background .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);border-color:rgba(56,225,255,.5);background:rgba(56,225,255,.08);box-shadow:0 10px 30px -14px rgba(56,225,255,.6)}
 .btn svg{width:18px;height:18px;flex:none}
-.btn:hover{background:var(--panel-2)}
-.btn.solid{background:var(--ink);color:var(--bg)}
-.btn.solid:hover{background:color-mix(in srgb,var(--ink) 82%,var(--red))}
-.nav .btn{min-height:40px;padding:0 14px}
-.hero{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));column-gap:28px;row-gap:26px}
-.head{grid-column:1/7}
-.cta{grid-column:1/7;display:flex;flex-wrap:wrap;gap:10px;align-self:end}
-.figs{grid-column:7/11;grid-row:1/3;display:grid;align-content:start}
-.plot{grid-column:1/5}
-.board{grid-column:5/11}
-h1{font-size:clamp(42px,5.8vw,76px);font-weight:700}
-.who{display:flex;align-items:center;gap:14px;margin-top:22px}
-.who img{width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid var(--panel);flex:none}
-.who b{font-size:18px;line-height:1.3}
-.who span{display:block;color:var(--mute);font-size:15px}
-.intro{margin-top:16px;font-size:17px;max-width:62ch}
-.fg{padding:16px 0 18px;border-top:1px solid var(--line)}
-.fg:first-child{border-top:2px solid var(--ink)}
-.fg b{display:block;font:700 clamp(34px,3.6vw,46px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;white-space:nowrap}
-.fg span{display:block;margin-top:6px;color:var(--mute);font-size:15px}
-.panel{background:var(--panel);border-radius:6px;padding:18px 20px 20px;display:flex;flex-direction:column;container-type:inline-size}
-.panel h2{font-size:21px}
-.panel .sub{margin-top:4px;font-size:14px;color:var(--mute)}
-.fig{position:relative;flex:1;min-height:330px;margin-top:6px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.fig text{font:500 14px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
-.ro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
-.ro div{background:var(--panel-2);padding:8px 10px}
-.ro span{display:block;font-size:13px;color:var(--mute)}
-.ro b{font:600 18px/1.25 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-@container (max-width:420px){.ro{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.route{list-style:none;margin:12px 0 0;padding:0;flex:1;display:flex;flex-direction:column}
-.route li{flex:1;display:grid;grid-template-columns:22px minmax(0,11.5em) minmax(0,1fr) auto;column-gap:14px;row-gap:2px;align-items:center;padding:10px 0;border-top:1px solid var(--line);position:relative}
-.route li::after{content:"";position:absolute;left:5px;top:0;bottom:0;width:2px;background:var(--ink)}
-.route li:first-child::after{top:50%}
-.route li:last-child::after{bottom:50%}
-.route i{grid-row:1/3;width:12px;height:12px;border-radius:50%;background:var(--ink);position:relative;z-index:1}
-.route li.now i{background:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 28%,transparent)}
-.route b{font:650 16px/1.25 "Inter Tight",Inter,sans-serif}
-.route span{font-size:14.5px;color:var(--mute);line-height:1.4}
-.route em{font-style:normal;font-size:13px;font-weight:600;padding:3px 8px;border-radius:3px;border:1px solid var(--ink);white-space:nowrap}
-.route li.now em{background:var(--red);border-color:var(--red);color:#fff}
-@container (max-width:560px){.route li{grid-template-columns:22px minmax(0,1fr) auto}.route b{grid-column:2;grid-row:1}.route em{grid-column:3;grid-row:1}.route span{grid-column:2/4;grid-row:2}}
-.sec-h{display:grid;gap:12px;margin-bottom:32px;max-width:56rem}
-.sec-h h2{font-size:clamp(30px,3.8vw,48px)}
-.lede{color:var(--mute);font-size:17px;max-width:64ch}
-.span{position:relative;height:66px;margin-bottom:34px}
-.seg{position:absolute;top:0;height:42px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:3px;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden}
-.seg small{font-size:14px;font-weight:500;opacity:.8}
-.seg.a{left:0;background:var(--panel)}
-.seg.d{background:var(--ink);color:var(--bg)}
-.seg.d::after{content:"";position:absolute;right:0;top:0;bottom:0;width:4px;background:var(--red)}
-.tick{position:absolute;top:46px;font-size:13px;color:var(--mute);transform:translateX(-50%);white-space:nowrap}
-.tick::before{content:"";position:absolute;left:50%;top:-6px;height:5px;width:1px;background:var(--mute)}
-.tick.end{transform:translateX(-100%);color:var(--red);font-weight:600}
-.tick.end::before{left:auto;right:0;background:var(--red)}
-.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
-.job{border-top:2px solid var(--ink);padding-top:16px}
-.job header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
-.job h3{font-size:24px}
-.job .co{margin-top:6px;font-weight:600}
-.job .when{color:var(--mute);font-size:15px;white-space:nowrap}
-.job .when.cur{color:var(--red);font-weight:600}
-.job ul{margin-top:14px;padding-left:20px;display:grid;gap:7px}
-.kit{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:start}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse}
-th{text-align:left;font-size:14px;color:var(--mute);font-weight:500;padding:0 14px 10px 0;border-bottom:2px solid var(--ink)}
-td{padding:14px 14px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
-td:first-child{font:650 18px/1.3 "Inter Tight",Inter,sans-serif;white-space:nowrap;width:1%}
-.groups h3{font-size:18px;margin:22px 0 10px}
-.groups h3:first-child{margin-top:0}
-.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.chips li{border:1px solid var(--line);border-radius:3px;padding:4px 9px;font-size:14px;background:var(--panel-2)}
+.btn-grad{border:0;color:#03101b;background:var(--grad);background-size:180% 100%;box-shadow:0 12px 34px -12px rgba(56,225,255,.6)}
+.btn-grad:hover{color:#03101b;background-position:100% 0;box-shadow:0 16px 44px -12px rgba(91,140,255,.75)}
+.btn-grad::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(-130%);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.btn-grad:hover::after{transform:translateX(130%)}
+.btn-sm{--h:42px;padding:0 18px;font-size:14px}
+.btn-icon{width:50px;padding:0}
+
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:118px max(5vw,16px) 90px}
+.hero-in{width:min(1240px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:999px;border:1px solid rgba(62,230,160,.32);background:rgba(62,230,160,.08);color:#c4f7e0;font-size:14px;font-weight:500;text-decoration:none;transition:background .3s}
+.status:hover{background:rgba(62,230,160,.14)}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none;animation:pulse 2s infinite}
+.pulse.o{background:var(--orange);animation-name:pulseo}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,230,160,.6)}70%{box-shadow:0 0 0 10px rgba(62,230,160,0)}100%{box-shadow:0 0 0 0 rgba(62,230,160,0)}}
+@keyframes pulseo{0%{box-shadow:0 0 0 0 rgba(255,122,69,.6)}70%{box-shadow:0 0 0 10px rgba(255,122,69,0)}100%{box-shadow:0 0 0 0 rgba(255,122,69,0)}}
+.name{margin-top:24px;font-size:clamp(46px,5.7vw,88px);font-weight:700;line-height:.95;letter-spacing:-.04em}
+.name span{display:block}
+.grad-text{background:linear-gradient(100deg,#ffffff 0%,#9eeaff 22%,#5b8cff 45%,#ff9a6b 68%,#ffffff 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 9s linear infinite}
+@keyframes shimmer{to{background-position:-220% 0}}
+.typer{margin-top:20px;font-size:clamp(16px,1.55vw,20px);font-weight:500;color:var(--cyan);min-height:1.5em}
+.typer .pr{color:var(--orange);margin-right:8px}
+.caret{display:inline-block;width:.55em;height:1.1em;margin-left:3px;vertical-align:-.17em;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.intro{margin-top:18px;max-width:56ch;color:var(--mute);font-size:17.5px}
+.intro b{color:var(--soft);font-weight:600}
+.cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+.stats{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:560px}
+.stat{padding:16px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.stat b{display:block;font:700 clamp(28px,3vw,38px)/1 "Space Grotesk",sans-serif;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.stat>span{display:block;margin-top:8px;font-size:13.5px;line-height:1.35;color:var(--mute)}
+
+.globe-wrap{position:relative;width:100%;max-width:660px;justify-self:center}
+.stage{position:relative;aspect-ratio:1}
+#globe{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+#globe:active{cursor:grabbing}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(10,15,28,.6);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+.chip-tl{top:3%;left:2%}
+.chip-tr{top:3%;right:2%;color:var(--mute)}
+.hint{position:absolute;right:3%;bottom:20%;font-size:12px;color:var(--dim);letter-spacing:.05em;display:flex;align-items:center;gap:6px}
+.hint svg{width:15px;height:15px}
+.telemetry{position:absolute;left:3%;right:3%;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:16px;overflow:hidden;background:rgba(10,15,28,.66);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.telemetry div{padding:11px 14px;border-left:1px solid var(--line)}
+.telemetry div:first-child{border-left:0}
+.telemetry span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.telemetry b{display:block;margin-top:3px;font-size:14px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.telemetry b.ok{color:var(--green)}
+.telemetry b.no{color:var(--mute)}
+.scroll-cue{position:absolute;left:50%;bottom:26px;width:26px;height:42px;margin-left:-13px;border-radius:14px;border:1.5px solid var(--line-2)}
+.scroll-cue span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--cyan);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+
+.section{position:relative;padding:clamp(84px,11vw,150px) max(5vw,16px)}
+.wrap{width:min(1240px,100%);margin:0 auto}
+.sec-head{max-width:780px;margin-bottom:clamp(40px,6vw,72px)}
+.kicker{display:inline-flex;align-items:center;gap:12px;font:500 13px/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+.kicker::before{content:"";width:30px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan))}
+.sec-head h2{margin-top:18px;font-size:clamp(36px,5vw,64px);font-weight:700;line-height:1.02;letter-spacing:-.035em}
+.lede{margin-top:18px;max-width:62ch;color:var(--mute);font-size:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.spot{background:radial-gradient(520px circle at var(--x,50%) var(--y,-300px),rgba(56,225,255,.09),transparent 45%),var(--card)}
+.js .reveal{opacity:0;transform:translateY(30px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+.track-wrap{position:relative}
+.rail{position:absolute;left:28px;right:28px;top:27px;height:2px;background:var(--line-2);border-radius:2px}
+.rail i{position:absolute;inset:0;background:var(--grad);transform-origin:0 50%;transform:scaleX(0);transition:transform 2.4s cubic-bezier(.6,0,.2,1) .3s;box-shadow:0 0 14px rgba(56,225,255,.7);border-radius:2px}
+.track-wrap.in .rail i{transform:scaleX(1)}
+.track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.step{display:flex;flex-direction:column;gap:16px}
+.node{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#0a1222;border:1px solid var(--line-2);color:var(--dim);transition:color .6s,border-color .6s,box-shadow .6s;transition-delay:calc(.36s * var(--i) + .4s)}
+.node svg{width:24px;height:24px}
+.track-wrap.in .node{color:var(--cyan);border-color:rgba(56,225,255,.6);box-shadow:0 0 0 6px rgba(56,225,255,.07),0 0 26px rgba(56,225,255,.4)}
+.track-wrap.in .now .node{color:var(--orange);border-color:rgba(255,122,69,.7);box-shadow:0 0 0 6px rgba(255,122,69,.08),0 0 30px rgba(255,122,69,.5)}
+.step .card{flex:1;padding:18px;display:flex;flex-direction:column;gap:8px;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s}
+.step .card:hover{transform:translateY(-4px);border-color:rgba(56,225,255,.35)}
+.step h3{font-size:18px;font-weight:600;line-height:1.2}
+.step p{font-size:14.5px;line-height:1.5;color:var(--mute)}
+.tag{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;border:1px solid var(--line-2);font:500 12px/1 "JetBrains Mono",monospace;color:var(--mute);white-space:nowrap}
+.tag.hl{color:#bfefff;border-color:rgba(56,225,255,.4);background:rgba(56,225,255,.08)}
+.tag.live{color:#ffd6c4;border-color:rgba(255,122,69,.5);background:rgba(255,122,69,.12)}
+.tag .pulse{width:6px;height:6px}
+
+.exp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:start}
+.exp-side{position:sticky;top:120px}
+.bandbar{margin-top:34px;display:flex;gap:4px;height:12px}
+.bandbar span{border-radius:999px}
+.bandbar .a{background:linear-gradient(90deg,#26365a,#5b8cff)}
+.bandbar .d{background:linear-gradient(90deg,#38e1ff,#ff7a45);box-shadow:0 0 16px rgba(56,225,255,.45)}
+.legend{margin-top:12px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
+.legend b{color:var(--ink);font-weight:600}
+.total{margin-top:28px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.total b{white-space:nowrap;font:700 44px/1 "Space Grotesk",sans-serif;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.total span{color:var(--mute);font-size:15px}
+.exp-list{position:relative;display:grid;gap:26px;padding-left:36px}
+.exp-list::before{content:"";position:absolute;left:8px;top:14px;bottom:14px;width:2px;background:linear-gradient(var(--orange),var(--cyan) 40%,var(--blue) 75%,transparent);border-radius:2px}
+.job{position:relative;padding:clamp(22px,3vw,32px)}
+.dot{position:absolute;left:-35px;top:36px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan);box-shadow:0 0 14px rgba(56,225,255,.8)}
+.job.cur .dot{border-color:var(--orange);box-shadow:0 0 16px rgba(255,122,69,.9)}
+.job-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:flex-start}
+.job h3{font-size:clamp(22px,2.2vw,26px);font-weight:600}
+.co{margin-top:6px;font-weight:600;color:var(--soft)}
+.co span{color:var(--mute);font-weight:400}
+.when{display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-size:13.5px;color:var(--mute)}
+.bul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:11px}
+.bul li{position:relative;padding-left:24px;color:var(--soft);font-size:15.5px;line-height:1.55}
+.bul li::before{content:"";position:absolute;left:3px;top:.6em;width:8px;height:8px;border-radius:2px;transform:rotate(45deg);background:var(--grad)}
+.bul b{color:var(--ink);font-weight:600}
+.pills{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.bx{position:relative;padding:clamp(22px,2.4vw,30px);display:flex;flex-direction:column;gap:14px;overflow:hidden;transition:border-color .35s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.bx:hover{border-color:rgba(56,225,255,.3)}
+.bx-a{grid-column:span 2;grid-row:span 2}
+.bx-b,.bx-e,.bx-f{grid-column:span 2}
+.bx h3{font-size:22px;font-weight:600}
+.bx>p{color:var(--mute);font-size:15px}
+.bx .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(56,225,255,.08);border:1px solid rgba(56,225,255,.25);color:var(--cyan)}
+.bx .ico svg{width:22px;height:22px}
+.viz{border-radius:16px;background:radial-gradient(120% 120% at 30% 0%,rgba(56,225,255,.12),transparent 55%),#070c18;border:1px solid var(--line);overflow:hidden}
+.viz svg{display:block;width:100%;height:auto}
+.tools{display:grid;gap:0}
+.tools div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.tools b{font:600 15px/1.4 "JetBrains Mono",monospace;color:var(--cyan)}
+.tools span{color:var(--soft);font-size:14.5px;line-height:1.5}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:13.5px;color:var(--soft);transition:border-color .25s,color .25s,background .25s}
+.chips li:hover{border-color:rgba(56,225,255,.45);color:var(--ink);background:rgba(56,225,255,.07)}
+.rows{display:grid}
+.rows div{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--soft)}
+.rows b{font:600 13.5px/1.6 "JetBrains Mono",monospace;color:var(--orange)}
+.packet{display:flex;gap:3px;font-size:12px}
+.packet span{padding:9px 10px;border-radius:8px;line-height:1.35}
+.packet .p1{flex:4;background:rgba(56,225,255,.14);color:#bfefff}
+.packet .p2{flex:3;background:rgba(91,140,255,.16);color:#cddcff}
+.packet .p3{flex:3;background:rgba(255,122,69,.13);color:#ffd6c4}
+.up,.down{stroke-dasharray:7 9;animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+.bands{position:relative;height:58px;margin-top:4px}
+.bands .axis{position:absolute;left:0;right:0;top:26px;height:2px;background:var(--line-2)}
+.bands .bd{position:absolute;top:14px;height:26px;border-radius:8px;display:grid;place-items:center;font:600 12px/1 "JetBrains Mono",monospace;color:#04101a}
+.bands small{position:absolute;top:44px;font-size:11.5px;color:var(--dim);transform:translateX(-50%);white-space:nowrap}
+.marquee{position:relative;margin-top:56px;display:grid;gap:14px;overflow:hidden}
+.marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:12%;z-index:1;pointer-events:none}
+.marquee::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.marquee::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+.mrow{display:flex;gap:12px;width:max-content}
+.js .mrow{animation:slide 46s linear infinite}
+.js .mrow.rev{animation-direction:reverse;animation-duration:52s}
+.marquee:hover .mrow{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.mrow span{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:14px;color:var(--soft);white-space:nowrap}
+.mrow span:nth-child(3n){border-color:rgba(56,225,255,.3);color:#bfefff}
+.mrow span:nth-child(5n){border-color:rgba(255,122,69,.3);color:#ffd6c4}
+
 .projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.proj{border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
-.art{background:var(--panel);aspect-ratio:2/1}
-.art svg{width:100%;height:100%;display:block}
-.art .k{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.art .r{fill:none;stroke:var(--red);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.art .f{fill:var(--ink)}
-.art .fr{fill:var(--red)}
-.pbody{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.proj h3{font-size:21px;line-height:1.15}
-.pmeta{font-size:14px;color:var(--mute)}
-.proj ul{padding-left:18px;font-size:15px;display:grid;gap:5px}
-.more{margin-top:auto;padding-top:4px;font-weight:600;font-size:15px}
-.repos-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin:48px 0 12px}
-.repos-h h3{font-size:24px}
-.repos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
-.repos a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:13px 0;border-top:1px solid var(--line);text-decoration:none}
-.repos a:hover b{text-decoration:underline}
-.repos b{font:650 17px/1.3 "Inter Tight",Inter,sans-serif;overflow-wrap:anywhere}
-.repos span{grid-column:1/2;font-size:14.5px;color:var(--mute)}
-.repos em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}
-.repos em s{text-decoration:none;color:var(--ink);font-weight:600}
-.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
-.edu h3.col{font-size:18px;color:var(--mute);font-weight:600;margin-bottom:6px}
-.item{padding:16px 0;border-top:1px solid var(--line)}
-.item b{display:block;font:650 19px/1.3 "Inter Tight",Inter,sans-serif}
-.item span{display:block;color:var(--mute);font-size:15px;margin-top:3px}
-.contact{background:var(--ink);color:var(--bg)}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 48px;align-items:end}
-.contact h2{font-size:clamp(34px,4.4vw,56px)}
-.contact p{margin-top:14px;font-size:17px;opacity:.8;max-width:52ch}
-.mail{display:inline-block;margin-top:22px;font:650 clamp(22px,3vw,36px)/1.2 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;overflow-wrap:anywhere;text-decoration-color:var(--red);text-decoration-thickness:2px}
-.contact .acts{display:grid;gap:10px;min-width:220px}
-.contact .btn{border-color:var(--bg);color:var(--bg)}
-.contact .btn:hover{background:color-mix(in srgb,var(--bg) 14%,transparent)}
-.contact .btn.solid{background:var(--bg);color:var(--ink)}
-footer{padding-block:22px;font-size:14px;color:var(--mute)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
-@media (max-width:999px){.head,.cta,.figs{grid-column:1/-1}.figs{grid-row:auto;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px}.fg{border-top:2px solid var(--ink)}.plot{grid-column:1/6}.board{grid-column:6/11}.kit{grid-template-columns:minmax(0,1fr)}.projects{grid-template-columns:minmax(0,1fr)}.proj{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.art{aspect-ratio:auto;min-height:100%}}
-@media (max-width:760px){.links{display:none}.nav .btn{margin-left:auto}}
-@media (max-width:640px){.hero>*{grid-column:1/-1}.head{order:1}.plot{order:2}.cta{order:3}.figs{order:4;grid-template-columns:minmax(0,1fr)}.board{order:5}.fg{padding:12px 0 14px;border-top:1px solid var(--line)}.fg:first-child{border-top:2px solid var(--ink)}.fg b{font-size:32px}.fig{min-height:300px}.jobs,.edu,.repos{grid-template-columns:minmax(0,1fr)}.jobs .cur-job{order:-1}.proj{display:flex}.art{aspect-ratio:2/1}.contact .wrap{grid-template-columns:minmax(0,1fr)}.seg small{display:none}.cta .btn{flex:1 1 40%}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+.proj{height:100%;display:flex;flex-direction:column;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .35s;will-change:transform}
+.proj:hover{border-color:rgba(56,225,255,.38)}
+.art{aspect-ratio:16/9;display:grid;place-items:center;border-bottom:1px solid var(--line);background:radial-gradient(110% 110% at 15% 0%,rgba(56,225,255,.18),transparent 55%),radial-gradient(110% 110% at 100% 100%,rgba(255,122,69,.15),transparent 50%),#081020}
+.art svg{width:86%;height:86%}
+.art .k{fill:none;stroke:#cfe9ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.art .r{fill:none;stroke:var(--orange);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.art .f{fill:#cfe9ff}
+.art .fr{fill:var(--orange)}
+.js .art [pathLength]{stroke-dasharray:1;stroke-dashoffset:1}
+.js .in .art [pathLength]{animation:draw 2s cubic-bezier(.6,0,.2,1) forwards,undash 0s 2.1s forwards}
+.js .art .f,.js .art .fr{opacity:0;transition:opacity .6s 1.4s}
+.js .in .art .f,.js .in .art .fr{opacity:1}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pbody{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.proj h3{font-size:21px;font-weight:600;line-height:1.2}
+.pmeta{display:flex;flex-wrap:wrap;gap:6px}
+.pmeta span{padding:4px 9px;border-radius:6px;background:rgba(255,255,255,.05);font:500 12px/1.4 "JetBrains Mono",monospace;color:var(--mute)}
+.proj ul{margin:4px 0 0;padding-left:18px;display:grid;gap:6px;font-size:14.5px;color:var(--soft)}
+.more{margin-top:auto;padding-top:8px;display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-weight:600;font-size:15px;text-decoration:none}
+.more svg{width:16px;height:16px;transition:transform .3s}
+.more:hover svg{transform:translate(3px,-3px)}
+.sub-h{margin:72px 0 22px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px}
+.sub-h h3{font-size:clamp(24px,2.6vw,32px);font-weight:600}
+.sub-h a{color:var(--cyan);font-weight:600;text-decoration:none;font-size:15px}
+.repos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.repo{display:flex;flex-direction:column;gap:8px;padding:20px 22px;text-decoration:none;transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.repo:hover{transform:translateY(-4px);border-color:rgba(56,225,255,.38)}
+.repo b{display:flex;align-items:center;gap:10px;font:600 15px/1.4 "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.repo b svg{width:18px;height:18px;flex:none;color:var(--dim)}
+.repo p{font-size:14.5px;color:var(--mute)}
+.repo .meta{margin-top:auto;padding-top:6px;display:flex;gap:18px;font-size:13px;color:var(--mute)}
+.lang::before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;background:var(--c);vertical-align:-1px}
+.star{display:inline-flex;align-items:center;gap:5px}
+.star svg{width:14px;height:14px;color:#ffcf6b}
+
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.edu .card{padding:clamp(22px,3vw,32px)}
+.edu h3.ttl{font-size:22px;font-weight:600;margin-bottom:8px}
+.item{display:grid;grid-template-columns:50px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.item .ico{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:rgba(56,225,255,.08);border:1px solid rgba(56,225,255,.25);color:var(--cyan)}
+.item .ico.o{background:rgba(255,122,69,.08);border-color:rgba(255,122,69,.3);color:var(--orange)}
+.item .ico svg{width:22px;height:22px}
+.item b{display:block;font:600 17px/1.35 "Space Grotesk",sans-serif}
+.item span{display:block;margin-top:4px;color:var(--mute);font-size:14.5px}
+.gpa{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;background:rgba(62,230,160,.1);border:1px solid rgba(62,230,160,.3);color:#c4f7e0;font:600 12.5px/1.3 "JetBrains Mono",monospace}
+
+.contact-card{position:relative;isolation:isolate;overflow:hidden;border-radius:34px;padding:clamp(36px,7vw,84px) clamp(20px,5vw,64px);text-align:center}
+.contact-card::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang),rgba(56,225,255,.9),rgba(91,140,255,.2),rgba(255,122,69,.9),rgba(91,140,255,.2),rgba(56,225,255,.9));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 7s linear infinite}
+.contact-card::after{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(70% 90% at 50% -10%,rgba(56,225,255,.2),transparent 70%),radial-gradient(50% 60% at 50% 120%,rgba(255,122,69,.14),transparent 70%),rgba(8,13,26,.86)}
+@keyframes spin{to{--ang:360deg}}
+.contact-card h2{margin-top:18px;font-size:clamp(36px,5.4vw,72px);font-weight:700;line-height:1;letter-spacing:-.04em}
+.contact-card .lede{margin:20px auto 0}
+.mailrow{margin:34px auto 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+.mail{font:600 clamp(15px,4.2vw,30px)/1.25 "Space Grotesk",sans-serif;text-decoration:none;overflow-wrap:anywhere;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.acts{margin-top:30px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.toast{position:fixed;left:50%;bottom:28px;z-index:80;display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;background:rgba(10,15,28,.92);border:1px solid rgba(62,230,160,.4);color:#c4f7e0;font-size:14.5px;font-weight:500;transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .35s}
+.toast.show{transform:translate(-50%,0);opacity:1}
+footer{padding:34px max(5vw,16px) 44px;border-top:1px solid var(--line)}
+.foot{width:min(1240px,100%);margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 28px;font-size:14px;color:var(--mute)}
+.foot .sky{display:flex;align-items:center;gap:10px;font:600 16px/1 "Space Grotesk",sans-serif;color:var(--ink)}
+.foot .sky svg{width:26px;height:26px}
+.foot a{color:var(--mute);text-decoration:none}
+.foot a:hover{color:var(--ink)}
+
+@media (max-width:1100px){.track{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.rail{display:none}}
+@media (max-width:920px){
+  .hero{padding-top:100px}
+  .hero-in{grid-template-columns:minmax(0,1fr)}
+  .globe-wrap{order:-1;max-width:540px}
+  .exp{grid-template-columns:minmax(0,1fr)}
+  .exp-side{position:static}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .projects{grid-template-columns:minmax(0,1fr)}
+  .proj{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+  .art{aspect-ratio:auto;height:100%;border-bottom:0;border-right:1px solid var(--line)}
+  .repos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .edu{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:860px){
+  .links{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;padding:10px;border-radius:22px;background:rgba(8,12,24,.96);border:1px solid var(--line)}
+  .nav-in.open .links{display:flex}
+  .links a{padding:13px 16px;font-size:16px}
+  .menu{display:grid}
+}
+@media (max-width:720px){
+  .track{grid-template-columns:minmax(0,1fr);row-gap:0}
+  .step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding-bottom:18px;position:relative}
+  .step::before{content:"";position:absolute;left:27px;top:56px;bottom:0;width:2px;background:linear-gradient(var(--cyan),var(--line-2))}
+  .step:last-child::before{display:none}
+}
+@media (max-width:600px){
+  .stats{gap:8px}
+  .stat{padding:14px 12px}
+  .stat>span{font-size:12.5px}
+  .cta .btn-grad{flex:1 1 100%}
+  .cta .btn:not(.btn-icon){flex:1 1 auto}
+  .telemetry{position:static;margin-top:-6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .telemetry div:nth-child(3){border-left:0}
+  .telemetry div:nth-child(n+3){border-top:1px solid var(--line)}
+  .hint{bottom:3%}
+  .chip-tr{display:none}
+  .bento{grid-template-columns:minmax(0,1fr)}
+  .bx-a,.bx-b,.bx-e,.bx-f{grid-column:auto;grid-row:auto}
+  .proj{display:flex}
+  .art{aspect-ratio:16/9;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .repos{grid-template-columns:minmax(0,1fr)}
+  .exp-list{padding-left:26px}
+  .dot{left:-25px;width:14px;height:14px}
+  .exp-list::before{left:5px}
+  .when{align-items:flex-start}
+  .tools div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .scroll-cue{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+  .js .art [pathLength]{stroke-dashoffset:0}
+  .js .art .f,.js .art .fr{opacity:1}
+  .rail i{transform:scaleX(1)}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
+<div class="nebula" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="cursor-glow" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span></span></div>
 
-<nav class="nav" aria-label="Main">
-  <div class="wrap">
-    <a class="mark" href="#top" aria-label="Orsu Venkata Krishnaiah, home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--ink)"/><circle cx="32" cy="32" r="11" fill="var(--bg)"/><ellipse cx="32" cy="32" rx="25" ry="10" fill="none" stroke="var(--bg)" stroke-width="3" transform="rotate(-28 32 32)"/><circle cx="53" cy="21" r="5" fill="var(--red)"/></svg>
+<header class="nav">
+  <nav class="nav-in" aria-label="Main">
+    <a class="logo" href="#top" aria-label="Orsu Venkata Krishnaiah, back to top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38e1ff"/><stop offset=".55" stop-color="#5b8cff"/><stop offset="1" stop-color="#ff7a45"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="#0b1222" stroke="rgba(150,180,255,.25)"/><circle cx="32" cy="32" r="10" fill="url(#lg)"/><ellipse cx="32" cy="32" rx="23" ry="8.5" fill="none" stroke="url(#lg)" stroke-width="3" transform="rotate(-28 32 32)"/><circle cx="51.5" cy="21.5" r="4.5" fill="#ff7a45"/></svg>
       OVK
     </a>
-    <div class="links">
+    <div class="links" id="links">
+      <a href="#missions">Missions</a>
       <a href="#experience">Experience</a>
       <a href="#toolkit">Toolkit</a>
       <a href="#projects">Projects</a>
       <a href="#education">Education</a>
       <a href="#contact">Contact</a>
     </div>
-    <a class="btn solid" href="ORSU_Venkata_Krishnaiah_Resume.pdf" download>Résumé</a>
+    <a class="btn btn-grad btn-sm" href="ORSU_Venkata_Krishnaiah_Resume.pdf" download>Résumé</a>
+    <button class="menu" type="button" aria-label="Open menu" aria-controls="links" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="hero-in">
+    <div class="hero-text">
+      <a class="status" href="#experience"><span class="pulse"></span>Satellite Operations Engineer at Digantara</a>
+      <h1 class="name"><span>Orsu Venkata</span><span class="grad-text">Krishnaiah</span></h1>
+      <p class="typer mono" aria-label="Spacecraft operations, LEOP, EM and FM testing, mission planning, telemetry and telecommand"><span class="pr" aria-hidden="true">&gt;</span><span id="typed" aria-hidden="true">Spacecraft operations</span><span class="caret" aria-hidden="true"></span></p>
+      <p class="intro">I'm Venkat. I plan and run <b>LEO spacecraft operations</b> for space situational awareness missions, from design review inputs and <b>EM and FM testing</b> to <b>LEOP on SCOT-2</b> and the daily work of sequence planning, command uplinks and health monitoring.</p>
+      <div class="cta">
+        <a class="btn btn-grad" href="ORSU_Venkata_Krishnaiah_Resume.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download résumé</a>
+        <a class="btn" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Get in touch</a>
+        <a class="btn btn-icon" href="https://www.linkedin.com/in/orsu-venkata-krishnaiah" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.5Z"/></svg></a>
+        <a class="btn btn-icon" href="https://github.com/OrsuVenkataKrishnaiah1235" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b><span data-count="3">3</span>+</b><span>Years in LEO spacecraft operations</span></div>
+        <div class="stat"><b data-count="6">6</b><span>Mission phases, CDR to routine ops</span></div>
+        <div class="stat"><b>24/7</b><span>Ground ops and on-call anomaly support</span></div>
+      </div>
+    </div>
+
+    <div class="globe-wrap">
+      <div class="stage">
+        <canvas id="globe" role="img" aria-label="Rotating dotted Earth with a satellite in a sun-synchronous orbit, its coverage footprint, and a link to a ground station in Bengaluru"></canvas>
+        <div class="chip chip-tl mono"><span class="pulse"></span>Live orbit simulation</div>
+        <div class="chip chip-tr mono">LEO SSO, 550 km</div>
+        <div class="hint mono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h8M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg>Drag to rotate</div>
+      </div>
+      <div class="telemetry mono" aria-live="off">
+        <div><span>Sub-sat point</span><b id="t-ssp">12.4°N 31.9°E</b></div>
+        <div><span>Bengaluru GS</span><b id="t-link" class="ok">Link acquired</b></div>
+        <div><span>Elevation</span><b id="t-el">18.0°</b></div>
+        <div><span>Revolution</span><b id="t-rev">1</b></div>
+      </div>
+    </div>
   </div>
-</nav>
+  <a class="scroll-cue" href="#missions" aria-label="Scroll to mission lifecycle"><span></span></a>
+</section>
 
-<main id="top">
-<section class="band" style="padding-top:clamp(28px,4vw,56px)">
-  <div class="wrap hero">
-    <div class="head">
-      <h1>Orsu Venkata Krishnaiah</h1>
-      <div class="who">
-        <img src="images/profile.jpg" alt="Portrait of Orsu Venkata Krishnaiah" width="58" height="58">
-        <div><b>Satellite Operations Engineer at Digantara</b><span>Bengaluru, India</span></div>
-      </div>
-      <p class="intro">I'm Venkat. I plan and run LEO spacecraft operations for space situational awareness missions, from design review inputs and EM and FM testing to LEOP on SCOT-2 and the daily work of sequence planning, command uplinks and health monitoring.</p>
+<section class="section" id="missions">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Mission lifecycle</span>
+      <h2>From design review <span class="grad-text">to orbit</span></h2>
+      <p class="lede">Six phases of a spacecraft's life that I have worked in, from the Critical Design Review to the passes I support every day.</p>
     </div>
-
-    <div class="cta">
-      <a class="btn solid" href="ORSU_Venkata_Krishnaiah_Resume.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download résumé</a>
-      <a class="btn" href="mailto:orsuvenkatakrishnaiah2@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Email</a>
-      <a class="btn" href="https://www.linkedin.com/in/orsu-venkata-krishnaiah" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.5Z"/></svg>LinkedIn</a>
-      <a class="btn" href="https://github.com/OrsuVenkataKrishnaiah1235" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a>
-    </div>
-
-    <div class="figs">
-      <div class="fg"><b>3+ years</b><span>operating LEO spacecraft at Azista and Digantara</span></div>
-      <div class="fg"><b>SCOT-2</b><span>LEOP support: initial acquisition and early health checks</span></div>
-      <div class="fg"><b>24/7</b><span>ground operations and on-call anomaly handling</span></div>
-    </div>
-
-    <div class="panel plot">
-      <h2>A LEO pass, as the ground station sees it</h2>
-      <p class="sub">Illustrative az/el sky plot: 550 km orbit, 5° elevation mask</p>
-      <div class="fig" id="sky" role="img" aria-label="Sky plot of a satellite pass rising in the north, peaking at about 62 degrees elevation in the west, and setting in the south-southwest"></div>
-      <div class="ro" aria-live="off">
-        <div><span>Azimuth</span><b id="r-az">282.0°</b></div>
-        <div><span>Elevation</span><b id="r-el">61.9°</b></div>
-        <div><span>Slant range</span><b id="r-rg">614 km</b></div>
-        <div><span>LOS in</span><b id="r-los">06:05</b></div>
-      </div>
-    </div>
-
-    <div class="panel board">
-      <h2>Mission phases I've worked across</h2>
-      <p class="sub">From design review to routine operations</p>
-      <ol class="route">
-        <li><i></i><b>Critical Design Review</b><span>Mission operations inputs on spacecraft and ground segment design</span><em>Digantara</em></li>
-        <li><i></i><b>EM testing</b><span>Validating subsystems and operational procedures on the Engineering Model</span><em>Digantara</em></li>
-        <li><i></i><b>FM testing</b><span>Flight Model checks to confirm the spacecraft is ready to fly</span><em>Digantara</em></li>
-        <li><i></i><b>Pre-launch readiness</b><span>CONOPS, procedures and ground segment readiness for launch</span><em>Digantara</em></li>
-        <li><i></i><b>LEOP</b><span>Initial acquisition and early spacecraft health checks</span><em>SCOT-2</em></li>
-        <li class="now"><i></i><b>Routine operations</b><span>SOO preparation, command uplink plans, health monitoring, anomaly resolution</span><em>Now</em></li>
+    <div class="track-wrap reveal">
+      <div class="rail"><i></i></div>
+      <ol class="track">
+        <li class="step" style="--i:0"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="m10 14 2 2 4-4"/></svg></div>
+          <div class="card"><h3>Critical Design Review</h3><p>Mission operations inputs on spacecraft and ground segment design.</p><span class="tag">Digantara</span></div></li>
+        <li class="step" style="--i:1"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/></svg></div>
+          <div class="card"><h3>EM testing</h3><p>Validating subsystems and operational procedures on the Engineering Model.</p><span class="tag">Digantara</span></div></li>
+        <li class="step" style="--i:2"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="9" width="4" height="6" rx="1"/><rect x="2" y="10" width="6" height="4"/><rect x="16" y="10" width="6" height="4"/><path d="M8 12h2M14 12h2M12 9V6M10.5 6h3"/></svg></div>
+          <div class="card"><h3>FM testing</h3><p>Flight Model checks to confirm the spacecraft is ready to fly.</p><span class="tag">Digantara</span></div></li>
+        <li class="step" style="--i:3"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 2.5 4.5 6 4.5 10.5L14.5 15h-5l-2-2.5C7.5 8 9 4.5 12 2z"/><circle cx="12" cy="9" r="1.6"/><path d="M9.5 15 8 19l2.5-1.5M14.5 15l1.5 4-2.5-1.5M12 17v4"/></svg></div>
+          <div class="card"><h3>Pre-launch readiness</h3><p>CONOPS, procedures and ground segment readiness for launch.</p><span class="tag">Digantara</span></div></li>
+        <li class="step" style="--i:4"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-25 12 12)"/><circle cx="20.2" cy="8.2" r="1.6" fill="currentColor"/></svg></div>
+          <div class="card"><h3>LEOP</h3><p>Initial acquisition and early spacecraft health checks after launch.</p><span class="tag hl">SCOT-2</span></div></li>
+        <li class="step now" style="--i:5"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 13.5a7 7 0 0 0 9.9 0L4.5 3.6a7 7 0 0 0 0 9.9z"/><path d="M9.5 8.5 14 4M11.5 4H14v2.5"/><path d="M7.5 16 6 21h8l-1.5-4"/><path d="M17 8a4 4 0 0 1 0 5M19.5 6a7 7 0 0 1 0 9"/></svg></div>
+          <div class="card"><h3>Routine operations</h3><p>SOO preparation, command uplink plans, health monitoring and anomaly resolution.</p><span class="tag live"><span class="pulse o"></span>Now</span></div></li>
       </ol>
     </div>
   </div>
 </section>
 
-<section class="band" id="experience" style="background:var(--panel-2)">
-  <div class="wrap">
-    <div class="sec-h">
-      <h2>3+ years running LEO spacecraft, from design review to daily passes</h2>
-      <p class="lede">Two satellite operations roles: in-orbit operations and procedures at Azista, then the full mission lifecycle for the SCOT space situational awareness programme at Digantara.</p>
+<section class="section" id="experience">
+  <div class="wrap exp">
+    <div class="exp-side reveal">
+      <span class="kicker">Experience</span>
+      <h2 style="margin-top:18px;font-size:clamp(36px,4.6vw,60px);font-weight:700;line-height:1.02;letter-spacing:-.035em">Flying LEO spacecraft <span class="grad-text">since 2023</span></h2>
+      <p class="lede">In-orbit operations and procedures at Azista, then the full mission lifecycle for the SCOT space situational awareness programme at Digantara.</p>
+      <div class="bandbar" aria-hidden="true"><span class="a" id="seg-a" style="flex:28"></span><span class="d" id="seg-d" style="flex:12"></span></div>
+      <div class="legend mono"><span><b>Azista</b> <span id="dur-a">2 yrs 4 mos</span></span><span><b>Digantara</b> <span id="dur-d">1 yr</span></span></div>
+      <div class="total"><b id="dur-t">3 yrs 4 mos</b><span>in satellite operations</span></div>
     </div>
-    <div class="span" id="span">
-      <div class="seg a" id="seg-a" style="width:calc(71.4% - 3px)">Azista Industries <small id="dur-a">2 yrs 4 mos</small></div>
-      <div class="seg d" id="seg-d" style="left:71.4%;width:28.6%">Digantara <small id="dur-d">1 yr</small></div>
-      <div id="ticks"><span class="tick" style="left:10.2%">2024</span><span class="tick" style="left:40.9%">2025</span><span class="tick" style="left:71.4%">2026</span><span class="tick end" style="left:100%">Today</span></div>
-    </div>
-    <div class="jobs">
-      <article class="job">
-        <header><h3>Satellite Operations Engineer</h3><span class="when">Sep 2023 – Dec 2025</span></header>
-        <p class="co">Azista Industries Private Limited, Hyderabad</p>
-        <ul>
-          <li>Performed routine monitoring and assessment of in-orbit LEO spacecraft to ensure operational health and readiness.</li>
-          <li>Planned and executed command uplink plans for spacecraft configuration changes, enhancing mission performance.</li>
-          <li>Authored and maintained standard operating procedures to keep satellite operations consistent.</li>
-          <li>Collaborated with cross-functional teams to identify and resolve anomalies, ensuring mission success.</li>
-          <li>Conducted regression tests and validated operational procedures against mission requirements.</li>
-          <li>Analysed telemetry data to identify trends and potential issues, feeding proactive maintenance.</li>
-          <li>Developed Python and Excel automation tools for telemetry and satellite health data processing.</li>
-          <li>Supported 24/7 ground operations and on-call anomaly handling.</li>
-        </ul>
-      </article>
-      <article class="job cur-job">
-        <header><h3>Satellite Operations Engineer</h3><span class="when cur">Jan 2026 – Present</span></header>
-        <p class="co">Digantara, Bengaluru</p>
-        <ul>
-          <li>Supporting satellite operations for the SCOT project: mission planning and day-to-day execution for Space Situational Awareness (SSA) and Space Domain Awareness (SDA) missions.</li>
-          <li>Involved in the Critical Design Review (CDR), providing mission operations inputs on spacecraft and ground segment design.</li>
-          <li>Developing Concept of Operations (CONOPS) defining mission phases, operational scenarios and spacecraft–ground interactions.</li>
-          <li>Performing Engineering Model (EM) and Flight Model (FM) testing to validate spacecraft subsystems and procedures before launch.</li>
+    <div class="exp-list">
+      <article class="job card spot cur reveal">
+        <span class="dot"></span>
+        <div class="job-top">
+          <div><h3>Satellite Operations Engineer</h3><p class="co">Digantara <span>Bengaluru</span></p></div>
+          <div class="when mono"><span class="tag live"><span class="pulse o"></span>Current</span>Jan 2026 – Present</div>
+        </div>
+        <ul class="bul">
+          <li>Supporting satellite operations for the <b>SCOT</b> project: mission planning and day-to-day execution for Space Situational Awareness (SSA) and Space Domain Awareness (SDA) missions.</li>
+          <li>Involved in the <b>Critical Design Review (CDR)</b>, providing mission operations inputs on spacecraft and ground segment design.</li>
+          <li>Developing <b>Concept of Operations (CONOPS)</b> defining mission phases, operational scenarios and spacecraft–ground interactions.</li>
+          <li>Performing <b>Engineering Model (EM)</b> and <b>Flight Model (FM)</b> testing to validate spacecraft subsystems and procedures before launch.</li>
           <li>Supporting pre-launch activities for spacecraft and ground segment readiness.</li>
-          <li>Supported Launch and Early Orbit Phase (LEOP) operations for SCOT-2, including initial acquisition and early health checks.</li>
-          <li>Preparing Sequence of Operations (SOO) with accurate, well-structured command execution timelines.</li>
+          <li>Supported <b>Launch and Early Orbit Phase (LEOP)</b> operations for <b>SCOT-2</b>, including initial acquisition and early health checks.</li>
+          <li>Preparing <b>Sequence of Operations (SOO)</b> with accurate, well-structured command execution timelines.</li>
           <li>Monitoring in-orbit spacecraft health and performance with cross-functional teams.</li>
           <li>Developing operational procedures and command plans, and supporting anomaly resolution with mission operations and ground systems teams.</li>
         </ul>
+        <div class="pills"><span class="tag hl">SCOT-2 LEOP</span><span class="tag">CDR</span><span class="tag">EM / FM testing</span><span class="tag">CONOPS</span><span class="tag">SOO</span></div>
+      </article>
+      <article class="job card spot reveal">
+        <span class="dot"></span>
+        <div class="job-top">
+          <div><h3>Satellite Operations Engineer</h3><p class="co">Azista Industries Pvt. Ltd. <span>Hyderabad</span></p></div>
+          <div class="when mono">Sep 2023 – Dec 2025</div>
+        </div>
+        <ul class="bul">
+          <li>Performed routine monitoring and assessment of <b>in-orbit LEO spacecraft</b> to ensure operational health and readiness.</li>
+          <li>Planned and executed <b>command uplink plans</b> for spacecraft configuration changes, enhancing mission performance.</li>
+          <li>Authored and maintained <b>standard operating procedures</b> to keep satellite operations consistent.</li>
+          <li>Collaborated with cross-functional teams to identify and resolve <b>anomalies</b>, ensuring mission success.</li>
+          <li>Conducted regression tests and validated operational procedures against mission requirements.</li>
+          <li>Analysed <b>telemetry</b> data to identify trends and potential issues, feeding proactive maintenance.</li>
+          <li>Developed <b>Python and Excel automation tools</b> for telemetry and satellite health data processing.</li>
+          <li>Supported <b>24/7 ground operations</b> and on-call anomaly handling.</li>
+        </ul>
+        <div class="pills"><span class="tag">In-orbit ops</span><span class="tag">Command planning</span><span class="tag">SOPs</span><span class="tag">Telemetry analysis</span><span class="tag">Automation</span></div>
       </article>
     </div>
   </div>
 </section>
 
-<section class="band" id="toolkit">
+<section class="section" id="toolkit">
   <div class="wrap">
-    <div class="sec-h">
-      <h2>Toolkit for orbit analysis, testing and ground operations</h2>
-      <p class="lede">The software I use to predict passes and plan around the orbit, and the spacecraft and ground segment knowledge behind each pass.</p>
+    <div class="sec-head reveal">
+      <span class="kicker">Toolkit</span>
+      <h2>Orbit analysis, ground links <span class="grad-text">and the spacecraft</span></h2>
+      <p class="lede">The software I use to predict passes and plan around the orbit, and the spacecraft and ground segment knowledge behind every pass.</p>
     </div>
-    <div class="kit">
-      <div class="scroll">
-        <table>
-          <thead><tr><th>Tool</th><th>What I use it for</th></tr></thead>
-          <tbody>
-            <tr><td>STK</td><td>Orbit determination, conjunction analysis, eclipse timing prediction, orbital parameters. Level-1 certified.</td></tr>
-            <tr><td>GMAT</td><td>Visibility analysis over ground stations and pass predictions with AOS and LOS windows.</td></tr>
-            <tr><td>Gpredict</td><td>Real-time satellite tracking and radio control integration, with azimuth vs elevation plots.</td></tr>
-            <tr><td>Python</td><td>Automation tools for telemetry and satellite health data; object-oriented design; Skyfield for orbit work.</td></tr>
-            <tr><td>C</td><td>Embedded programming: pointers, dynamic memory, structures and unions, preprocessor directives.</td></tr>
-            <tr><td>GitLab</td><td>Documentation, repositories, issues, merge requests, tags and labels for operations work.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="groups">
+    <div class="bento">
+      <article class="bx bx-a card spot reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-25 12 12)"/></svg></div>
+        <h3>Orbit and pass analysis</h3>
+        <p>Where the spacecraft will be, when a ground station can see it, and when it enters eclipse.</p>
+        <div class="viz">
+          <svg viewBox="0 0 320 170" aria-hidden="true">
+            <defs>
+              <radialGradient id="eg" cx="35%" cy="32%"><stop offset="0" stop-color="#2a6fc0"/><stop offset=".6" stop-color="#0d2a55"/><stop offset="1" stop-color="#050e20"/></radialGradient>
+              <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+              <radialGradient id="sun"><stop offset="0" stop-color="#ffd9a8"/><stop offset=".5" stop-color="#ff9a5c" stop-opacity=".5"/><stop offset="1" stop-color="#ff7a45" stop-opacity="0"/></radialGradient>
+            </defs>
+            <circle cx="30" cy="85" r="30" fill="url(#sun)"/><circle cx="30" cy="85" r="10" fill="#ffd9a8"/>
+            <rect x="170" y="49" width="150" height="72" fill="url(#sh)"/>
+            <path d="M60 85A110 40 0 0 1 280 85" fill="none" stroke="rgba(120,200,255,.35)" stroke-width="1.5" stroke-dasharray="3 5"/>
+            <circle cx="170" cy="85" r="36" fill="url(#eg)" stroke="rgba(56,225,255,.45)"/>
+            <path d="M150 64q10 6 6 16t10 10M176 58q-4 10 8 14M188 96q-10 4-6 12" fill="none" stroke="rgba(160,230,255,.35)" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M60 85A110 40 0 0 0 280 85" fill="none" stroke="rgba(120,200,255,.6)" stroke-width="1.5"/>
+            <g><circle r="12" fill="#ff7a45" opacity=".22"/><circle r="4.5" fill="#ff7a45"/><animateMotion dur="8s" repeatCount="indefinite" path="M280 85A110 40 0 0 1 60 85A110 40 0 0 1 280 85"/></g>
+            <text x="232" y="148" fill="#7a89a3" font-family="JetBrains Mono,monospace" font-size="11">eclipse</text>
+            <path d="M228 144l-14-12" stroke="#7a89a3" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="tools">
+          <div><b>STK</b><span>Orbit determination, conjunction analysis, eclipse timing prediction, orbital parameters. Level-1 certified.</span></div>
+          <div><b>GMAT</b><span>Visibility analysis over ground stations and pass predictions with AOS and LOS windows.</span></div>
+          <div><b>Gpredict</b><span>Real-time satellite tracking and radio control integration, with azimuth vs elevation plots.</span></div>
+          <div><b>Skyfield</b><span>Python library for orbit and position computations.</span></div>
+        </div>
+      </article>
+
+      <article class="bx bx-b card spot reveal" style="--d:.08s">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 13.5a7 7 0 0 0 9.9 0L4.5 3.6a7 7 0 0 0 0 9.9z"/><path d="M9.5 8.5 14 4"/><path d="M17 8a4 4 0 0 1 0 5M19.5 6a7 7 0 0 1 0 9"/></svg></div>
+        <h3>Ground segment and CCSDS links</h3>
+        <div class="viz">
+          <svg viewBox="0 0 420 140" aria-hidden="true">
+            <path d="M40 128h60" stroke="rgba(150,180,255,.3)"/>
+            <path d="M62 126l8-22h4l8 22" fill="none" stroke="#cfe9ff" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M48 96a26 26 0 0 0 44-26z" fill="rgba(56,225,255,.12)" stroke="#cfe9ff" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="80" cy="80" r="3" fill="#38e1ff"/>
+            <g transform="translate(360 34) rotate(-18)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#ffe3d4"/><rect x="-36" y="-5" width="24" height="10" fill="#5b8cff" stroke="#cfe9ff" stroke-width=".8"/><rect x="12" y="-5" width="24" height="10" fill="#5b8cff" stroke="#cfe9ff" stroke-width=".8"/></g>
+            <path class="up" d="M84 76Q210 10 344 40" fill="none" stroke="#ff7a45" stroke-width="2.2" stroke-linecap="round"/>
+            <path class="down" d="M350 50Q230 110 88 90" fill="none" stroke="#38e1ff" stroke-width="2.2" stroke-linecap="round"/>
+            <text x="186" y="30" fill="#ffb592" font-family="JetBrains Mono,monospace" font-size="12">TC uplink</text>
+            <text x="206" y="112" fill="#9eeaff" font-family="JetBrains Mono,monospace" font-size="12">TM downlink</text>
+          </svg>
+        </div>
+        <div class="packet mono" aria-label="CCSDS space packet: primary header of 6 octets, secondary header, user data field"><span class="p1">Primary header, 6 octets</span><span class="p2">Secondary header</span><span class="p3">User data field</span></div>
+        <ul class="chips"><li>CCSDS telemetry</li><li>CCSDS telecommand</li><li>SLE protocols</li><li>Mission Control Center</li></ul>
+      </article>
+
+      <article class="bx card spot reveal" style="--d:.12s">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
         <h3>Mission operations</h3>
-        <ul class="chips"><li>Flatsat testing</li><li>EM and FM testing</li><li>CDR support</li><li>Pre-launch activities</li><li>LEOP</li><li>CONOPS</li><li>SOO preparation</li><li>Command uplink planning</li><li>Anomaly resolution</li><li>Mission Control Center (MCC)</li></ul>
-        <h3>Ground segment and communications</h3>
-        <ul class="chips"><li>CCSDS telemetry (downlink)</li><li>CCSDS telecommand (uplink)</li><li>SLE protocols</li><li>UHF-band</li><li>S-band</li><li>X-band</li></ul>
+        <ul class="chips"><li>Flatsat testing</li><li>EM and FM testing</li><li>CDR support</li><li>Pre-launch</li><li>LEOP</li><li>CONOPS</li><li>SOO</li><li>Command planning</li><li>Anomaly resolution</li></ul>
+      </article>
+
+      <article class="bx card spot reveal" style="--d:.16s">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="8" width="6" height="8" rx="1"/><rect x="2" y="9.5" width="5" height="5"/><rect x="17" y="9.5" width="5" height="5"/><path d="M7 12h2M15 12h2M12 8V5"/></svg></div>
         <h3>Spacecraft subsystems</h3>
-        <ul class="chips"><li>CDH: OBC</li><li>EPS: solar panels, batteries, PCU</li><li>Comms: GPS and band antennas</li><li>ADCS: actuators and sensors</li><li>Thermal: heaters</li></ul>
-        <h3>Embedded and environment</h3>
-        <ul class="chips"><li>I2C</li><li>SPI</li><li>UART</li><li>GUI development</li><li>Linux (Ubuntu)</li><li>Windows</li></ul>
-      </div>
+        <div class="rows">
+          <div><b>CDH</b><span>On-board computer</span></div>
+          <div><b>EPS</b><span>Solar panels, batteries, PCU</span></div>
+          <div><b>COMMS</b><span>GPS and band antennas</span></div>
+          <div><b>ADCS</b><span>Actuators and sensors</span></div>
+          <div><b>TCS</b><span>Heaters</span></div>
+        </div>
+      </article>
+
+      <article class="bx bx-e card spot reveal" style="--d:.08s">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></div>
+        <h3>Programming and automation</h3>
+        <div class="tools">
+          <div><b>Python</b><span>Automation tools for telemetry and satellite health data; object-oriented design.</span></div>
+          <div><b>C</b><span>Pointers, dynamic memory, structures and unions, preprocessor directives.</span></div>
+          <div><b>GitLab</b><span>Documentation, repositories, issues, merge requests, tags and labels.</span></div>
+          <div><b>GUI</b><span>GUI development for operations tooling.</span></div>
+        </div>
+      </article>
+
+      <article class="bx bx-f card spot reveal" style="--d:.12s">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13v8M8 21h8"/><path d="M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M6.3 4.3a8 8 0 0 0 0 11.4M17.7 4.3a8 8 0 0 1 0 11.4"/></svg></div>
+        <h3>RF bands, interfaces and systems</h3>
+        <div class="bands mono" aria-label="Antenna bands: UHF around 0.4 gigahertz, S-band 2 to 4 gigahertz, X-band 8 to 12 gigahertz">
+          <div class="axis"></div>
+          <div class="bd" style="left:2%;width:14%;background:#9eeaff">UHF</div>
+          <div class="bd" style="left:38%;width:20%;background:#5b8cff;color:#fff">S-band</div>
+          <div class="bd" style="left:76%;width:22%;background:#ff7a45">X-band</div>
+          <small style="left:9%">~0.4 GHz</small><small style="left:48%">2–4 GHz</small><small style="left:87%">8–12 GHz</small>
+        </div>
+        <ul class="chips"><li>I2C</li><li>SPI</li><li>UART</li><li>Linux (Ubuntu)</li><li>Windows</li></ul>
+      </article>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="mrow"><span>Spacecraft operations</span><span>LEOP</span><span>SCOT-2</span><span>CONOPS</span><span>Sequence of Operations</span><span>Flight Model testing</span><span>Engineering Model testing</span><span>Flatsat testing</span><span>Critical Design Review</span><span>Command uplink planning</span><span>Anomaly resolution</span><span>Telemetry analysis</span></div>
+      <div class="mrow rev"><span>STK</span><span>GMAT</span><span>Gpredict</span><span>Skyfield</span><span>CCSDS TM/TC</span><span>SLE</span><span>UHF / S / X-band</span><span>Python</span><span>C</span><span>GitLab</span><span>Linux</span><span>I2C · SPI · UART</span><span>Verilog</span></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="projects" style="background:var(--panel-2)">
+<section class="section" id="projects">
   <div class="wrap">
-    <div class="sec-h">
-      <h2>Before satellites: digital design and embedded projects</h2>
+    <div class="sec-head reveal">
+      <span class="kicker">Projects</span>
+      <h2>Before satellites: <span class="grad-text">digital design and embedded</span></h2>
       <p class="lede">Built during my B.Tech in Electronics and Communication Engineering. They are where I learned to verify a design before trusting it.</p>
     </div>
     <div class="projects">
-      <article class="proj">
-        <div class="art"><svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-          <path class="k" d="M18 26H86M18 42H86M18 78H86M18 94H86"/>
-          <circle class="f" cx="18" cy="26" r="3.5"/><circle class="f" cx="18" cy="42" r="3.5"/><circle class="f" cx="18" cy="78" r="3.5"/><circle class="f" cx="18" cy="94" r="3.5"/>
-          <path class="k" d="M80 16Q96 34 80 52Q108 52 120 34Q108 16 80 16ZM74 16Q90 34 74 52"/>
-          <path class="k" d="M80 68Q96 86 80 104Q108 104 120 86Q108 68 80 68ZM74 68Q90 86 74 104"/>
-          <path class="k" d="M120 34H136V52H156M120 86H136V68H156"/>
-          <path class="k" d="M150 42Q166 60 150 78Q178 78 190 60Q178 42 150 42ZM144 42Q160 60 144 78"/>
-          <path class="r" d="M190 60H220"/><circle class="fr" cx="222" cy="60" r="5"/>
-        </svg></div>
-        <div class="pbody">
-          <h3>Dynamic CMOS parity checker</h3>
-          <p class="pmeta">Jun – Dec 2022. Verilog, DSCH, Microwind. Guide: B. Madhan Mohan</p>
-          <ul>
-            <li>Designed a dynamic CMOS circuit that detects even parity in binary inputs, written in Verilog HDL.</li>
-            <li>Simulated and verified it in DSCH and Microwind, with low power and a reduced transistor count.</li>
-          </ul>
-          <a class="more" href="https://lnkd.in/gFnsmpJU" target="_blank" rel="noopener">View on GitHub</a>
-        </div>
-      </article>
-      <article class="proj">
-        <div class="art"><svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-          <path class="k" d="M14 60H56M48 53l8 7-8 7"/>
-          <rect class="k" x="60" y="36" width="50" height="48" rx="4"/>
-          <circle class="k" cx="76" cy="52" r="6"/><circle class="k" cx="94" cy="68" r="6"/><path class="k" d="M81 56l8 8"/>
-          <path class="k" d="M110 48Q126 48 126 28H140M110 60H140M110 72Q126 72 126 92H140"/>
-          <rect class="k" x="140" y="16" width="36" height="24" rx="2"/><path class="k" d="M152 16V40M164 16V40"/>
-          <rect class="k" x="140" y="48" width="36" height="24" rx="2"/><path class="k" d="M152 48V72M164 48V72"/>
-          <rect class="k" x="140" y="80" width="36" height="24" rx="2"/><path class="k" d="M152 80V104M164 80V104"/>
-          <path class="r" d="M176 28H222M214 21l8 7-8 7"/>
-          <path class="k" d="M176 60H222M214 53l8 7-8 7M176 92H222M214 85l8 7-8 7"/>
-        </svg></div>
-        <div class="pbody">
-          <h3>1×3 router, design and verification</h3>
-          <p class="pmeta">Jan – May 2023. Verilog, Questasim, Xilinx ISE. Guide: Ryan Ebenezer</p>
-          <ul>
-            <li>Designed a router with FIFO buffers, an FSM, registers and synchronizers that routes data from one input to three outputs.</li>
-            <li>Simulated and verified it in Questasim and synthesized it with Xilinx ISE.</li>
-          </ul>
-          <a class="more" href="https://lnkd.in/ghEYU92S" target="_blank" rel="noopener">View on GitHub</a>
-        </div>
-      </article>
-      <article class="proj">
-        <div class="art"><svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-          <rect class="k" x="32" y="18" width="16" height="64" rx="8"/><circle class="k" cx="40" cy="92" r="13"/>
-          <path class="r" d="M40 92V44"/><circle class="fr" cx="40" cy="92" r="7"/>
-          <path class="k" d="M64 60H76M70 54l6 6-6 6"/>
-          <circle class="k" cx="120" cy="60" r="38"/><circle class="f" cx="120" cy="60" r="6"/>
-          <g class="k"><path d="M120 54C112 40 116 28 126 26C130 36 128 46 120 54Z"/><path d="M125 63C141 64 150 72 147 82C136 82 128 76 125 63Z"/><path d="M115 63C108 78 96 81 89 74C94 64 104 60 115 63Z"/></g>
-          <path class="r" d="M172 72V48H182V72H186V48H200V72H202V48H220V72H226"/>
-        </svg></div>
-        <div class="pbody">
-          <h3>Temperature-based fan speed controller</h3>
-          <p class="pmeta">May – Aug 2022. C, Arduino IDE, Proteus. Guide: B. Madhan Mohan</p>
-          <ul>
-            <li>Built an embedded system that adjusts cooling fan speed from real-time temperature sensor input.</li>
-            <li>Programmed the microcontroller in C with PWM motor control, simulated in Proteus and deployed via Arduino IDE.</li>
-          </ul>
-          <a class="more" href="https://lnkd.in/gWJMbD4g" target="_blank" rel="noopener">View on GitHub</a>
-        </div>
-      </article>
+      <div class="reveal">
+        <article class="proj card spot tilt">
+          <div class="art"><svg viewBox="0 0 240 120" aria-hidden="true">
+            <path class="k" pathLength="1" d="M18 26H86M18 42H86M18 78H86M18 94H86"/>
+            <circle class="f" cx="18" cy="26" r="3.5"/><circle class="f" cx="18" cy="42" r="3.5"/><circle class="f" cx="18" cy="78" r="3.5"/><circle class="f" cx="18" cy="94" r="3.5"/>
+            <path class="k" pathLength="1" d="M80 16Q96 34 80 52Q108 52 120 34Q108 16 80 16ZM74 16Q90 34 74 52"/>
+            <path class="k" pathLength="1" d="M80 68Q96 86 80 104Q108 104 120 86Q108 68 80 68ZM74 68Q90 86 74 104"/>
+            <path class="k" pathLength="1" d="M120 34H136V52H156M120 86H136V68H156"/>
+            <path class="k" pathLength="1" d="M150 42Q166 60 150 78Q178 78 190 60Q178 42 150 42ZM144 42Q160 60 144 78"/>
+            <path class="r" pathLength="1" d="M190 60H220"/><circle class="fr" cx="222" cy="60" r="5"/>
+          </svg></div>
+          <div class="pbody">
+            <h3>Dynamic CMOS parity checker</h3>
+            <div class="pmeta"><span>Jun – Dec 2022</span><span>Verilog</span><span>DSCH</span><span>Microwind</span></div>
+            <ul>
+              <li>Designed a dynamic CMOS circuit that detects even parity in binary inputs, written in Verilog HDL.</li>
+              <li>Simulated and verified in DSCH and Microwind, with low power and a reduced transistor count.</li>
+            </ul>
+            <a class="more" href="https://lnkd.in/gFnsmpJU" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </article>
+      </div>
+      <div class="reveal" style="--d:.1s">
+        <article class="proj card spot tilt">
+          <div class="art"><svg viewBox="0 0 240 120" aria-hidden="true">
+            <path class="k" pathLength="1" d="M14 60H56M48 53l8 7-8 7"/>
+            <rect class="k" pathLength="1" x="60" y="36" width="50" height="48" rx="4"/>
+            <circle class="k" pathLength="1" cx="76" cy="52" r="6"/><circle class="k" pathLength="1" cx="94" cy="68" r="6"/><path class="k" pathLength="1" d="M81 56l8 8"/>
+            <path class="k" pathLength="1" d="M110 48Q126 48 126 28H140M110 60H140M110 72Q126 72 126 92H140"/>
+            <rect class="k" pathLength="1" x="140" y="16" width="36" height="24" rx="2"/><path class="k" pathLength="1" d="M152 16V40M164 16V40"/>
+            <rect class="k" pathLength="1" x="140" y="48" width="36" height="24" rx="2"/><path class="k" pathLength="1" d="M152 48V72M164 48V72"/>
+            <rect class="k" pathLength="1" x="140" y="80" width="36" height="24" rx="2"/><path class="k" pathLength="1" d="M152 80V104M164 80V104"/>
+            <path class="r" pathLength="1" d="M176 28H222M214 21l8 7-8 7"/>
+            <path class="k" pathLength="1" d="M176 60H222M214 53l8 7-8 7M176 92H222M214 85l8 7-8 7"/>
+          </svg></div>
+          <div class="pbody">
+            <h3>1×3 router, design and verification</h3>
+            <div class="pmeta"><span>Jan – May 2023</span><span>Verilog</span><span>Questasim</span><span>Xilinx ISE</span></div>
+            <ul>
+              <li>Designed a router with FIFO buffers, an FSM, registers and synchronizers that routes one input to three outputs.</li>
+              <li>Simulated and verified in Questasim and synthesized with Xilinx ISE.</li>
+            </ul>
+            <a class="more" href="https://lnkd.in/ghEYU92S" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </article>
+      </div>
+      <div class="reveal" style="--d:.2s">
+        <article class="proj card spot tilt">
+          <div class="art"><svg viewBox="0 0 240 120" aria-hidden="true">
+            <rect class="k" pathLength="1" x="32" y="18" width="16" height="64" rx="8"/><circle class="k" pathLength="1" cx="40" cy="92" r="13"/>
+            <path class="r" pathLength="1" d="M40 92V44"/><circle class="fr" cx="40" cy="92" r="7"/>
+            <path class="k" pathLength="1" d="M64 60H76M70 54l6 6-6 6"/>
+            <circle class="k" pathLength="1" cx="120" cy="60" r="38"/><circle class="f" cx="120" cy="60" r="6"/>
+            <path class="k" pathLength="1" d="M120 54C112 40 116 28 126 26C130 36 128 46 120 54Z"/><path class="k" pathLength="1" d="M125 63C141 64 150 72 147 82C136 82 128 76 125 63Z"/><path class="k" pathLength="1" d="M115 63C108 78 96 81 89 74C94 64 104 60 115 63Z"/>
+            <path class="r" pathLength="1" d="M172 72V48H182V72H186V48H200V72H202V48H220V72H226"/>
+          </svg></div>
+          <div class="pbody">
+            <h3>Temperature-based fan speed controller</h3>
+            <div class="pmeta"><span>May – Aug 2022</span><span>C</span><span>Arduino IDE</span><span>Proteus</span></div>
+            <ul>
+              <li>Built an embedded system that adjusts cooling fan speed from real-time temperature sensor input.</li>
+              <li>Programmed in C with PWM motor control, simulated in Proteus and deployed via Arduino IDE.</li>
+            </ul>
+            <a class="more" href="https://lnkd.in/gWJMbD4g" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </article>
+      </div>
     </div>
 
-    <div class="repos-h">
-      <h3>Practice repositories on GitHub</h3>
-      <a href="https://github.com/OrsuVenkataKrishnaiah1235?tab=repositories" target="_blank" rel="noopener" style="font-weight:600;font-size:15px">All repositories</a>
+    <div class="sub-h reveal">
+      <h3>Open source on GitHub</h3>
+      <a href="https://github.com/OrsuVenkataKrishnaiah1235?tab=repositories" target="_blank" rel="noopener">All repositories →</a>
     </div>
-    <ul class="repos">
-      <li><a href="https://github.com/OrsuVenkataKrishnaiah1235/RTL-Coding" target="_blank" rel="noopener"><b>RTL-Coding</b><span>RTL and testbench practice in Verilog, worked through HDLBits</span><em>Verilog<br><s data-repo="RTL-Coding">18</s> stars</em></a></li>
-      <li><a href="https://github.com/OrsuVenkataKrishnaiah1235/Embedded_Systems_ST_Projects" target="_blank" rel="noopener"><b>Embedded_Systems_ST_Projects</b><span>Arduino microcontroller projects, beginner to advanced</span><em>C++<br><s data-repo="Embedded_Systems_ST_Projects">3</s> stars</em></a></li>
-      <li><a href="https://github.com/OrsuVenkataKrishnaiah1235/Router1-3-using-verilog" target="_blank" rel="noopener"><b>Router1-3-using-verilog</b><span>The 1×3 router design in Verilog</span><em>Verilog</em></a></li>
-      <li><a href="https://github.com/OrsuVenkataKrishnaiah1235/System-Verilog" target="_blank" rel="noopener"><b>System-Verilog</b><span>SystemVerilog from fundamentals to advanced techniques</span><em>SystemVerilog</em></a></li>
-      <li><a href="https://github.com/OrsuVenkataKrishnaiah1235/C-Programming" target="_blank" rel="noopener"><b>C-Programming</b><span>C practice problems from beginner to advanced</span><em>C</em></a></li>
-      <li><a href="https://github.com/OrsuVenkataKrishnaiah1235/Python-Programming" target="_blank" rel="noopener"><b>Python-Programming</b><span>Python problems with object-oriented design and data structures</span><em>Python</em></a></li>
-    </ul>
+    <div class="repos">
+      <a class="repo card spot reveal" href="https://github.com/OrsuVenkataKrishnaiah1235/RTL-Coding" target="_blank" rel="noopener"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M4 16a4 4 0 0 1 4-4h12"/></svg>RTL-Coding</b><p>RTL and testbench practice in Verilog, worked through HDLBits.</p><div class="meta"><span class="lang" style="--c:#b2b7f8">Verilog</span><span class="star"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span data-repo="RTL-Coding">18</span></span></div></a>
+      <a class="repo card spot reveal" style="--d:.06s" href="https://github.com/OrsuVenkataKrishnaiah1235/Embedded_Systems_ST_Projects" target="_blank" rel="noopener"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M4 16a4 4 0 0 1 4-4h12"/></svg>Embedded_Systems_ST_Projects</b><p>Arduino microcontroller projects, beginner to advanced.</p><div class="meta"><span class="lang" style="--c:#f34b7d">C++</span><span class="star"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span data-repo="Embedded_Systems_ST_Projects">3</span></span></div></a>
+      <a class="repo card spot reveal" style="--d:.12s" href="https://github.com/OrsuVenkataKrishnaiah1235/Router1-3-using-verilog" target="_blank" rel="noopener"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M4 16a4 4 0 0 1 4-4h12"/></svg>Router1-3-using-verilog</b><p>The 1×3 router design in Verilog.</p><div class="meta"><span class="lang" style="--c:#b2b7f8">Verilog</span></div></a>
+      <a class="repo card spot reveal" href="https://github.com/OrsuVenkataKrishnaiah1235/System-Verilog" target="_blank" rel="noopener"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M4 16a4 4 0 0 1 4-4h12"/></svg>System-Verilog</b><p>SystemVerilog from fundamentals to advanced techniques.</p><div class="meta"><span class="lang" style="--c:#dae1c2">SystemVerilog</span></div></a>
+      <a class="repo card spot reveal" style="--d:.06s" href="https://github.com/OrsuVenkataKrishnaiah1235/C-Programming" target="_blank" rel="noopener"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M4 16a4 4 0 0 1 4-4h12"/></svg>C-Programming</b><p>C practice problems from beginner to advanced.</p><div class="meta"><span class="lang" style="--c:#a8b9cc">C</span><span class="star"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span data-repo="C-Programming">1</span></span></div></a>
+      <a class="repo card spot reveal" style="--d:.12s" href="https://github.com/OrsuVenkataKrishnaiah1235/Python-Programming" target="_blank" rel="noopener"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M4 16a4 4 0 0 1 4-4h12"/></svg>Python-Programming</b><p>Python problems with object-oriented design and data structures.</p><div class="meta"><span class="lang" style="--c:#4f8fd6">Python</span></div></a>
+    </div>
   </div>
 </section>
 
-<section class="band" id="education">
+<section class="section" id="education">
   <div class="wrap">
-    <div class="sec-h">
-      <h2>Electronics and communication engineering at IIIT RGUKT</h2>
+    <div class="sec-head reveal">
+      <span class="kicker">Education</span>
+      <h2>Electronics and communication <span class="grad-text">at IIIT RGUKT</span></h2>
     </div>
     <div class="edu">
-      <div>
-        <h3 class="col">Education</h3>
-        <div class="item"><b>B.Tech, Electronics and Communication Engineering</b><span>IIIT RGUKT Kadapa (RK Valley), Andhra Pradesh. 2019 – 2023. CGPA 8.2</span></div>
-        <div class="item"><b>Pre-University Course (MPC)</b><span>IIIT RGUKT Kadapa (RK Valley), Andhra Pradesh. 2017 – 2019. CGPA 7.8</span></div>
+      <div class="card spot reveal">
+        <h3 class="ttl">Education</h3>
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg></div><div><b>B.Tech, Electronics and Communication Engineering</b><span>IIIT RGUKT Kadapa (RK Valley), Andhra Pradesh, 2019 – 2023</span><span class="gpa">CGPA 8.2</span></div></div>
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a3 3 0 0 1 3 3v12H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h6"/></svg></div><div><b>Pre-University Course (MPC)</b><span>IIIT RGUKT Kadapa (RK Valley), Andhra Pradesh, 2017 – 2019</span><span class="gpa">CGPA 7.8</span></div></div>
       </div>
-      <div>
-        <h3 class="col">Certifications</h3>
-        <div class="item"><b>Level-1 STK (Systems Tool Kit) training</b><span>2023</span></div>
-        <div class="item"><b>VLSI Digital Design (Frontend RTL) and Life Skills Training</b><span>Sure Trust, 2023</span></div>
-        <div class="item"><b>Python 101 for Data Science, Certificate of Excellence</b><span>Cognitive Class, 2021</span></div>
+      <div class="card spot reveal" style="--d:.1s">
+        <h3 class="ttl">Certifications</h3>
+        <div class="item"><div class="ico o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg></div><div><b>Level-1 STK (Systems Tool Kit) training</b><span>2023</span></div></div>
+        <div class="item"><div class="ico o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg></div><div><b>VLSI Digital Design (Frontend RTL) and Life Skills Training</b><span>Sure Trust, 2023</span></div></div>
+        <div class="item"><div class="ico o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg></div><div><b>Python 101 for Data Science, Certificate of Excellence</b><span>Cognitive Class, 2021</span></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band contact" id="contact">
+<section class="section" id="contact">
   <div class="wrap">
-    <div>
-      <h2>Get in touch</h2>
-      <p>Email is the fastest way to reach me about satellite operations, mission planning or ground segment work.</p>
-      <a class="mail" href="mailto:orsuvenkatakrishnaiah2@gmail.com">orsuvenkatakrishnaiah2@gmail.com</a>
-    </div>
-    <div class="acts">
-      <a class="btn solid" href="ORSU_Venkata_Krishnaiah_Resume.pdf" download>Download résumé</a>
-      <a class="btn" href="tel:+916304968047">+91 63049 68047</a>
-      <a class="btn" href="https://www.linkedin.com/in/orsu-venkata-krishnaiah" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/OrsuVenkataKrishnaiah1235" target="_blank" rel="noopener">GitHub</a>
+    <div class="contact-card reveal">
+      <span class="kicker">Contact</span>
+      <h2>Let's talk about <span class="grad-text">your next mission</span></h2>
+      <p class="lede">Satellite operations, mission planning or ground segment work: email is the fastest way to reach me.</p>
+      <div class="mailrow">
+        <a class="mail" href="mailto:orsuvenkatakrishnaiah2@gmail.com">orsuvenkatakrishnaiah2@gmail.com</a>
+        <button class="btn btn-sm" id="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Copy</button>
+      </div>
+      <div class="acts">
+        <a class="btn btn-grad" href="ORSU_Venkata_Krishnaiah_Resume.pdf" download>Download résumé</a>
+        <a class="btn" href="tel:+916304968047">+91 63049 68047</a>
+        <a class="btn" href="https://www.linkedin.com/in/orsu-venkata-krishnaiah" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/OrsuVenkataKrishnaiah1235" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </div>
   </div>
 </section>
 </main>
 
-<footer class="band" style="padding-block:22px">
-  <div class="wrap"><span>© 2026 Orsu Venkata Krishnaiah</span><span>Satellite Operations Engineer, Bengaluru</span></div>
+<footer>
+  <div class="foot">
+    <span class="sky"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#0b1222" stroke="rgba(150,180,255,.25)"/><circle cx="32" cy="32" r="10" fill="url(#lg)"/><ellipse cx="32" cy="32" rx="23" ry="8.5" fill="none" stroke="url(#lg)" stroke-width="3" transform="rotate(-28 32 32)"/><circle cx="51.5" cy="21.5" r="4.5" fill="#ff7a45"/></svg>Clear skies ahead.</span>
+    <span>© 2026 Orsu Venkata Krishnaiah, Bengaluru</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
 </footer>
+<div class="toast" id="toast" role="status"><span class="pulse"></span><span id="toast-t">Email copied</span></div>
 
 <script>
-{
-  const rad = Math.PI / 180;
-  const RE = 6371, ALT = 550, K = RE / (RE + ALT), MASK = 5;
-  const HEAD = 192 * rad, OFF = 268, OFFB = 282 * rad, STEP = 7; /* ~1 s of ground track per step */
-  const pts = [];
-  for (let s = -2800; s <= 2800; s += STEP) {
-    const e = OFF * Math.sin(OFFB) + s * Math.sin(HEAD);
-    const n = OFF * Math.cos(OFFB) + s * Math.cos(HEAD);
-    const lam = Math.hypot(e, n) / RE;
-    const el = Math.atan2(Math.cos(lam) - K, Math.sin(lam)) / rad;
-    if (el < MASK) continue;
-    const az = (Math.atan2(e, n) / rad + 360) % 360;
-    const rg = Math.sqrt(RE * RE + (RE + ALT) ** 2 - 2 * RE * (RE + ALT) * Math.cos(lam));
-    pts.push({ az, el, rg });
-  }
-  const N = pts.length;
-  let top = 0;
-  pts.forEach((p, i) => { if (p.el > pts[top].el) top = i; });
+(() => {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const TAU = Math.PI * 2, rad = Math.PI / 180;
+  const safe = (name, fn) => { try { fn(); } catch (e) { console.error(name, e); } };
 
-  const sky = document.getElementById('sky');
-  const out = { az: document.getElementById('r-az'), el: document.getElementById('r-el'), rg: document.getElementById('r-rg'), los: document.getElementById('r-los') };
-  const mmss = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.round(s % 60)).padStart(2, '0');
-  let geo = null, cur = top / (N - 1);
-
-  function render(f) {
-    if (!geo) return;
-    const i = Math.max(0, Math.min(N - 1, Math.round(f * (N - 1))));
-    const [x, y] = geo.xy[i];
-    geo.sat.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')');
-    geo.past.style.strokeDashoffset = (geo.L - geo.cum[i]).toFixed(1);
-    const p = pts[i];
-    out.az.textContent = p.az.toFixed(1) + '°';
-    out.el.textContent = p.el.toFixed(1) + '°';
-    out.rg.textContent = Math.round(p.rg).toLocaleString('en-IN') + ' km';
-    out.los.textContent = mmss(((N - 1 - i) * STEP) / 6.99);
-  }
-
-  function draw() {
-    const W = sky.clientWidth, H = sky.clientHeight;
-    if (!W || !H) return;
-    const R = Math.max(60, Math.min(W, H) / 2 - 26), cx = W / 2, cy = H / 2;
-    const P = p => { const r = R * (90 - p.el) / 90, a = p.az * rad; return [cx + r * Math.sin(a), cy - r * Math.cos(a)]; };
-    const xy = pts.map(P);
-    const cum = [0];
-    for (let i = 1; i < N; i++) cum.push(cum[i - 1] + Math.hypot(xy[i][0] - xy[i - 1][0], xy[i][1] - xy[i - 1][1]));
-    const d = xy.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('');
-    let g = '';
-    [60, 30, 5, 0].forEach(e => {
-      const r = R * (90 - e) / 90;
-      const st = e === 0 ? 'stroke="var(--ink)" stroke-width="1.5"' : e === 5 ? 'stroke="var(--mute)" stroke-dasharray="2 5"' : 'stroke="var(--line)"';
-      g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r.toFixed(1) + '" fill="none" ' + st + '/>';
-    });
-    for (let a = 0; a < 360; a += 30) {
-      const t = a * rad;
-      g += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + R * Math.sin(t)).toFixed(1) + '" y2="' + (cy - R * Math.cos(t)).toFixed(1) + '" stroke="var(--line)"/>';
+  /* starfield */
+  safe('stars', () => {
+    const c = document.getElementById('stars'), x = c.getContext('2d');
+    let W = 0, H = 0, stars = [], shoot = null, nextShoot = 0, last = 0;
+    function size() {
+      const nw = innerWidth, nh = innerHeight;
+      if (stars.length && nw === W && Math.abs(nh - H) < 140) return;
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      W = nw; H = nh; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      let s = 7; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+      const n = Math.min(340, Math.round(W * H / 5000));
+      stars = Array.from({ length: n }, () => ({ x: rnd() * W, y: rnd() * H, r: rnd() < .07 ? 1.5 : rnd() * .9 + .3, a: .3 + rnd() * .7, p: rnd() * TAU, s: .4 + rnd() * 1.6, h: rnd() < .14 ? '#9eeaff' : rnd() < .08 ? '#ffd2bf' : '#ffffff' }));
+      draw(performance.now());
     }
-    [['N', 0], ['E', 90], ['S', 180], ['W', 270]].forEach(([l, a]) => {
-      const t = a * rad, r = R + 15;
-      g += '<text x="' + (cx + r * Math.sin(t)).toFixed(1) + '" y="' + (cy - r * Math.cos(t)).toFixed(1) + '" text-anchor="middle" dominant-baseline="central" style="font-weight:700">' + l + '</text>';
+    function draw(t) {
+      x.clearRect(0, 0, W, H);
+      for (const st of stars) {
+        x.globalAlpha = RM ? st.a : st.a * (.55 + .45 * Math.sin(t / 1000 * st.s + st.p));
+        x.fillStyle = st.h; x.beginPath(); x.arc(st.x, st.y, st.r, 0, TAU); x.fill();
+      }
+      x.globalAlpha = 1;
+      if (shoot) {
+        const k = (t - shoot.t0) / 1000;
+        if (k >= 1) shoot = null;
+        else {
+          const hx = shoot.x + shoot.dx * k, hy = shoot.y + shoot.dy * k, tx = hx - shoot.dx * .28, ty = hy - shoot.dy * .28;
+          const g = x.createLinearGradient(hx, hy, tx, ty);
+          g.addColorStop(0, 'rgba(255,255,255,' + (1 - k).toFixed(2) + ')'); g.addColorStop(1, 'rgba(158,234,255,0)');
+          x.strokeStyle = g; x.lineWidth = 1.5; x.beginPath(); x.moveTo(hx, hy); x.lineTo(tx, ty); x.stroke();
+        }
+      }
+    }
+    function loop(t) {
+      if (!document.hidden && t - last > 33) {
+        last = t;
+        if (!shoot && t > nextShoot) { shoot = { x: Math.random() * W * .7, y: Math.random() * H * .45, dx: 300 + Math.random() * 240, dy: 120 + Math.random() * 140, t0: t }; nextShoot = t + 6000 + Math.random() * 8000; }
+        draw(t);
+      }
+      requestAnimationFrame(loop);
+    }
+    size(); addEventListener('resize', size);
+    if (!RM) { nextShoot = performance.now() + 3000; requestAnimationFrame(loop); }
+  });
+
+  /* the globe */
+  safe('globe', () => {
+    const cv = document.getElementById('globe'); if (!cv) return;
+    const ctx = cv.getContext('2d');
+    const LAND = '33:006e,39:0077c,46:001df8801,52:0017fe08008,58:00053fc10004,64:001343f00020f0c,70:001000fe00000f,76:000d183f800041ff8,82:0007b787f00004bffce,88:0f81ede1fc00600fffffe,94:0fffc3587f001f817ffffffc,100:8fffffe31f8003fbfdfffffff,105:efffffe1c78500eeffffffffff8,111:03fffff561e0601ddffffffffffc,117:07fffff8183800077ffffffffffff8,122:07fffff8180e0001effffffffffff7,128:0fe7fffc0e0080003ebffffffffffe78,133:00c1ffff07a00000059ffffffffffe06,139:00a03fffc0fc00001871ffffffffffe038,144:00801ffff87f00000214fffffffffffe038,149:02000fffff7fe00001425fffffffffffe018,154:00000bffffdff8000059ffffffffffffff808,159:000001fffff7fe0000177ffffffffffffffe,164:0000007ffffffe0000001fffffffffffffffd,169:0000005ffffff46000000ffffffffffffffffd,173:0000000ffffffe20000007ffffffffffffffff8,178:0000000fffffff80000000ffff4f9ffffffffff8,182:0000000fffffffa00000003f9fcbe7ffffffffff,187:00000007ffffff800000007f9bf03cfffffffffff18,191:00000003ffffffc00000001f8b3c439ffffffffff,195:00000003ffffff8000000007c26c7ff3ffffffffee04,199:00000001ffffffc000000003e0893ffe7ffffffff8404,203:00000000ffffffc000000000780467ff8fffffffff8408,207:000000007ffffff00000000008fc00affffffffffff8c3,211:000000001ffffff80000000003ff0089fffffffffffe09e,214:0000000007fffff00000000003ffc000ffffffffffffe0a,218:0000000003fffff00000000001fffc603ffffffffffffe08,221:00000000017ffff000000000007fff9fffffffffffffff8,224:0000000000bff90c00000000003ffffffffdfffffffffff,227:00000000005ff00600000000003ffffffcff3ffffffffffc,230:000000000017f80100000000003fffffffbfe1ffffffffff,233:00000000000bf80000000000001fffffffe7fc88ffffffffc,235:000000000004fc0000000000001ffffffff9ffe03fffffffc8,238:0000000000007c0160000000000ffffffffe7ffe07ffefffe,240:0000000000003e0c0c0000000007ffffffffbffe01ffc7fe4,242:0000800000003f0c00c000000003ffffffffcfff003fc0ff3,244:0000000000000ffc04cc00000001fffffffff3ff000fe03fc008,246:00000000000001fe000000000000fffffffffcff0007e00ff006,248:000000000000000fc00000000000fffffffffe7f0001e001fe01,250:0000000000000003e000000000007fffffffffde000078007f806,251:00000000000000006000000000003ffffffffff0000038002fc,252:00000000000000002034000000001ffffffffff0c0001c0013c014,253:00000000000000001077e000000007ffffffffffc0000c00008,254:00000000000000000efff800000003ffffffffffc00005000c0001,255:000000000000000000fffc00000001ffffffffffe0000080020001,256:0000000000000000007fffc00000007f0fffffffe000000001803,256:0000000000000000007ffff00000000003ffffffc00000000cc07,257:0000000000000000007ffff00000000001ffffffc00000000340f,257:000000000000000000fffff80000000001ffffff0000000001e3f8,257:000000000000000001fffff00000000001fffffe0000000000e3f,257:000000000000000001ffffff0000000001fffffc0000000000e1f303,257:000000000000000001ffffffe000000000fffff8000000000071f701bc08,256:000000000000000003fffffff800000000fffff00000000000600600fe,256:000000000000000003fffffffe000000007ffff000000000002000003f7,255:000000000000000001fffffffe000000007fffe000000000001e00003f,254:000000000000000001fffffffc00000000ffffe0000000000001a48033008,253:000000000000000001fffffff800000000ffffc000000000000024000301,252:000000000000000000fffffff000000000ffffc000000000000000204,251:000000000000000000ffffffe000000001ffffc000000000000000788,250:000000000000000000ffffffc000000003ffff8300000000000001e18,248:000000000000000000ffffff800000000fffff0e0000000000003fc3,246:0000000000000000007fffff000000001ffffc78000000000001ffde000004,244:0000000000000000003ffffe000000003fffe0e0000000000007fff800002,242:0000000000000000003ffffc000000003fff81c000000000003ffff,240:0000000000000000007ffff8000000007ffe07000000000007ffffe,238:0000000000000000007fffe000000000fffe0e00000000003fffffc,235:000000000000000000ffff0000000001fff8380000000000ffffff,233:000000000000000001fff80000000003ffc0400000000003fffffe,230:000000000000000003fff00000000007ff0000000000000ffffff8,227:000000000000000007ffe0000000001ffc0000000000007fffffc,224:00000000000000000fff80000000003fe0000000000000fffffe,221:00000000000000001ffe00000000007f80000000000007fffff,218:00000000000000003ff80000000000fc0000000000001fc3ff8,214:0000000000000000ffe00000000003e0000000000001f81ff8,211:0000000000000001ff00000000000000000000000002001fc,207:0000000000000003fe0000000000000000000000000000fc,203:000000000000000ff8000000000000000000000000000780008,199:000000000000001f8000000000000000000000000000000008,195:000000000000003f000000000000000000000000000000008,191:00000000000000f80000000000000000000000000004003,187:00000000000000f0000000000000000000000000004002,182:00000000000007c00000000000000000000000000000c,178:0000000000000f000000000000000000000000000018,173:0000000000003e,169:00000000000078,164:000000000000e,159:00000000000384,154:000000000007,149:000000000006,144:0';
+    const raw = [];
+    LAND.split(',').forEach((row, k) => {
+      const i = row.indexOf(':'), n = +row.slice(0, i), hx = row.slice(i + 1);
+      const la = (82.6 - k * 1.4) * rad, cl = Math.cos(la), sl = Math.sin(la);
+      for (let j = 0; j < n; j++) {
+        const h = j >> 2; if (h >= hx.length) break;
+        if ((parseInt(hx[h], 16) >> (3 - (j & 3))) & 1) { const lo = (-180 + (j + .5) * 360 / n) * rad; raw.push(cl * Math.cos(lo), cl * Math.sin(lo), sl); }
+      }
     });
-    [30, 60].forEach(e => {
-      const r = R * (90 - e) / 90;
-      g += '<text x="' + (cx + r * 0.707 + 4).toFixed(1) + '" y="' + (cy + r * 0.707 + 14).toFixed(1) + '" style="fill:var(--mute)">' + e + '°</text>';
+    const D = new Float32Array(raw), ND = D.length / 3;
+    const vec = (la, lo) => [Math.cos(la * rad) * Math.cos(lo * rad), Math.cos(la * rad) * Math.sin(lo * rad), Math.sin(la * rad)];
+    const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const rotz = (v, a) => { const c = Math.cos(a), s = Math.sin(a); return [v[0] * c - v[1] * s, v[0] * s + v[1] * c, v[2]]; };
+    const GS = vec(13.0, 77.6);
+    const INC = 97.5 * rad, RV = 1.16, RREAL = 1 + 550 / 6371, FOOT = Math.acos(1 / RREAL), MASK = 5 * rad;
+    let camLon = 60 * rad, camLat = 14 * rad, spin = -47.6 * rad;
+    const g0 = rotz(GS, spin), lg = Math.atan2(g0[1], g0[0]), pg = Math.asin(g0[2]);
+    const OM = lg + Math.asin(Math.max(-1, Math.min(1, -Math.cos(INC) * Math.sin(pg) / (Math.sin(INC) * Math.cos(pg)))));
+    const P = [Math.cos(OM), Math.sin(OM), 0], Q = [-Math.sin(OM) * Math.cos(INC), Math.cos(OM) * Math.cos(INC), Math.sin(INC)];
+    let u = Math.atan2(dot3(g0, Q), dot3(g0, P)) - 13 * rad, rev = 1;
+    const SPIN = TAU / 52, ORB = TAU / 19;
+    const orbit = (uu, r) => { const c = Math.cos(uu), s = Math.sin(uu); return [r * (c * P[0] + s * Q[0]), r * (c * P[1] + s * Q[1]), r * (c * P[2] + s * Q[2])]; };
+    let W = 0, H = 0, R = 0, cx = 0, cy = 0, glow, body, rim;
+    let cc, sc, cp, sp;
+    const cam = () => { cc = Math.cos(camLon); sc = Math.sin(camLon); cp = Math.cos(camLat); sp = Math.sin(camLat); };
+    const proj = v => { const X = v[0] * cc + v[1] * sc, Y = -v[0] * sc + v[1] * cc, Z = v[2]; return [Y, cp * Z - sp * X, sp * Z + cp * X]; };
+    const scr = p => [cx + R * p[0], cy - R * p[1]];
+    const L = [-.45, .5, .74];
+    const hud = { ssp: document.getElementById('t-ssp'), link: document.getElementById('t-link'), el: document.getElementById('t-el'), rev: document.getElementById('t-rev') };
+    let hudT = 0, dash = 0, last = 0, running = false, visible = true;
+
+    function size() {
+      const b = cv.getBoundingClientRect(); if (!b.width) return;
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      W = b.width; H = b.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      R = Math.min(W, H) * .335; cx = W / 2; cy = H * .48;
+      glow = ctx.createRadialGradient(cx, cy, R * .92, cx, cy, R * 1.5);
+      glow.addColorStop(0, 'rgba(56,225,255,.30)'); glow.addColorStop(.3, 'rgba(70,140,255,.10)'); glow.addColorStop(1, 'rgba(70,140,255,0)');
+      body = ctx.createRadialGradient(cx - R * .38, cy - R * .42, R * .05, cx, cy, R * 1.02);
+      body.addColorStop(0, '#12386a'); body.addColorStop(.5, '#0a1c38'); body.addColorStop(1, '#030914');
+      rim = ctx.createRadialGradient(cx, cy, R * .82, cx, cy, R);
+      rim.addColorStop(0, 'rgba(56,225,255,0)'); rim.addColorStop(1, 'rgba(56,225,255,.3)');
+    }
+
+    function satGlyph(s, pAhead, k) {
+      const ang = Math.atan2(pAhead[1] - s[1], pAhead[0] - s[0]);
+      const halo = ctx.createRadialGradient(s[0], s[1], 0, s[0], s[1], 22 * k);
+      halo.addColorStop(0, 'rgba(255,150,100,.65)'); halo.addColorStop(1, 'rgba(255,122,69,0)');
+      ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(s[0], s[1], 22 * k, 0, TAU); ctx.fill();
+      ctx.save(); ctx.translate(s[0], s[1]); ctx.rotate(ang); ctx.scale(k, k);
+      ctx.fillStyle = '#5b8cff'; ctx.strokeStyle = 'rgba(207,233,255,.9)'; ctx.lineWidth = .8;
+      ctx.fillRect(-3, -15, 6, 9); ctx.strokeRect(-3, -15, 6, 9); ctx.fillRect(-3, 6, 6, 9); ctx.strokeRect(-3, 6, 6, 9);
+      ctx.fillStyle = '#ffe3d4'; ctx.fillRect(-4, -4, 8, 8);
+      ctx.restore();
+    }
+
+    function trail(front, k) {
+      for (let i = 0; i < 40; i++) {
+        const p1 = proj(orbit(u - (i + 1) * .026, RV)), p2 = proj(orbit(u - i * .026, RV));
+        if ((p2[2] >= 0) !== front) continue;
+        const a = 1 - i / 40, s1 = scr(p1), s2 = scr(p2);
+        ctx.strokeStyle = 'rgba(255,140,90,' + (a * a * .95).toFixed(3) + ')'; ctx.lineWidth = (2.8 * a + .4) * k;
+        ctx.beginPath(); ctx.moveTo(s1[0], s1[1]); ctx.lineTo(s2[0], s2[1]); ctx.stroke();
+      }
+    }
+
+    function frame(t) {
+      if (!W) return;
+      const dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
+      if (!RM) { spin += SPIN * dt; const nu = u + ORB * dt; if (Math.floor(nu / TAU) > Math.floor(u / TAU)) rev++; u = nu; dash -= dt * 36; }
+      cam();
+      const k = Math.max(.7, Math.min(1.25, R / 210));
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+
+      /* orbit ring split into the half behind and the half in front */
+      const front = new Path2D(), back = new Path2D();
+      let pf = null, ps = null;
+      for (let i = 0; i <= 200; i++) {
+        const p = proj(orbit(i / 200 * TAU, RV)), s = scr(p), f = p[2] >= 0, path = f ? front : back;
+        if (pf === null) path.moveTo(s[0], s[1]);
+        else if (pf !== f) { path.moveTo(ps[0], ps[1]); path.lineTo(s[0], s[1]); }
+        else path.lineTo(s[0], s[1]);
+        pf = f; ps = s;
+      }
+      ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(120,190,255,.2)'; ctx.stroke(back);
+
+      const sI = orbit(u, RV), spp = proj(sI), ss = scr(spp), sAhead = scr(proj(orbit(u + .03, RV)));
+      const sFront = spp[2] >= 0;
+      if (!sFront) { trail(false, k); satGlyph(ss, sAhead, k * .85); }
+
+      ctx.fillStyle = body; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
+
+      /* graticule, fixed to the Earth */
+      const a = spin - camLon, ca = Math.cos(a), sa = Math.sin(a);
+      const ep = (e) => { const X = e[0] * ca - e[1] * sa, Y = e[0] * sa + e[1] * ca; return [Y, cp * e[2] - sp * X, sp * e[2] + cp * X]; };
+      const grat = new Path2D();
+      const addLine = (pts) => { let on = false; for (const v of pts) { const p = ep(v); if (p[2] > 0) { const s = scr(p); on ? grat.lineTo(s[0], s[1]) : grat.moveTo(s[0], s[1]); on = true; } else on = false; } };
+      for (let la = -60; la <= 60; la += 30) { const pts = []; for (let lo = 0; lo <= 360; lo += 6) pts.push(vec(la, lo)); addLine(pts); }
+      for (let lo = 0; lo < 360; lo += 30) { const pts = []; for (let la = -84; la <= 84; la += 6) pts.push(vec(la, lo)); addLine(pts); }
+      ctx.strokeStyle = 'rgba(120,200,255,.07)'; ctx.lineWidth = 1; ctx.stroke(grat);
+
+      /* land dots, lit from the upper left */
+      const bk = [new Path2D(), new Path2D(), new Path2D(), new Path2D()], r0 = R * .0068;
+      for (let i = 0; i < ND; i++) {
+        const ex = D[i * 3], ey = D[i * 3 + 1], ez = D[i * 3 + 2];
+        const X = ex * ca - ey * sa, Y = ex * sa + ey * ca, z = sp * ez + cp * X;
+        if (z <= .03) continue;
+        const y = cp * ez - sp * X, lit = Y * L[0] + y * L[1] + z * L[2];
+        const b = lit > .6 ? 3 : lit > .3 ? 2 : lit > 0 ? 1 : 0;
+        const px = cx + R * Y, py = cy - R * y, r = r0 * (.5 + .65 * z);
+        bk[b].moveTo(px + r, py); bk[b].arc(px, py, r, 0, TAU);
+      }
+      const cols = ['rgba(60,100,160,.6)', 'rgba(80,160,225,.8)', 'rgba(120,215,255,.92)', 'rgba(210,246,255,1)'];
+      bk.forEach((p, i) => { ctx.fillStyle = cols[i]; ctx.fill(p); });
+      ctx.fillStyle = rim; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
+
+      /* coverage footprint of the satellite */
+      const n = [sI[0] / RV, sI[1] / RV, sI[2] / RV];
+      let e1 = [n[1], -n[0], 0]; const l1 = Math.hypot(e1[0], e1[1]) || 1; e1 = [e1[0] / l1, e1[1] / l1, 0];
+      const e2 = [n[1] * e1[2] - n[2] * e1[1], n[2] * e1[0] - n[0] * e1[2], n[0] * e1[1] - n[1] * e1[0]];
+      const fp = new Path2D(); let allFront = true, on = false;
+      for (let i = 0; i <= 72; i++) {
+        const t2 = i / 72 * TAU, c = Math.cos(FOOT), s = Math.sin(FOOT) ;
+        const v = [c * n[0] + s * (Math.cos(t2) * e1[0] + Math.sin(t2) * e2[0]), c * n[1] + s * (Math.cos(t2) * e1[1] + Math.sin(t2) * e2[1]), c * n[2] + s * (Math.cos(t2) * e1[2] + Math.sin(t2) * e2[2])];
+        const p = proj(v);
+        if (p[2] > 0) { const q = scr(p); on ? fp.lineTo(q[0], q[1]) : fp.moveTo(q[0], q[1]); on = true; } else { on = false; allFront = false; }
+      }
+      if (allFront) { ctx.fillStyle = 'rgba(255,122,69,.08)'; ctx.fill(fp); }
+      ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(255,150,100,.5)'; ctx.lineWidth = 1.2; ctx.stroke(fp); ctx.setLineDash([]);
+
+      /* ground station and link */
+      const gI = rotz(GS, spin), gp = proj(gI), gs = scr(gp);
+      const sr = [n[0] * RREAL, n[1] * RREAL, n[2] * RREAL], dv = [sr[0] - gI[0], sr[1] - gI[1], sr[2] - gI[2]];
+      const el = Math.asin(dot3(dv, gI) / Math.hypot(dv[0], dv[1], dv[2]));
+      const contact = el > MASK;
+      const sHidden = !sFront && (spp[0] * spp[0] + spp[1] * spp[1]) < 1;
+      if (gp[2] > 0) {
+        const col = contact ? '62,230,160' : '255,150,100';
+        if (contact && !sHidden) {
+          ctx.strokeStyle = 'rgba(62,230,160,.18)'; ctx.lineWidth = 6 * k; ctx.beginPath(); ctx.moveTo(gs[0], gs[1]); ctx.lineTo(ss[0], ss[1]); ctx.stroke();
+          ctx.setLineDash([5, 6]); ctx.lineDashOffset = dash; ctx.strokeStyle = 'rgba(62,230,160,.95)'; ctx.lineWidth = 1.6 * k;
+          ctx.beginPath(); ctx.moveTo(gs[0], gs[1]); ctx.lineTo(ss[0], ss[1]); ctx.stroke(); ctx.setLineDash([]);
+          for (let j = 0; j < 2; j++) { const f = ((t / 1100) + j * .5) % 1; ctx.fillStyle = 'rgba(200,255,235,' + (1 - Math.abs(f - .5)).toFixed(2) + ')'; ctx.beginPath(); ctx.arc(ss[0] + (gs[0] - ss[0]) * f, ss[1] + (gs[1] - ss[1]) * f, 2.4 * k, 0, TAU); ctx.fill(); }
+        }
+        const ph = RM ? .4 : (t / 1700) % 1;
+        ctx.strokeStyle = 'rgba(' + col + ',' + ((1 - ph) * .85).toFixed(2) + ')'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(gs[0], gs[1], (4 + 16 * ph) * k, 0, TAU); ctx.stroke();
+        ctx.fillStyle = 'rgb(' + col + ')'; ctx.beginPath(); ctx.arc(gs[0], gs[1], 3.6 * k, 0, TAU); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(gs[0], gs[1], 1.5 * k, 0, TAU); ctx.fill();
+        ctx.font = '500 ' + Math.round(12 * Math.min(1.1, k)) + 'px "JetBrains Mono", monospace';
+        ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(5,7,13,.85)'; ctx.lineJoin = 'round';
+        ctx.strokeText('Bengaluru GS', gs[0] + 10 * k, gs[1] + 16 * k); ctx.fillStyle = 'rgba(234,242,255,.92)'; ctx.fillText('Bengaluru GS', gs[0] + 10 * k, gs[1] + 16 * k);
+      }
+
+      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(120,200,255,.08)'; ctx.stroke(front);
+      ctx.lineWidth = 1.3; ctx.strokeStyle = 'rgba(150,215,255,.6)'; ctx.stroke(front);
+      if (sFront) { trail(true, k); satGlyph(ss, sAhead, k); }
+
+      if (t - hudT > 120 || RM) {
+        hudT = t;
+        const se = rotz(n, -spin), lat = Math.asin(se[2]) / rad, lon = Math.atan2(se[1], se[0]) / rad;
+        hud.ssp.textContent = Math.abs(lat).toFixed(1) + '°' + (lat >= 0 ? 'N' : 'S') + ' ' + Math.abs(lon).toFixed(1) + '°' + (lon >= 0 ? 'E' : 'W');
+        hud.link.textContent = contact ? 'Link acquired' : 'No contact';
+        hud.link.className = contact ? 'ok' : 'no';
+        hud.el.textContent = (el / rad).toFixed(1) + '°';
+        hud.rev.textContent = String(rev);
+      }
+    }
+
+    function loop(t) { if (running) { if (!document.hidden) frame(t); else last = 0; requestAnimationFrame(loop); } }
+    function start() { if (running || RM || !visible) return; running = true; last = 0; requestAnimationFrame(loop); }
+    function stop() { running = false; }
+    const globeRO = new ResizeObserver(() => { size(); if (!running) frame(performance.now()); });
+    globeRO.observe(cv);
+    const globeIO = new IntersectionObserver(es => { visible = es[0].isIntersecting; visible ? start() : stop(); });
+    globeIO.observe(cv);
+
+    let drag = null;
+    cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, lon: camLon, lat: camLat }; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', e => {
+      if (!drag) return;
+      camLon = drag.lon - (e.clientX - drag.x) * .006;
+      camLat = Math.max(-1.2, Math.min(1.2, drag.lat + (e.clientY - drag.y) * .006));
+      if (!running) frame(performance.now());
     });
-    g += '<path d="M' + (cx - 5) + ' ' + cy + 'h10M' + cx + ' ' + (cy - 5) + 'v10" stroke="var(--ink)" stroke-width="1.5"/>';
-    g += '<path d="' + d + '" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 5" opacity=".55"/>';
-    g += '<path id="past" d="' + d + '" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linecap="round"/>';
-    const a0 = xy[0], a1 = xy[N - 1], m = xy[top];
-    g += '<circle cx="' + a0[0].toFixed(1) + '" cy="' + a0[1].toFixed(1) + '" r="3.5" fill="var(--ink)"/><text x="' + (a0[0] + 9).toFixed(1) + '" y="' + (a0[1] + 5).toFixed(1) + '">AOS</text>';
-    g += '<circle cx="' + a1[0].toFixed(1) + '" cy="' + a1[1].toFixed(1) + '" r="3.5" fill="var(--ink)"/><text x="' + (a1[0] - 9).toFixed(1) + '" y="' + (a1[1] + 5).toFixed(1) + '" text-anchor="end">LOS</text>';
-    g += '<text x="' + (m[0] - 10).toFixed(1) + '" y="' + (m[1] - 10).toFixed(1) + '" text-anchor="end">Max ' + Math.round(pts[top].el) + '°</text>';
-    g += '<g id="sat"><circle r="11" fill="var(--red)" opacity=".22"/><circle r="5.5" fill="var(--red)" stroke="var(--panel)" stroke-width="2"/></g>';
-    sky.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + g + '</svg>';
-    const past = sky.querySelector('#past');
-    const L = cum[N - 1];
-    past.style.strokeDasharray = L.toFixed(1) + ' ' + (L + 10).toFixed(1);
-    geo = { xy, cum, L, past, sat: sky.querySelector('#sat') };
-    render(cur);
-  }
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => cv.addEventListener(ev, () => { drag = null; }));
+  });
 
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const DUR = 22000, HOLD = 1600;
-  let raf = 0, base = null, visible = true;
-  function loop(ts) {
-    if (base === null) base = ts - cur * DUR;
-    const e = (ts - base) % (DUR + HOLD);
-    cur = Math.min(1, e / DUR);
-    render(cur);
-    raf = requestAnimationFrame(loop);
-  }
-  function run() {
-    cancelAnimationFrame(raf);
-    base = null;
-    if (reduce.matches || !visible) { render(cur); return; }
-    raf = requestAnimationFrame(loop);
-  }
-  const skyRO = new ResizeObserver(draw);
-  skyRO.observe(sky);
-  const skyIO = new IntersectionObserver(es => { visible = es[0].isIntersecting; run(); });
-  skyIO.observe(sky);
-  if (reduce.addEventListener) reduce.addEventListener('change', run);
+  /* typing line */
+  safe('typer', () => {
+    const el = document.getElementById('typed'); if (!el || RM) return;
+    const words = ['Spacecraft operations', 'LEOP on SCOT-2', 'EM and FM testing', 'Mission planning: SOO and CONOPS', 'Telemetry and telecommand (CCSDS)', 'Anomaly resolution, 24/7'];
+    let i = 0, j = words[0].length, del = true;
+    const tick = () => {
+      if (del) { j--; el.textContent = words[i].slice(0, j); if (j === 0) { del = false; i = (i + 1) % words.length; setTimeout(tick, 380); } else setTimeout(tick, 26); }
+      else { j++; el.textContent = words[i].slice(0, j); if (j === words[i].length) { del = true; setTimeout(tick, 1900); } else setTimeout(tick, 58); }
+    };
+    setTimeout(tick, 2400);
+  });
 
-  /* experience band at true time scale */
-  const S = new Date(2023, 8, 1), J = new Date(2026, 0, 1), now = new Date();
-  const span = Math.max(1, now - S);
-  const pc = dt => Math.max(0, Math.min(100, (dt - S) / span * 100));
-  const months = (a, b) => (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth() + 1;
-  const fmt = mo => { const y = Math.floor(mo / 12), r = mo % 12; return [y ? y + (y > 1 ? ' yrs' : ' yr') : '', r ? r + (r > 1 ? ' mos' : ' mo') : ''].filter(Boolean).join(' '); };
-  const j = pc(J);
-  document.getElementById('seg-a').style.width = 'calc(' + j.toFixed(2) + '% - 3px)';
-  const sd = document.getElementById('seg-d');
-  sd.style.left = j.toFixed(2) + '%';
-  sd.style.width = (100 - j).toFixed(2) + '%';
-  document.getElementById('dur-a').textContent = fmt(28);
-  document.getElementById('dur-d').textContent = fmt(Math.max(1, months(J, now)));
-  let tk = '';
-  for (let y = 2024; y <= now.getFullYear(); y++) {
-    const p = pc(new Date(y, 0, 1));
-    if (p < 92) tk += '<span class="tick" style="left:' + p.toFixed(2) + '%">' + y + '</span>';
-  }
-  document.getElementById('ticks').innerHTML = tk + '<span class="tick end" style="left:100%">Today</span>';
+  /* reveal on scroll, count-up, active nav, progress, menu */
+  safe('reveal', () => {
+    const els = document.querySelectorAll('.reveal');
+    if (RM || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(e => io.observe(e));
+  });
+  safe('count', () => {
+    if (RM) return;
+    const run = el => { const to = +el.dataset.count, t0 = performance.now(); const step = t => { const q = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - q, 3))); if (q < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { run(en.target); io.unobserve(en.target); } }), { threshold: .6 });
+    document.querySelectorAll('[data-count]').forEach(el => io.observe(el));
+  });
+  safe('nav', () => {
+    const links = [...document.querySelectorAll('.links a')];
+    const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { links.forEach(a => a.classList.remove('active')); const a = byId.get(en.target.id); if (a) a.classList.add('active'); } }), { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
+    const nav = document.querySelector('.nav-in'), btn = document.querySelector('.menu');
+    btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); });
+    links.forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }));
+    const bar = document.querySelector('.progress span'); let queued = false;
+    const upd = () => { const h = document.documentElement, m = h.scrollHeight - h.clientHeight; bar.style.transform = 'scaleX(' + (m > 0 ? h.scrollTop / m : 0).toFixed(4) + ')'; queued = false; };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+  });
 
-  /* live star counts from GitHub; the static numbers stay if this fails */
-  fetch('https://api.github.com/users/OrsuVenkataKrishnaiah1235/repos?per_page=100')
-    .then(r => r.ok ? r.json() : [])
-    .then(list => {
-      if (!Array.isArray(list)) return;
-      list.forEach(repo => {
-        const el = document.querySelector('[data-repo="' + CSS.escape(String(repo.name)) + '"]');
-        if (el) el.textContent = String(Number(repo.stargazers_count) || 0);
-      });
-    })
-    .catch(() => {});
-}
+  /* spotlight, tilt and cursor glow */
+  safe('fx', () => {
+    if (!FINE) return;
+    document.querySelectorAll('.spot').forEach(el => el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.setProperty('--x', (e.clientX - r.left) + 'px'); el.style.setProperty('--y', (e.clientY - r.top) + 'px'); }));
+    if (RM) return;
+    document.querySelectorAll('.tilt').forEach(el => {
+      el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5; el.style.transform = 'perspective(900px) rotateX(' + (-py * 7).toFixed(2) + 'deg) rotateY(' + (px * 9).toFixed(2) + 'deg) translateY(-4px)'; });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+    const g = document.querySelector('.cursor-glow'); let tx = 0, ty = 0, x = 0, y = 0, moving = false, init = false;
+    const mv = () => { x += (tx - x) * .14; y += (ty - y) * .14; g.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)'; if (Math.abs(tx - x) + Math.abs(ty - y) > .5) requestAnimationFrame(mv); else moving = false; };
+    addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; if (!init) { x = tx; y = ty; init = true; } if (!moving) { moving = true; requestAnimationFrame(mv); } }, { passive: true });
+  });
+
+  /* marquee rows loop seamlessly */
+  safe('marquee', () => { document.querySelectorAll('.mrow').forEach(r => { r.innerHTML += r.innerHTML; }); });
+
+  /* copy email */
+  safe('copy', () => {
+    const b = document.getElementById('copy'), toast = document.getElementById('toast'), tt = document.getElementById('toast-t');
+    const em = 'orsuvenkatakrishnaiah2@gmail.com'; let timer = 0;
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(em); tt.textContent = 'Email copied to clipboard'; }
+      catch (e) { location.href = 'mailto:' + em; return; }
+      toast.classList.add('show'); clearTimeout(timer); timer = setTimeout(() => toast.classList.remove('show'), 2200);
+    });
+  });
+
+  /* experience durations at true scale */
+  safe('band', () => {
+    const J = new Date(2026, 0, 1), now = new Date();
+    const months = (a, b) => (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth() + 1;
+    const fmt = m => { const y = Math.floor(m / 12), r = m % 12; return [y ? y + (y > 1 ? ' yrs' : ' yr') : '', r ? r + (r > 1 ? ' mos' : ' mo') : ''].filter(Boolean).join(' '); };
+    const a = 28, d = Math.max(1, months(J, now));
+    document.getElementById('seg-a').style.flex = String(a);
+    document.getElementById('seg-d').style.flex = String(d);
+    document.getElementById('dur-a').textContent = fmt(a);
+    document.getElementById('dur-d').textContent = fmt(d);
+    document.getElementById('dur-t').textContent = fmt(a + d);
+  });
+
+  /* live GitHub star counts; the numbers in the page stay if this fails */
+  safe('stars-gh', () => {
+    fetch('https://api.github.com/users/OrsuVenkataKrishnaiah1235/repos?per_page=100')
+      .then(r => r.ok ? r.json() : [])
+      .then(list => { if (!Array.isArray(list)) return; list.forEach(repo => { const el = document.querySelector('[data-repo="' + CSS.escape(String(repo.name)) + '"]'); if (el) el.textContent = String(Number(repo.stargazers_count) || 0); }); })
+      .catch(() => {});
+  });
+})();
 </script>
 </body>
 </html>
