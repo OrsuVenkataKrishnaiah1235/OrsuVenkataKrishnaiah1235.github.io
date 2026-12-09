@@ -150,13 +150,14 @@ main:focus{outline:none}
 
 .section{position:relative;padding:clamp(84px,11vw,150px) max(5vw,16px)}
 .wrap{width:min(1240px,100%);margin:0 auto}
-.sec-head{max-width:780px;margin-bottom:clamp(40px,6vw,72px)}
+.sec-head{margin-bottom:clamp(40px,6vw,72px)}
+.sec-head>:not(.kicker){max-width:780px}
 .kicker{display:inline-flex;align-items:center;gap:12px;font:500 13px/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
 .kicker::before{content:"";width:30px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan))}
-.kicker.roll{gap:10px;padding:9px 6px 9px 14px;border-radius:999px;border:1px solid rgba(56,225,255,.35);background:rgba(56,225,255,.06);box-shadow:0 0 26px -10px rgba(56,225,255,.7)}
+.kicker.roll{display:flex;width:100%;gap:10px;padding:9px 6px 9px 14px;border-radius:999px;border:1px solid rgba(56,225,255,.35);background:rgba(56,225,255,.06);box-shadow:0 0 26px -10px rgba(56,225,255,.7)}
 .kicker.roll::before{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);flex:none;animation:led 2.6s ease-in-out infinite}
 @keyframes led{50%{opacity:.35;box-shadow:0 0 3px var(--cyan)}}
-.kr-win{display:block;width:min(430px,66vw);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.kr-win{display:block;flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
 .kr-track{display:flex;width:max-content}
 .js .kr-track{animation:slide 18s linear infinite}
 .kicker.roll:hover .kr-track{animation-play-state:paused}
@@ -174,11 +175,15 @@ main:focus{outline:none}
 .js .reveal.in{opacity:1;transform:none}
 
 .track-wrap{position:relative}
-.rail{position:absolute;left:28px;right:28px;top:27px;height:2px;background:var(--line-2);border-radius:2px}
-.rail i{position:absolute;inset:0;background:var(--grad);transform-origin:0 50%;transform:scaleX(0);transition:transform 2.4s cubic-bezier(.6,0,.2,1) .3s;box-shadow:0 0 14px rgba(56,225,255,.7);border-radius:2px}
-.track-wrap.in .rail i{transform:scaleX(1)}
-.track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
-.step{display:flex;flex-direction:column;gap:16px}
+.tr-view{overflow-x:auto;margin:-16px 0 -20px;padding:16px 0 20px;scrollbar-width:thin}
+.tr-view.run{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
+.track{list-style:none;margin:0;padding:0;display:flex;width:max-content}
+.track.go{animation:slide 60s linear infinite}
+.tr-view:hover .track,.tr-view:focus-within .track{animation-play-state:paused}
+.step{position:relative;flex:none;width:clamp(236px,21vw,268px);margin-right:18px;display:flex;flex-direction:column;gap:16px}
+.step::after{content:"";position:absolute;top:27px;left:56px;right:-18px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(56,225,255,.8),rgba(91,140,255,.45));box-shadow:0 0 10px rgba(56,225,255,.4)}
+.step.now::after{background:linear-gradient(90deg,rgba(255,122,69,.8),rgba(56,225,255,.5));box-shadow:0 0 10px rgba(255,122,69,.35)}
+.tr-view:not(.run) .step:last-child::after{display:none}
 .node{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#0a1222;border:1px solid var(--line-2);color:var(--dim);transition:color .6s,border-color .6s,box-shadow .6s;transition-delay:calc(.36s * var(--i) + .4s)}
 .node svg{width:24px;height:24px}
 .track-wrap.in .node{color:var(--cyan);border-color:rgba(56,225,255,.6);box-shadow:0 0 0 6px rgba(56,225,255,.07),0 0 26px rgba(56,225,255,.4)}
@@ -238,6 +243,19 @@ main:focus{outline:none}
 .bx .ico svg{width:22px;height:22px}
 .viz{border-radius:16px;background:radial-gradient(120% 120% at 30% 0%,rgba(56,225,255,.12),transparent 55%),#070c18;border:1px solid var(--line);overflow:hidden}
 .viz svg{display:block;width:100%;height:auto}
+#eclipse text{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.08em;fill:#d6e0f0}
+#eclipse .ec-dim{fill:#7a89a3}
+#eclipse .ec-sm{font-size:7.5px}
+#eclipse .ec-lab{fill:#a78bfa;fill-opacity:.85;font-size:8px}
+#eclipse path.ec-s,#eclipse path.ec-e{fill:none;stroke-linecap:round;stroke-width:1.4}
+#eclipse .ec-s{stroke:#96d2ff;stroke-opacity:.7}
+#eclipse .ec-e{stroke:#a78bfa;stroke-opacity:.9}
+#eclipse #ec-back path{stroke-width:1.1;stroke-dasharray:2 3}
+#ec-back .ec-s{stroke-opacity:.25}
+#ec-back .ec-e{stroke-opacity:.35}
+#ec-sat .ec-lit,#ec-sat .ec-dark{transition:opacity .45s}
+#ec-sat .ec-dark,#ec-sat.ecl .ec-lit{opacity:0}
+#ec-sat.ecl .ec-dark{opacity:1}
 .tools{display:grid;gap:0}
 .tools div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
 .tools b{font:600 15px/1.4 "JetBrains Mono",monospace;color:var(--cyan)}
@@ -431,7 +449,6 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 .foot a{color:var(--mute);text-decoration:none;display:inline-block;padding:12px 0;margin:-12px 0}
 .foot a:hover{color:var(--ink)}
 
-@media (max-width:1100px){.track{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.rail{display:none}}
 @media (max-width:920px){
   .hero{padding-top:36px}
   .hero-in{grid-template-columns:minmax(0,1fr)}
@@ -454,10 +471,10 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 }
 @media (max-width:480px){.status{font-size:13px;border-radius:18px;text-wrap:balance}.nav-in>.btn-grad{display:none}.logo{font-size:16px}}
 @media (max-width:720px){
-  .track{grid-template-columns:minmax(0,1fr);row-gap:0}
-  .step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding-bottom:18px;position:relative}
-  .step::before{content:"";position:absolute;left:27px;top:56px;bottom:0;width:2px;background:linear-gradient(var(--cyan),var(--line-2))}
-  .step:last-child::before{display:none}
+  .step{width:min(244px,72vw)}
+  .tr-view.run{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+  #eclipse text{font-size:10.5px}
+  #eclipse .ec-sm{font-size:8.5px}
 }
 @media (min-width:601px) and (max-width:1100px){
   .telemetry div{padding:11px 10px}
@@ -515,8 +532,8 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
   .js .reveal{opacity:1;transform:none}
   .js .art [pathLength]{stroke-dashoffset:0}
   .js .art .f,.js .art .fr{opacity:1}
-  .rail i{transform:scaleX(1)}
-  .kr-win{width:auto;-webkit-mask-image:none;mask-image:none}
+  .kicker.roll{display:inline-flex;width:auto}
+  .kr-win{flex:none;-webkit-mask-image:none;mask-image:none}
   .kr-track span+span{display:none}
   .kr-track span{padding-right:8px}
   .kr-track .k::before{display:none}
@@ -568,7 +585,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
       </div>
       <div class="stats">
         <div class="stat"><b><span data-count="3">3</span>+</b><span>Years in satellite mission operations</span></div>
-        <div class="stat"><b data-count="6">6</b><span>Mission phases, CDR to routine ops</span></div>
+        <div class="stat"><b data-count="8">8</b><span>Lifecycle stages, CDR to routine ops</span></div>
         <div class="stat"><b>24/7</b><span>Ground ops and on-call anomaly support</span></div>
       </div>
     </div>
@@ -596,24 +613,29 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
     <div class="sec-head reveal">
       <span class="kicker roll"><span class="sr-only">Mission lifecycle</span><span class="kr-win" aria-hidden="true"><span class="kr-track"><span class="k">Mission lifecycle</span><span style="--c:#38e1ff">CDR</span><span style="--c:#5b8cff">CONOPS</span><span style="--c:#a78bfa">Flatsat testing</span><span style="--c:#3ee6a0">EM testing</span><span style="--c:#ff7a45">FM testing</span><span style="--c:#ffcf6b">Pre-launch</span><span style="--c:#f472b6">LEOP: SCOT-2</span><span style="--c:#3ee6a0">Routine ops</span></span></span></span>
       <h2>From design review <span class="grad-text">to orbit</span></h2>
-      <p class="lede">Six phases of a spacecraft's life that I have worked in: in-orbit operations at Azista since 2023, then the whole SCOT lifecycle at Digantara, from the Critical Design Review to LEOP and daily passes.</p>
+      <p class="lede">Eight stages of a spacecraft's life that I have worked in: in-orbit operations at Azista since 2023, then the whole SCOT lifecycle at Digantara, from the Critical Design Review to LEOP and daily passes.</p>
     </div>
     <div class="track-wrap reveal">
-      <div class="rail"><i></i></div>
+      <div class="tr-view">
       <ol class="track">
         <li class="step" style="--i:0"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="m10 14 2 2 4-4"/></svg></div>
           <div class="card"><h3>Critical Design Review</h3><p>Mission operations inputs on spacecraft and ground segment design.</p><span class="tag">Digantara</span></div></li>
-        <li class="step" style="--i:1"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/></svg></div>
+        <li class="step" style="--i:1"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6.2 7.8l4.6 8.4M17.8 7.8l-4.6 8.4"/></svg></div>
+          <div class="card"><h3>CONOPS</h3><p>Concept of Operations: mission phases, operational scenarios and spacecraft&ndash;ground interactions.</p><span class="tag">Digantara</span></div></li>
+        <li class="step" style="--i:2"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><rect x="6" y="9" width="4" height="4" rx=".5"/><path d="M13 10h5M13 13h3M7 18v2M17 18v2M10 11h3"/></svg></div>
+          <div class="card"><h3>FlatSat testing</h3><p>Command sequences and procedures run on the FlatSat through the Mission Control System.</p><span class="tag">Digantara</span></div></li>
+        <li class="step" style="--i:3"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/></svg></div>
           <div class="card"><h3>EM testing</h3><p>Validating subsystems and operational procedures on the Engineering Model.</p><span class="tag">Digantara</span></div></li>
-        <li class="step" style="--i:2"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="9" width="4" height="6" rx="1"/><rect x="2" y="10" width="6" height="4"/><rect x="16" y="10" width="6" height="4"/><path d="M8 12h2M14 12h2M12 9V6M10.5 6h3"/></svg></div>
+        <li class="step" style="--i:4"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="9" width="4" height="6" rx="1"/><rect x="2" y="10" width="6" height="4"/><rect x="16" y="10" width="6" height="4"/><path d="M8 12h2M14 12h2M12 9V6M10.5 6h3"/></svg></div>
           <div class="card"><h3>FM testing</h3><p>Flight Model checks to confirm the spacecraft is ready to fly.</p><span class="tag">Digantara</span></div></li>
-        <li class="step" style="--i:3"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 2.5 4.5 6 4.5 10.5L14.5 15h-5l-2-2.5C7.5 8 9 4.5 12 2z"/><circle cx="12" cy="9" r="1.6"/><path d="M9.5 15 8 19l2.5-1.5M14.5 15l1.5 4-2.5-1.5M12 17v4"/></svg></div>
-          <div class="card"><h3>Pre-launch readiness</h3><p>CONOPS, procedures and ground segment readiness for launch.</p><span class="tag">Digantara</span></div></li>
-        <li class="step" style="--i:4"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-25 12 12)"/><circle cx="20.2" cy="8.2" r="1.6" fill="currentColor"/></svg></div>
+        <li class="step" style="--i:5"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 2.5 4.5 6 4.5 10.5L14.5 15h-5l-2-2.5C7.5 8 9 4.5 12 2z"/><circle cx="12" cy="9" r="1.6"/><path d="M9.5 15 8 19l2.5-1.5M14.5 15l1.5 4-2.5-1.5M12 17v4"/></svg></div>
+          <div class="card"><h3>Pre-launch readiness</h3><p>Procedures, spacecraft and ground segment readiness for launch.</p><span class="tag">Digantara</span></div></li>
+        <li class="step" style="--i:6"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-25 12 12)"/><circle cx="20.2" cy="8.2" r="1.6" fill="currentColor"/></svg></div>
           <div class="card"><h3>LEOP</h3><p>Initial acquisition, early spacecraft health checks and commissioning preparation.</p><span class="tag hl">SCOT-2</span></div></li>
-        <li class="step now" style="--i:5"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 13.5a7 7 0 0 0 9.9 0L4.5 3.6a7 7 0 0 0 0 9.9z"/><path d="M9.5 8.5 14 4M11.5 4H14v2.5"/><path d="M7.5 16 6 21h8l-1.5-4"/><path d="M17 8a4 4 0 0 1 0 5M19.5 6a7 7 0 0 1 0 9"/></svg></div>
+        <li class="step now" style="--i:7"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 13.5a7 7 0 0 0 9.9 0L4.5 3.6a7 7 0 0 0 0 9.9z"/><path d="M9.5 8.5 14 4M11.5 4H14v2.5"/><path d="M7.5 16 6 21h8l-1.5-4"/><path d="M17 8a4 4 0 0 1 0 5M19.5 6a7 7 0 0 1 0 9"/></svg></div>
           <div class="card"><h3>Routine operations</h3><p>In-orbit health monitoring, command uplink plans, SOO, telemetry analysis and anomaly resolution.</p><div class="tags"><span class="tag hl">Azista 2+&nbsp;yrs</span><span class="tag live"><span class="pulse o"></span><span>Digantara 1+&nbsp;yr</span></span></div></div></li>
       </ol>
+      </div>
     </div>
 
     <div class="loop reveal">
@@ -787,21 +809,51 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
         <h3>Orbit and pass analysis</h3>
         <p>Where the spacecraft will be, when a ground station can see it, and when it enters eclipse.</p>
         <div class="viz">
-          <svg viewBox="0 0 320 170" aria-hidden="true">
+          <svg id="eclipse" viewBox="0 0 320 170" aria-hidden="true">
             <defs>
-              <radialGradient id="eg" cx="35%" cy="32%"><stop offset="0" stop-color="#2a6fc0"/><stop offset=".6" stop-color="#0d2a55"/><stop offset="1" stop-color="#050e20"/></radialGradient>
-              <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
-              <radialGradient id="sun"><stop offset="0" stop-color="#ffd9a8"/><stop offset=".5" stop-color="#ff9a5c" stop-opacity=".5"/><stop offset="1" stop-color="#ff7a45" stop-opacity="0"/></radialGradient>
+              <radialGradient id="ec-sun"><stop offset="0" stop-color="#fff6e5"/><stop offset=".22" stop-color="#ffd9a8" stop-opacity=".9"/><stop offset=".5" stop-color="#ff9a5c" stop-opacity=".32"/><stop offset="1" stop-color="#ff7a45" stop-opacity="0"/></radialGradient>
+              <radialGradient id="ec-sea" cx="28%" cy="44%" r="78%"><stop offset="0" stop-color="#4a9be8"/><stop offset=".5" stop-color="#1a4f98"/><stop offset="1" stop-color="#081a3c"/></radialGradient>
+              <linearGradient id="ec-night" x1="132" x2="224" gradientUnits="userSpaceOnUse"><stop offset=".44" stop-color="#020612" stop-opacity="0"/><stop offset=".58" stop-color="#020612" stop-opacity=".84"/><stop offset="1" stop-color="#020612" stop-opacity=".93"/></linearGradient>
+              <linearGradient id="ec-atm" x1="130" x2="226" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9fefff"/><stop offset=".45" stop-color="#38e1ff" stop-opacity=".5"/><stop offset=".6" stop-color="#38e1ff" stop-opacity=".08"/><stop offset="1" stop-color="#38e1ff" stop-opacity=".03"/></linearGradient>
+              <linearGradient id="ec-umb" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity=".1"/></linearGradient>
+              <clipPath id="ec-disk"><circle cx="178" cy="85" r="46"/></clipPath>
+              <filter id="ec-soft" x="-5%" y="-25%" width="110%" height="150%"><feGaussianBlur stdDeviation="2.4"/></filter>
+              <filter id="ec-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter>
             </defs>
-            <circle cx="30" cy="85" r="30" fill="url(#sun)"/><circle cx="30" cy="85" r="10" fill="#ffd9a8"/>
-            <rect x="170" y="49" width="150" height="72" fill="url(#sh)"/>
-            <path d="M60 85A110 40 0 0 1 280 85" fill="none" stroke="rgba(120,200,255,.35)" stroke-width="1.5" stroke-dasharray="3 5"/>
-            <circle cx="170" cy="85" r="36" fill="url(#eg)" stroke="rgba(56,225,255,.45)"/>
-            <path d="M150 64q10 6 6 16t10 10M176 58q-4 10 8 14M188 96q-10 4-6 12" fill="none" stroke="rgba(160,230,255,.35)" stroke-width="1.4" stroke-linecap="round"/>
-            <path d="M60 85A110 40 0 0 0 280 85" fill="none" stroke="rgba(120,200,255,.6)" stroke-width="1.5"/>
-            <g><circle r="12" fill="#ff7a45" opacity=".22"/><circle r="4.5" fill="#ff7a45"/><animateMotion dur="8s" repeatCount="indefinite" path="M280 85A110 40 0 0 1 60 85A110 40 0 0 1 280 85"/></g>
-            <text x="232" y="148" fill="#7a89a3" font-family="JetBrains Mono,monospace" font-size="11">eclipse</text>
-            <path d="M228 144l-14-12" stroke="#7a89a3" stroke-width="1"/>
+            <g fill="#cfe9ff" opacity=".5"><circle cx="64" cy="22" r=".7"/><circle cx="104" cy="14" r=".5"/><circle cx="96" cy="150" r=".6"/><circle cx="246" cy="18" r=".6"/><circle cx="292" cy="28" r=".5"/><circle cx="276" cy="152" r=".7"/><circle cx="236" cy="158" r=".5"/><circle cx="124" cy="132" r=".5"/></g>
+            <circle cx="16" cy="85" r="46" fill="url(#ec-sun)"/>
+            <circle cx="16" cy="85" r="10" fill="#fff3dc"/>
+            <path d="M30 39H178M30 131H178" stroke="#ffcf6b" stroke-opacity=".16"/>
+            <rect x="178" y="39" width="142" height="92" fill="url(#ec-umb)" filter="url(#ec-soft)"/>
+            <path d="M178 39H320M178 131H320" stroke="#a78bfa" stroke-opacity=".32" stroke-dasharray="2 4"/>
+            <text class="ec-lab" x="312" y="52" text-anchor="end">EARTH'S SHADOW</text>
+            <g id="ec-back"><path class="ec-s" id="ec-bs"/><path class="ec-e" id="ec-be"/></g>
+            <g id="ec-earth">
+              <circle cx="178" cy="85" r="46" fill="url(#ec-sea)"/>
+              <g clip-path="url(#ec-disk)">
+                <g fill="#7cc79f" fill-opacity=".34">
+                  <path d="M150 66c6-4 14-3 18 1 3 3 2 7 6 9 4 3 3 9-1 13-3 3-3 8-6 12-2 3-6 2-7-1-2-5-1-9-4-13-3-4-9-6-9-12 0-4 1-7 3-9z"/>
+                  <path d="M156 52c4-2 9-2 12 0 2 2 6 1 7 3 1 3-3 5-7 5s-6 2-10 1-5-6-2-9z"/>
+                  <path d="M182 50c8-3 18-2 26 3 5 3 10 4 12 9 1 4-3 7-7 7-4 1-6 5-10 6-5 1-9-2-13-1-4 1-8-2-9-6-1-5-3-9-1-12 1-3 0-5 2-6z"/>
+                  <path d="M200 98c5-2 11-1 13 3 1 3-1 7-5 8-4 1-8 0-10-3-1-3 0-6 2-8z"/>
+                  <path d="M136 70c3-1 5 2 5 5 0 4-2 8-1 12s-1 8-3 9c-1-6-2-12-2-18 0-3 0-7 1-8z"/>
+                </g>
+                <path d="M144 82q8-4 15 0M158 112q7-3 13 0M150 46q7-3 12 0" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.6" stroke-linecap="round"/>
+                <rect x="132" y="39" width="92" height="92" fill="url(#ec-night)"/>
+                <g fill="#ffcf6b"><circle cx="190" cy="58" r=".9"/><circle cx="196" cy="55" r=".7"/><circle cx="203" cy="60" r=".9"/><circle cx="210" cy="63" r=".7"/><circle cx="187" cy="68" r=".8"/><circle cx="199" cy="68" r=".7"/><circle cx="214" cy="58" r=".6"/><circle cx="206" cy="102" r=".8"/><circle cx="194" cy="64" r=".6"/></g>
+              </g>
+              <circle cx="178" cy="85" r="47" fill="none" stroke="url(#ec-atm)" stroke-width="3" filter="url(#ec-glow)"/>
+              <circle cx="178" cy="85" r="46.4" fill="none" stroke="url(#ec-atm)" stroke-width="1.1"/>
+            </g>
+            <g id="ec-front"><path class="ec-s" id="ec-fs"/><path class="ec-e" id="ec-fe"/></g>
+            <g id="ec-sat" transform="translate(140 104)">
+              <g class="ec-lit"><circle r="9" fill="#ffcf6b" opacity=".2"/><rect x="-8.6" y="-1.7" width="5.6" height="3.4" fill="#3f6fd0" stroke="#a9c6ff" stroke-width=".5"/><rect x="3" y="-1.7" width="5.6" height="3.4" fill="#3f6fd0" stroke="#a9c6ff" stroke-width=".5"/><rect x="-2.6" y="-2.6" width="5.2" height="5.2" rx="1" fill="#f3e2c4"/></g>
+              <g class="ec-dark"><rect x="-8.6" y="-1.7" width="5.6" height="3.4" fill="#1b2747" stroke="#5a6f9e" stroke-width=".6"/><rect x="3" y="-1.7" width="5.6" height="3.4" fill="#1b2747" stroke="#5a6f9e" stroke-width=".6"/><rect x="-2.6" y="-2.6" width="5.2" height="5.2" rx="1" fill="#46526b" stroke="#7d8db0" stroke-width=".5"/></g>
+            </g>
+            <circle id="ec-dot" cx="15" cy="16" r="3" fill="#ffcf6b"/>
+            <text id="ec-st" x="23" y="19">SUNLIT · CHARGING</text>
+            <text id="ec-nx" class="ec-dim" x="12" y="33">ECLIPSE ENTRY IN 28 MIN</text>
+            <text class="ec-dim ec-sm" x="12" y="161">SIMULATED · LEO 550 KM · 95 MIN ORBIT</text>
           </svg>
         </div>
         <div class="tools">
@@ -1903,9 +1955,73 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 
   /* marquee rows loop seamlessly */
   safe('marquee', () => {
-    document.querySelectorAll('.mrow,.tk-track,.ls-track,.kr-track').forEach(r => { r.innerHTML += r.innerHTML; });
-    // section-label pills hold different amounts of text: keep them all at one reading speed (~38 px/s)
-    document.querySelectorAll('.kr-track').forEach(r => { r.style.animationDuration = Math.max(10, r.offsetWidth / 2 / 38).toFixed(1) + 's'; });
+    document.querySelectorAll('.mrow,.tk-track,.ls-track').forEach(r => { r.innerHTML += r.innerHTML; });
+    // section-label pills run the full width: repeat their items until one copy fills the pill, then double it
+    // for a seamless loop, all at one reading speed (~38 px/s)
+    const pills = [...document.querySelectorAll('.kr-track')].map(r => ({ r, base: r.innerHTML }));
+    const fill = () => pills.forEach(({ r, base }) => {
+      r.innerHTML = base;
+      if (!RM) for (let n = 0, w = r.parentElement.clientWidth; r.offsetWidth < w + 40 && n < 16; n++) r.innerHTML += base;
+      r.innerHTML += r.innerHTML;
+      r.style.animationDuration = Math.max(10, r.offsetWidth / 2 / 38).toFixed(1) + 's';
+    });
+    fill();
+    if (document.fonts) document.fonts.ready.then(fill);
+    let vw = innerWidth, wait = 0;
+    addEventListener('resize', () => { if (innerWidth === vw) return; vw = innerWidth; clearTimeout(wait); wait = setTimeout(fill, 250); });
+  });
+
+  /* mission lifecycle: the eight stage cards slide past in a loop (hover or focus pauses it) */
+  safe('phases', () => {
+    const tr = document.querySelector('.track'); if (!tr || RM) return;
+    [...tr.children].forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); tr.appendChild(c); });
+    const speed = () => { tr.style.animationDuration = Math.max(30, tr.offsetWidth / 2 / 42).toFixed(1) + 's'; };
+    speed(); addEventListener('resize', speed);
+    tr.parentElement.classList.add('run'); tr.classList.add('go');
+  });
+
+  /* eclipse diagram: a LEO orbit around a sunlit Earth. Sunlight comes from the left, so the shadow is the
+     cylinder behind the Earth; the satellite goes dark inside it and hides behind the Earth on the far side */
+  safe('eclipse', () => {
+    const svg = document.getElementById('eclipse'); if (!svg) return;
+    const R = 46, r = R * 1.2, cx = 178, cy = 85, PERIOD = 95, LOOP = 16000, N = 720;
+    const cE = Math.cos(22 * rad), sE = Math.sin(22 * rad), cP = Math.cos(-14 * rad), sP = Math.sin(-14 * rad);
+    const pos = th => {
+      const x = r * Math.cos(th), y = -r * Math.sin(th) * sE, z = r * Math.sin(th) * cE;   // orbit plane tipped 22 deg toward us
+      const X = x * cP - y * sP, Y = x * sP + y * cP;                                     // then tilted 14 deg on screen
+      return { x: X, y: Y, z, sx: cx + X, sy: cy - Y };
+    };
+    const dark = p => p.x > 0 && p.y * p.y + p.z * p.z < R * R;
+    const behind = p => p.z < 0 && p.x * p.x + p.y * p.y < R * R;
+    const d = { bs: '', be: '', fs: '', fe: '' }, ecl = [];
+    let last = null;
+    for (let i = 0; i <= N; i++) {
+      const p = pos(i / N * TAU), k = behind(p) ? null : (p.z < 0 ? 'b' : 'f') + (dark(p) ? 'e' : 's'), pt = p.sx.toFixed(1) + ' ' + p.sy.toFixed(1);
+      if (i < N) ecl[i] = dark(p);
+      if (k !== last && last) d[last] += 'L' + pt;
+      if (k) d[k] += (k === last ? 'L' : 'M') + pt;
+      last = k;
+    }
+    Object.keys(d).forEach(k => svg.querySelector('#ec-' + k).setAttribute('d', d[k]));
+    const sat = svg.querySelector('#ec-sat'), back = svg.querySelector('#ec-back'), front = svg.querySelector('#ec-front');
+    const st = svg.querySelector('#ec-st'), nx = svg.querySelector('#ec-nx'), dot = svg.querySelector('#ec-dot');
+    let side = null, shade = null, msg = '';
+    const draw = th => {
+      const p = pos(th), q = pos(th + .02), ang = Math.atan2(q.sy - p.sy, q.sx - p.sx) / rad;
+      sat.setAttribute('transform', 'translate(' + p.sx.toFixed(2) + ' ' + p.sy.toFixed(2) + ') rotate(' + ang.toFixed(1) + ')');
+      const f = p.z >= 0; if (f !== side) { side = f; (f ? front : back).after(sat); }
+      const e = dark(p);
+      if (e !== shade) { shade = e; sat.classList.toggle('ecl', e); st.textContent = e ? 'ECLIPSE · ON BATTERY' : 'SUNLIT · CHARGING'; dot.setAttribute('fill', e ? '#a78bfa' : '#ffcf6b'); }
+      const i = Math.floor(((th / TAU) % 1 + 1) % 1 * N); let j = 1;
+      while (j < N && ecl[(i + j) % N] === e) j++;
+      const m = (e ? 'ECLIPSE EXIT IN ' : 'ECLIPSE ENTRY IN ') + Math.max(1, Math.round(j / N * PERIOD)) + ' MIN';
+      if (m !== msg) nx.textContent = msg = m;
+    };
+    const th0 = 110 * rad; draw(th0);
+    if (RM) return;
+    let run = 0, prev = 0, el = 0;
+    const tick = now => { if (prev) el += Math.min(now - prev, 100); prev = now; draw(th0 + el / LOOP * TAU); run = requestAnimationFrame(tick); };
+    new IntersectionObserver(es => es.forEach(en => { cancelAnimationFrame(run); prev = 0; if (en.isIntersecting) run = requestAnimationFrame(tick); })).observe(svg);
   });
 
   /* copy email */
