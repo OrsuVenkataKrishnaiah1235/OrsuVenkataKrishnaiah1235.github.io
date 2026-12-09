@@ -153,13 +153,17 @@ main:focus{outline:none}
 .kicker{display:inline-flex;align-items:center;gap:12px;font:500 13px/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
 .kicker::before{content:"";width:30px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan))}
 .kicker.roll{gap:10px;padding:9px 6px 9px 14px;border-radius:999px;border:1px solid rgba(56,225,255,.35);background:rgba(56,225,255,.06);box-shadow:0 0 26px -10px rgba(56,225,255,.7)}
-.kicker.roll::before{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);flex:none}
-.kr-win{display:block;width:min(236px,60vw);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.kicker.roll::before{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);flex:none;animation:led 2.6s ease-in-out infinite}
+@keyframes led{50%{opacity:.35;box-shadow:0 0 3px var(--cyan)}}
+.kr-win{display:block;width:min(430px,66vw);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .kr-track{display:flex;width:max-content}
-.js .kr-track{animation:slide 10s linear infinite}
+.js .kr-track{animation:slide 18s linear infinite}
 .kicker.roll:hover .kr-track{animation-play-state:paused}
-.kr-track span{display:inline-flex;align-items:center;gap:14px;padding-right:14px;white-space:nowrap}
-.kr-track span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--orange);box-shadow:0 0 8px var(--orange)}
+.kr-track span{display:inline-flex;align-items:center;gap:9px;padding-right:24px;white-space:nowrap;letter-spacing:.07em;color:#c9d4e6}
+.kr-track span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c,var(--orange));box-shadow:0 0 8px var(--c,var(--orange));flex:none}
+.kr-track .k{color:var(--cyan);letter-spacing:.16em}
+.kr-track .k::before{width:7px;height:7px;border-radius:1px;transform:rotate(45deg);background:none;border:1.5px solid var(--cyan);box-shadow:none}
+.kr-track .now::before{animation:led 1.6s ease-in-out infinite}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .sec-head h2{margin-top:18px;font-size:clamp(36px,5vw,64px);font-weight:700;line-height:1.02;letter-spacing:-.035em}
 .lede{margin-top:18px;max-width:62ch;color:var(--mute);font-size:18px}
@@ -393,7 +397,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
   .kr-win{width:auto;-webkit-mask-image:none;mask-image:none}
   .kr-track span+span{display:none}
   .kr-track span{padding-right:8px}
-  .kr-track span::after{display:none}
+  .kr-track .k::before{display:none}
   html{scroll-behavior:auto}
 }
 </style>
@@ -466,7 +470,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 <section class="section" id="missions">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker roll"><span class="sr-only">Mission lifecycle</span><span class="kr-win" aria-hidden="true"><span class="kr-track"><span>Mission lifecycle</span><span>Mission lifecycle</span></span></span></span>
+      <span class="kicker roll"><span class="sr-only">Mission lifecycle</span><span class="kr-win" aria-hidden="true"><span class="kr-track"><span class="k">Mission lifecycle</span><span style="--c:#38e1ff">CDR</span><span style="--c:#5b8cff">CONOPS</span><span style="--c:#a78bfa">Flatsat testing</span><span style="--c:#3ee6a0">EM testing</span><span style="--c:#ff7a45">FM testing</span><span style="--c:#ffcf6b">Pre-launch</span><span style="--c:#f472b6">LEOP: SCOT-2</span><span style="--c:#3ee6a0">Routine ops</span></span></span></span>
       <h2>From design review <span class="grad-text">to orbit</span></h2>
       <p class="lede">Six phases of a spacecraft's life that I have worked in: in-orbit operations at Azista since 2023, then the whole SCOT lifecycle at Digantara, from the Critical Design Review to LEOP and daily passes.</p>
     </div>
@@ -493,7 +497,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 <section class="section" id="experience">
   <div class="wrap exp">
     <div class="exp-side reveal">
-      <span class="kicker roll"><span class="sr-only">Experience</span><span class="kr-win" aria-hidden="true"><span class="kr-track"><span>Experience</span><span>Experience</span></span></span></span>
+      <span class="kicker roll"><span class="sr-only">Experience</span><span class="kr-win" aria-hidden="true"><span class="kr-track"><span class="k">Experience</span><span style="--c:#38e1ff">Azista · 2 yrs 4 mos</span><span class="now" style="--c:#ff7a45">Digantara · 1+ yr</span><span style="--c:#3ee6a0">3+ yrs in mission ops</span></span></span></span>
       <h2 style="margin-top:18px;font-size:clamp(36px,4.6vw,60px);font-weight:700;line-height:1.02;letter-spacing:-.035em">Flying LEO spacecraft <span class="grad-text">since 2023</span></h2>
       <p class="lede">Over two years of in-orbit operations and procedures at Azista, then the full mission lifecycle for the SCOT space situational awareness programme at Digantara.</p>
       <div class="bandbar" aria-hidden="true"><span class="a" id="seg-a" style="flex:28"></span><span class="d" id="seg-d" style="flex:12"></span></div>
@@ -545,7 +549,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 <section class="section" id="toolkit">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker roll"><span class="sr-only">Toolkit</span><span class="kr-win" aria-hidden="true"><span class="kr-track"><span>Toolkit</span><span>Toolkit</span><span>Toolkit</span></span></span></span>
+      <span class="kicker roll"><span class="sr-only">Toolkit</span><span class="kr-win" aria-hidden="true"><span class="kr-track"><span class="k">Toolkit</span><span style="--c:#a78bfa">STK · GMAT · Gpredict</span><span style="--c:#5b8cff">CCSDS TM/TC</span><span style="--c:#f472b6">UHF / S / X-band</span><span style="--c:#ffcf6b">Python · C</span></span></span></span>
       <h2>Orbit analysis, ground links <span class="grad-text">and the spacecraft</span></h2>
       <p class="lede">The software I use to predict passes and plan around the orbit, and the spacecraft and ground segment knowledge behind every pass.</p>
     </div>
@@ -648,7 +652,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 <section class="section" id="projects">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker roll"><span class="sr-only">Projects</span><span class="kr-win" aria-hidden="true"><span class="kr-track"><span>Projects</span><span>Projects</span><span>Projects</span></span></span></span>
+      <span class="kicker roll"><span class="sr-only">Projects</span><span class="kr-win" aria-hidden="true"><span class="kr-track"><span class="k">Projects</span><span style="--c:#38e1ff">1×3 router</span><span style="--c:#a78bfa">CMOS parity checker</span><span style="--c:#ff7a45">Fan speed controller</span><span style="--c:#3ee6a0">Verilog · C · Python</span></span></span></span>
       <h2>Before satellites: <span class="grad-text">digital design and embedded</span></h2>
       <p class="lede">Built during my B.Tech in Electronics and Communication Engineering. They are where I learned to verify a design before trusting it.</p>
     </div>
@@ -740,7 +744,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 <section class="section" id="education">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker roll"><span class="sr-only">Education</span><span class="kr-win" aria-hidden="true"><span class="kr-track"><span>Education</span><span>Education</span><span>Education</span></span></span></span>
+      <span class="kicker roll"><span class="sr-only">Education</span><span class="kr-win" aria-hidden="true"><span class="kr-track"><span class="k">Education</span><span style="--c:#38e1ff">B.Tech ECE · IIIT RGUKT</span><span style="--c:#3ee6a0">CGPA 8.2</span><span style="--c:#a78bfa">STK Level-1 certified</span></span></span></span>
       <h2>Electronics and communication <span class="grad-text">at IIIT RGUKT</span></h2>
     </div>
     <div class="edu">
@@ -762,7 +766,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 <section class="section" id="contact">
   <div class="wrap">
     <div class="contact-card reveal">
-      <span class="kicker roll"><span class="sr-only">Contact</span><span class="kr-win" aria-hidden="true"><span class="kr-track"><span>Contact</span><span>Contact</span><span>Contact</span></span></span></span>
+      <span class="kicker roll"><span class="sr-only">Contact</span><span class="kr-win" aria-hidden="true"><span class="kr-track"><span class="k">Contact</span><span style="--c:#ff7a45">Bengaluru, India</span><span style="--c:#3ee6a0">Email is fastest</span><span style="--c:#5b8cff">LinkedIn · GitHub</span></span></span></span>
       <h2>Let's talk about <span class="grad-text">your next mission</span></h2>
       <p class="lede">Satellite operations, mission planning or ground segment work: email is the fastest way to reach me.</p>
       <div class="mailrow">
@@ -1448,7 +1452,11 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
   });
 
   /* marquee rows loop seamlessly */
-  safe('marquee', () => { document.querySelectorAll('.mrow,.tk-track,.ls-track,.kr-track').forEach(r => { r.innerHTML += r.innerHTML; }); });
+  safe('marquee', () => {
+    document.querySelectorAll('.mrow,.tk-track,.ls-track,.kr-track').forEach(r => { r.innerHTML += r.innerHTML; });
+    // section-label pills hold different amounts of text: keep them all at one reading speed (~38 px/s)
+    document.querySelectorAll('.kr-track').forEach(r => { r.style.animationDuration = Math.max(10, r.offsetWidth / 2 / 38).toFixed(1) + 's'; });
+  });
 
   /* copy email */
   safe('copy', () => {
