@@ -45,18 +45,18 @@
 <style>
 /* VOICE  a modern, cinematic personal portfolio for a satellite operations engineer
    IDEA   a mission control screen at night: live orbit, telemetry, phase tracker
-   PICTURE a rotating Earth (NASA Blue Marble) with an SSO orbit, satellite, footprint and Bengaluru ground-station link
+   PICTURE a rotating Earth (NASA Blue Marble) with an SSO orbit, satellite, footprint, other satellites and ground stations led by Bengaluru
    COLOUR deep space #05070d, ink #eaf2ff, cyan #38e1ff, blue #5b8cff, thruster orange #ff7a45, link green #3ee6a0
    TYPE   Space Grotesk display, Inter text, JetBrains Mono telemetry
    LAYOUT laptop: name and story left, globe right; phone: globe, name, story, stats */
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
-:root{--bg:#05070d;--ink:#eaf2ff;--soft:#c9d4e6;--mute:#9aa8bf;--dim:#7a89a3;--line:rgba(150,180,255,.12);--line-2:rgba(150,180,255,.22);--cyan:#38e1ff;--blue:#5b8cff;--orange:#ff7a45;--green:#3ee6a0;--grad:linear-gradient(110deg,#38e1ff 0%,#5b8cff 48%,#ff7a45 100%);--card:linear-gradient(180deg,rgba(19,26,43,.9),rgba(9,13,24,.92));--r:22px;color-scheme:dark}
+:root{--bg:#05070d;--ink:#f5f8ff;--soft:#e1e8f4;--mute:#c9d3e3;--dim:#a6b3c8;--line:rgba(150,180,255,.12);--line-2:rgba(150,180,255,.22);--cyan:#38e1ff;--blue:#5b8cff;--orange:#ff7a45;--green:#3ee6a0;--grad:linear-gradient(110deg,#38e1ff 0%,#5b8cff 48%,#ff7a45 100%);--card:linear-gradient(180deg,rgba(19,26,43,.9),rgba(9,13,24,.92));--r:22px;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{margin:0;font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.025em}
+h1,h2,h3{margin:0;font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.025em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.55)}
 p{margin:0}
 .mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
@@ -108,6 +108,7 @@ main:focus{outline:none}
 .ticker:hover .tk-track{animation-play-state:paused}
 .tk-track span{display:inline-flex;align-items:center;gap:12px;padding:17px 28px;font:600 16.5px/1 "Space Grotesk",Inter,sans-serif;color:var(--soft);white-space:nowrap}
 .tk-track span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c);flex:none}
+@keyframes slide{to{transform:translateX(-50%)}}
 .hero{position:relative;min-height:calc(100svh - 150px);display:flex;align-items:center;padding:56px max(5vw,16px) 90px}
 .hero-in{width:min(1240px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
 .status{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:999px;border:1px solid rgba(62,230,160,.32);background:rgba(62,230,160,.08);color:#c4f7e0;font-size:14px;font-weight:500;text-decoration:none;transition:background .3s}
@@ -118,9 +119,8 @@ main:focus{outline:none}
 @keyframes pulseo{0%{box-shadow:0 0 0 0 rgba(255,122,69,.6)}70%{box-shadow:0 0 0 10px rgba(255,122,69,0)}100%{box-shadow:0 0 0 0 rgba(255,122,69,0)}}
 .name{margin-top:24px;font-size:clamp(46px,5.7vw,88px);font-weight:700;line-height:.95;letter-spacing:-.04em}
 .name span{display:block}
-.grad-text{background:linear-gradient(100deg,#ffffff 0%,#9eeaff 22%,#5b8cff 45%,#ff9a6b 68%,#ffffff 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 9s linear infinite}
-@keyframes shimmer{to{background-position:-220% 0}}
-.motto{margin-top:16px;font:600 clamp(20px,2.1vw,28px)/1.2 "Space Grotesk",sans-serif;letter-spacing:-.015em;color:var(--soft)}
+.grad-text{background:linear-gradient(100deg,#ffffff 0%,#d2f8ff 30%,#a6ecff 65%,#8fc4ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 16px rgba(80,170,255,.35))}
+.motto{margin-top:16px;font:600 clamp(20px,2.1vw,28px)/1.2 "Space Grotesk",sans-serif;letter-spacing:-.015em;color:#fff}
 .typer{margin-top:12px;font-size:clamp(16px,1.55vw,20px);font-weight:500;color:var(--cyan);min-height:1.5em}
 .typer .pr{color:var(--orange);margin-right:8px}
 .caret{display:inline-block;width:.55em;height:1.1em;margin-left:3px;vertical-align:-.17em;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:blink 1s steps(1) infinite}
@@ -157,7 +157,7 @@ main:focus{outline:none}
 .wrap{width:min(1240px,100%);margin:0 auto}
 .sec-head{margin-bottom:clamp(40px,6vw,72px)}
 .sec-head>:not(.kicker){max-width:780px}
-.kicker{display:inline-flex;align-items:center;gap:12px;font:500 13px/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+.kicker{display:inline-flex;align-items:center;gap:12px;font:600 14px/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
 .kicker::before{content:"";width:30px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan))}
 .kicker.roll{display:flex;width:100%;gap:12px;padding:9px 6px 9px 14px;border-radius:999px;border:1px solid rgba(56,225,255,.35);background:rgba(56,225,255,.06);box-shadow:0 0 26px -10px rgba(56,225,255,.7)}
 .kicker.roll::before{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);flex:none;animation:led 2.6s ease-in-out infinite}
@@ -168,7 +168,7 @@ main:focus{outline:none}
 .kr-track{display:flex;width:max-content}
 .js .kr-track{animation:slide 18s linear infinite}
 .kicker.roll:hover .kr-track{animation-play-state:paused}
-.kr-track span{display:inline-flex;align-items:center;gap:9px;padding-right:24px;white-space:nowrap;letter-spacing:.07em;color:#c9d4e6}
+.kr-track span{display:inline-flex;align-items:center;gap:9px;padding-right:24px;white-space:nowrap;letter-spacing:.07em;color:#eef3fb}
 .kr-track span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c,var(--orange));box-shadow:0 0 8px var(--c,var(--orange));flex:none}
 .kr-track .now::before{animation:led 1.6s ease-in-out infinite}
 .kr-track .lc{text-transform:none;letter-spacing:.03em}
@@ -284,18 +284,6 @@ main:focus{outline:none}
 .bands .axis{position:absolute;left:0;right:0;top:26px;height:2px;background:var(--line-2)}
 .bands .bd{position:absolute;top:14px;height:26px;border-radius:8px;display:grid;place-items:center;font:600 12px/1 "JetBrains Mono",monospace;color:#04101a}
 .bands small{position:absolute;top:44px;font-size:11.5px;color:var(--dim);transform:translateX(-50%);white-space:nowrap}
-.marquee{position:relative;margin-top:56px;display:grid;gap:14px;overflow:hidden}
-.marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:12%;z-index:1;pointer-events:none}
-.marquee::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
-.marquee::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
-.mrow{display:flex;gap:12px;width:max-content}
-.js .mrow{animation:slide 46s linear infinite}
-.js .mrow.rev{animation-direction:reverse;animation-duration:52s}
-.marquee:hover .mrow{animation-play-state:paused}
-@keyframes slide{to{transform:translateX(-50%)}}
-.mrow span{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:14px;color:var(--soft);white-space:nowrap}
-.mrow span:nth-child(3n){border-color:rgba(56,225,255,.3);color:#bfefff}
-.mrow span:nth-child(5n){border-color:rgba(255,122,69,.3);color:#ffd6c4}
 
 .projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .proj{height:100%;display:flex;flex-direction:column;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .35s;will-change:transform}
@@ -449,7 +437,7 @@ main:focus{outline:none}
 .closing{margin-top:34px;font:600 clamp(17px,1.8vw,21px)/1.4 "Space Grotesk",sans-serif;color:var(--soft)}
 .toast{position:fixed;left:50%;bottom:28px;z-index:80;display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;background:rgba(10,15,28,.92);border:1px solid rgba(62,230,160,.4);color:#c4f7e0;font-size:14.5px;font-weight:500;transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .35s}
 .toast.show{transform:translate(-50%,0);opacity:1}
-footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid var(--line)}
+footer{padding:34px max(5vw,16px) 40px;border-top:1px solid var(--line)}
 .foot{width:min(1240px,100%);margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 28px;font-size:14px;color:var(--mute)}
 .foot .sky{display:flex;align-items:center;gap:10px;font:600 16px/1 "Space Grotesk",sans-serif;color:var(--ink)}
 .foot .sky svg{width:26px;height:26px}
@@ -598,14 +586,14 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 
     <div class="globe-wrap">
       <div class="stage">
-        <canvas id="globe" role="img" aria-label="Rotating Earth from NASA Blue Marble imagery, with a satellite in a sun-synchronous orbit, its coverage footprint, and a link to a ground station in Bengaluru"></canvas>
+        <canvas id="globe" role="img" aria-label="Rotating Earth from NASA Blue Marble imagery, with a satellite in a sun-synchronous orbit and its coverage footprint, other satellites in orbit, and ground stations, Bengaluru among them, that link to the satellite as it passes over"></canvas>
         <div class="chip chip-tl mono"><span class="pulse"></span>Live orbit simulation</div>
         <div class="chip chip-tr mono">LEO SSO, 550 km</div>
         <div class="hint mono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h8M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg>Drag to rotate</div>
       </div>
       <div class="telemetry mono" aria-live="off">
         <div><span>Sub-sat point</span><b id="t-ssp">12.4°N 31.9°E</b></div>
-        <div><span>Bengaluru GS</span><b id="t-link" class="ok">Link acquired</b></div>
+        <div><span>Ground link</span><b id="t-link" class="ok">Bengaluru</b></div>
         <div><span>Elevation</span><b id="t-el">18.0°</b></div>
         <div><span>Revolution</span><b id="t-rev">1</b></div>
       </div>
@@ -1199,22 +1187,10 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
   const TAU = Math.PI * 2, rad = Math.PI / 180;
   const safe = (name, fn) => { try { fn(); } catch (e) { console.error(name, e); } };
 
-  /* animated universe behind the page: stars, planet, satellites, rocket launches, launch pad, MCC and ground station */
+  /* the background: a calm field of stars that twinkle and drift a little as the page scrolls */
   safe('universe', () => {
     const cvs = document.getElementById('stars'), g = cvs.getContext('2d');
-    const R = Math.random;
-    let W = 0, H = 0, S = 1, small = false, stars = [], wins = [], last = 0, lastDraw = 0, padPrev = null;
-    let shoot = null, nextShoot = 5, dish1 = -Math.PI / 2, dish2 = -Math.PI / 2, debris = null, flash = null;
-    const parts = [];
-    const rk = { state: 'pad', timer: 3.2, t: 0, h: 0, dx: 0, th: 0, stage: 2, alpha: 1, sep: false };
-    const sats = [
-      { a: [-.08, .34], c: [.5, -.02], b: [1.08, .14], T: 34, o: .18, s: 1, foil: '#d9a441', ph: 0 },
-      { a: [1.08, .5], c: [.5, .2], b: [-.08, .24], T: 46, o: .55, s: .74, foil: '#c9d3df', ph: .3 },
-      { a: [.14, -.06], c: [.8, .14], b: [.98, .8], T: 58, o: .32, s: .58, foil: '#d9a441', ph: .6 },
-      { a: [-.06, .64], c: [.5, .52], b: [1.06, .46], T: 78, o: .8, s: .45, foil: '#c9d3df', ph: .85 }
-    ];
-    const bez = (p, q, r, t) => [(1 - t) * (1 - t) * p[0] + 2 * (1 - t) * t * q[0] + t * t * r[0], (1 - t) * (1 - t) * p[1] + 2 * (1 - t) * t * q[1] + t * t * r[1]];
-    const satAt = (st, time) => { const t = ((time / st.T) + st.o) % 1, p = bez(st.a, st.c, st.b, t), q = bez(st.a, st.c, st.b, t + .004); return { x: p[0] * W, y: p[1] * H, ang: Math.atan2((q[1] - p[1]) * H, (q[0] - p[0]) * W) }; };
+    let W = 0, H = 0, small = false, stars = [], lastDraw = 0;
 
     function size() {
       const nw = innerWidth, nh = innerHeight;
@@ -1222,19 +1198,20 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
       // a phone's address bar showing or hiding only changes the height a little: resize the canvas but keep the stars
       const reseed = !stars.length || nw !== W || Math.abs(nh - H) > 140;
       const dpr = Math.min(1.5, devicePixelRatio || 1);
-      W = nw; H = nh; S = Math.max(.62, Math.min(1, W / 1200)); small = W < 700;
+      W = nw; H = nh; small = W < 700;
       cvs.width = Math.round(W * dpr); cvs.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      buildHorizon();
-      if (!reseed) { frame(performance.now(), true); return; }
-      parts.length = 0; debris = null; flash = null;
-      let s = 7; const rr = () => (s = s * 16807 % 2147483647) / 2147483647;
-      const n = Math.min(360, Math.round(W * H / 4600));
-      stars = Array.from({ length: n }, () => ({ x: rr() * W, y: rr() * H, r: rr() < .07 ? 1.5 : rr() * .9 + .3, a: .3 + rr() * .7, p: rr() * TAU, s: .4 + rr() * 1.6, d: .2 + rr() * .8, h: rr() < .14 ? '#9eeaff' : rr() < .08 ? '#ffd2bf' : '#ffffff' }));
-      wins = Array.from({ length: 20 }, () => ({ c: rr() < .55 ? 'rgba(120,225,255,.85)' : 'rgba(255,205,150,.75)', per: 3 + rr() * 7, ph: rr() * 10, on: rr() }));
-      frame(performance.now(), true);
+      if (reseed) {
+        let s = 7; const rr = () => (s = s * 16807 % 2147483647) / 2147483647;
+        const n = Math.min(320, Math.round(W * H / 5000));
+        stars = Array.from({ length: n }, () => ({ x: rr() * W, y: rr() * H, r: rr() < .07 ? 1.5 : rr() * .9 + .3, a: .3 + rr() * .7, p: rr() * TAU, s: .4 + rr() * 1.6, d: .2 + rr() * .8, h: rr() < .14 ? '#9eeaff' : rr() < .08 ? '#ffd2bf' : '#ffffff' }));
+      }
+      frame(performance.now());
     }
 
-    function drawStars(time, sy) {
+    function frame(ts) {
+      if (!W) return;
+      const time = RM ? 15 : ts / 1000, sy = scrollY;
+      g.clearRect(0, 0, W, H);
       for (const st of stars) {
         const y = ((st.y - sy * st.d * .12) % H + H) % H;
         g.globalAlpha = RM ? st.a : st.a * (.55 + .45 * Math.sin(time * st.s + st.p));
@@ -1243,393 +1220,15 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
       g.globalAlpha = 1;
     }
 
-    function drawPlanet(sy) {
-      const cx = W * .47, cy = H * .2 - sy * .04, pr = 13 * S + 4;
-      if (cy < -60) return;
-      g.save(); g.globalAlpha = .85; g.strokeStyle = 'rgba(255,214,170,.5)'; g.lineWidth = 2;
-      g.beginPath(); g.ellipse(cx, cy, pr * 2.1, pr * .55, -.35, Math.PI, TAU); g.stroke();
-      const pg = g.createRadialGradient(cx - pr * .4, cy - pr * .4, pr * .1, cx, cy, pr);
-      pg.addColorStop(0, '#f3c79a'); pg.addColorStop(.55, '#b4703f'); pg.addColorStop(1, '#3a1e10');
-      g.fillStyle = pg; g.beginPath(); g.arc(cx, cy, pr, 0, TAU); g.fill();
-      g.beginPath(); g.ellipse(cx, cy, pr * 2.1, pr * .55, -.35, 0, Math.PI); g.stroke();
-      g.restore();
-    }
-
-    // Earth seen from orbit: a wide limb low in the sky with its atmosphere glow and a sunrise on the edge.
-    // Drawn once per size into its own canvas; it shows while the launch-site ground is scrolled away.
-    let hz = null, hzTop = 0, hzH = 0;
-    function buildHorizon() {
-      const cap = Math.max(90, Math.min(190, H * .15)), glowH = 150 * S + 70, r = Math.max(1500, W * 1.7), cx = W * .34;
-      const top = H - cap, cy = top + r, dpr = Math.min(1.5, devicePixelRatio || 1);
-      hzTop = top - glowH; hzH = H - hzTop;
-      hz = hz || document.createElement('canvas'); hz.width = Math.round(W * dpr); hz.height = Math.round(hzH * dpr);
-      const h = hz.getContext('2d'); h.setTransform(dpr, 0, 0, dpr, 0, -hzTop * dpr); h.clearRect(0, hzTop, W, hzH);
-      let gr = h.createRadialGradient(cx, cy, r, cx, cy, r + glowH);
-      gr.addColorStop(0, 'rgba(80,170,255,.4)'); gr.addColorStop(.1, 'rgba(56,135,255,.2)'); gr.addColorStop(.45, 'rgba(40,90,220,.06)'); gr.addColorStop(1, 'rgba(30,60,200,0)');
-      h.fillStyle = gr; h.beginPath(); h.arc(cx, cy, r + glowH, 0, TAU); h.fill();
-      gr = h.createRadialGradient(cx, cy, r - cap * 1.5, cx, cy, r);
-      gr.addColorStop(0, '#02060f'); gr.addColorStop(.6, '#04101f'); gr.addColorStop(.9, '#0a2347'); gr.addColorStop(.985, '#1d5bb0'); gr.addColorStop(1, '#5fb4ff');
-      h.fillStyle = gr; h.beginPath(); h.arc(cx, cy, r, 0, TAU); h.fill();
-      h.save(); h.shadowColor = 'rgba(110,200,255,.8)'; h.shadowBlur = 12; h.strokeStyle = 'rgba(175,228,255,.62)'; h.lineWidth = 1.2;
-      h.beginPath(); h.arc(cx, cy, r + .6, Math.PI * 1.02, Math.PI * 1.98); h.stroke(); h.restore();
-      // sunrise just above the limb, right of the apex, with a streak along the horizon
-      const a = .13, sx = cx + r * Math.sin(a), sy = cy - r * Math.cos(a) - 2, fr = 210 * S + 50, sr = 560 * S + 120;
-      h.globalCompositeOperation = 'lighter';
-      gr = h.createRadialGradient(sx, sy, 0, sx, sy, fr);
-      gr.addColorStop(0, 'rgba(255,246,226,.72)'); gr.addColorStop(.05, 'rgba(255,214,150,.42)'); gr.addColorStop(.22, 'rgba(255,150,80,.12)'); gr.addColorStop(1, 'rgba(255,120,60,0)');
-      h.fillStyle = gr; h.beginPath(); h.arc(sx, sy, fr, 0, TAU); h.fill();
-      h.save(); h.translate(sx, sy); h.rotate(a); h.scale(1, .07);
-      gr = h.createRadialGradient(0, 0, 0, 0, 0, sr); gr.addColorStop(0, 'rgba(255,232,196,.5)'); gr.addColorStop(.35, 'rgba(255,170,110,.12)'); gr.addColorStop(1, 'rgba(255,140,80,0)');
-      h.fillStyle = gr; h.beginPath(); h.arc(0, 0, sr, 0, TAU); h.fill(); h.restore();
-      h.globalCompositeOperation = 'source-over';
-    }
-
-    function drawSat(p, s, foil, time, ph) {
-      g.save(); g.translate(p.x, p.y); g.rotate(p.ang); g.scale(s * S, s * S);
-      g.fillStyle = '#1d3d8a'; g.strokeStyle = 'rgba(170,205,255,.75)'; g.lineWidth = .7;
-      g.fillRect(-28, -6, 17, 12); g.strokeRect(-28, -6, 17, 12); g.fillRect(11, -6, 17, 12); g.strokeRect(11, -6, 17, 12);
-      g.beginPath();
-      for (let i = 1; i < 4; i++) { g.moveTo(-28 + i * 4.25, -6); g.lineTo(-28 + i * 4.25, 6); g.moveTo(11 + i * 4.25, -6); g.lineTo(11 + i * 4.25, 6); }
-      g.moveTo(-11, 0); g.lineTo(-6, 0); g.moveTo(6, 0); g.lineTo(11, 0); g.stroke();
-      g.fillStyle = foil; g.fillRect(-6, -7, 12, 14);
-      g.fillStyle = 'rgba(255,255,255,.28)'; g.fillRect(-6, -7, 12, 4);
-      g.strokeStyle = '#e6edf7'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, 7); g.lineTo(0, 10); g.stroke();
-      g.beginPath(); g.arc(0, 13, 4, Math.PI * 1.05, Math.PI * 1.95); g.stroke();
-      const blink = (o, bx, by, col, glow) => { if (((time * .8 + ph + o) % 1) < .14) { g.fillStyle = glow; g.beginPath(); g.arc(bx, by, 5, 0, TAU); g.fill(); g.fillStyle = col; g.beginPath(); g.arc(bx, by, 1.8, 0, TAU); g.fill(); } };
-      blink(0, -28, -6, '#ff5a5a', 'rgba(255,80,80,.35)');
-      blink(.5, 28, -6, '#3ee6a0', 'rgba(62,230,160,.35)');
-      g.restore();
-    }
-
-    function drawRocket(bx, by, th, L, part, flame, alpha) {
-      const w = L * .15, s1 = L * .6, s2 = L * .26;
-      g.save(); g.globalAlpha = alpha; g.translate(bx, by); g.rotate(th);
-      const body = g.createLinearGradient(-w / 2, 0, w / 2, 0);
-      body.addColorStop(0, '#8e9bb1'); body.addColorStop(.38, '#ffffff'); body.addColorStop(1, '#748198');
-      if (flame > 0) {
-        const fy = part === 'upper' ? -s1 : 0, fl = L * (part === 'upper' ? .34 : .52) * flame * (.85 + R() * .3);
-        const fg = g.createLinearGradient(0, fy, 0, fy + fl);
-        fg.addColorStop(0, 'rgba(255,255,235,.95)'); fg.addColorStop(.25, 'rgba(255,205,100,.9)'); fg.addColorStop(.65, 'rgba(255,115,55,.5)'); fg.addColorStop(1, 'rgba(255,90,40,0)');
-        g.fillStyle = fg; g.beginPath(); g.moveTo(-w * .4, fy); g.quadraticCurveTo(-w * .62, fy + fl * .4, 0, fy + fl); g.quadraticCurveTo(w * .62, fy + fl * .4, w * .4, fy); g.closePath(); g.fill();
-      }
-      if (part !== 'upper') {
-        g.fillStyle = '#26354f';
-        g.beginPath(); g.moveTo(-w / 2, -L * .17); g.lineTo(-w * 1.05, -L * .01); g.lineTo(-w / 2, -L * .01); g.closePath(); g.fill();
-        g.beginPath(); g.moveTo(w / 2, -L * .17); g.lineTo(w * 1.05, -L * .01); g.lineTo(w / 2, -L * .01); g.closePath(); g.fill();
-        g.fillStyle = body; g.fillRect(-w / 2, -s1, w, s1);
-        g.fillStyle = '#3a4560'; g.fillRect(-w * .34, 0, w * .68, L * .035);
-        g.fillStyle = '#121c30'; g.fillRect(-w / 2, -s1, w, L * .03);
-        g.fillStyle = 'rgba(56,225,255,.9)'; g.fillRect(-w / 2, -s1 * .55, w, L * .02);
-      }
-      if (part !== 'lower') {
-        if (part === 'upper') { g.fillStyle = '#3a4560'; g.fillRect(-w * .28, -s1, w * .56, L * .03); }
-        g.fillStyle = body; g.fillRect(-w * .46, -s1 - s2, w * .92, s2);
-        g.beginPath(); g.moveTo(-w * .46, -s1 - s2); g.quadraticCurveTo(-w * .42, -L * .95, 0, -L); g.quadraticCurveTo(w * .42, -L * .95, w * .46, -s1 - s2); g.closePath(); g.fill();
-        g.fillStyle = '#ff7a45'; g.fillRect(-w * .46, -s1 - s2 * .3, w * .92, L * .018);
-      }
-      g.restore();
-    }
-
-    function cone(x0, y0, x1, y1, spread) {
-      const gr = g.createLinearGradient(x0, y0, x1, y1), ang = Math.atan2(y1 - y0, x1 - x0), len = Math.hypot(x1 - x0, y1 - y0);
-      gr.addColorStop(0, 'rgba(200,225,255,.16)'); gr.addColorStop(1, 'rgba(200,225,255,0)');
-      g.fillStyle = gr; g.beginPath(); g.moveTo(x0, y0);
-      g.lineTo(x0 + Math.cos(ang - spread) * len, y0 + Math.sin(ang - spread) * len);
-      g.lineTo(x0 + Math.cos(ang + spread) * len, y0 + Math.sin(ang + spread) * len); g.closePath(); g.fill();
-    }
-
-    function drawTower(tx, B, padX, time) {
-      const h = 118 * S, w = 12 * S;
-      g.strokeStyle = 'rgba(130,160,210,.6)'; g.lineWidth = 1.1; g.beginPath();
-      g.moveTo(tx, B); g.lineTo(tx, B - h); g.moveTo(tx + w, B); g.lineTo(tx + w, B - h);
-      for (let y = B; y > B - h + 1; y -= 10 * S) { const y2 = Math.max(B - h, y - 10 * S); g.moveTo(tx, y); g.lineTo(tx + w, y2); g.moveTo(tx + w, y); g.lineTo(tx, y2); }
-      g.moveTo(tx - 4 * S, B - h); g.lineTo(tx + w + 12 * S, B - h); g.moveTo(tx + w + 12 * S, B - h); g.lineTo(tx + w + 12 * S, B - h + 10 * S);
-      g.moveTo(tx, B - h * .5); g.lineTo(padX + 5 * S, B - h * .5); g.moveTo(tx, B - h * .78); g.lineTo(padX + 5 * S, B - h * .78);
-      g.stroke();
-      g.fillStyle = '#1a2540'; g.fillRect(padX - 24 * S, B - 4 * S, tx + w + 16 * S - (padX - 24 * S), 4 * S);
-      if ((time * .9) % 1 < .5) { g.fillStyle = 'rgba(255,80,80,.35)'; g.beginPath(); g.arc(tx + w / 2, B - h - 3 * S, 5, 0, TAU); g.fill(); g.fillStyle = '#ff5a5a'; g.beginPath(); g.arc(tx + w / 2, B - h - 3 * S, 1.8, 0, TAU); g.fill(); }
-    }
-
-    function drawMound(padX, PB) {
-      // the launch complex hill that stays in the corner while the rest of the ground scrolls away
-      const x1 = padX + 110 * S;
-      const glow = g.createRadialGradient(padX, PB, 0, padX, PB, 130 * S); glow.addColorStop(0, 'rgba(60,140,255,.12)'); glow.addColorStop(1, 'rgba(60,140,255,0)');
-      g.fillStyle = glow; g.fillRect(padX - 130 * S, PB - 130 * S, 260 * S, 260 * S);
-      g.fillStyle = '#0a1226'; g.beginPath(); g.moveTo(-10, H + 10); g.lineTo(-10, PB - 18 * S);
-      g.quadraticCurveTo(padX + 50 * S, PB - 42 * S, x1 + 40 * S, H + 10); g.closePath(); g.fill();
-      const top = () => { g.moveTo(-10, PB + 1.5 * S); g.lineTo(padX + 46 * S, PB + 1.5 * S); g.quadraticCurveTo(x1 - 8 * S, PB + 3 * S, x1, H + 10); };
-      g.fillStyle = '#050913'; g.beginPath(); top(); g.lineTo(-10, H + 10); g.closePath(); g.fill();
-      g.strokeStyle = 'rgba(120,180,255,.16)'; g.lineWidth = 1; g.beginPath(); top(); g.stroke();
-    }
-
-    function drawMCC(cx, B, time) {
-      // mission control: office floors on top, and a glass control room where an operator watches the subsystem screens
-      const w = 232 * S, h = 88 * S, x0 = cx - w / 2, y0 = B - h;
-      g.fillStyle = '#0d172c'; g.fillRect(x0 + w, y0 + h * .42, w * .2, h * .58); g.fillRect(x0 - w * .16, y0 + h * .5, w * .16, h * .5);
-      const bg = g.createLinearGradient(0, y0, 0, B); bg.addColorStop(0, '#17233d'); bg.addColorStop(1, '#0a1222');
-      g.fillStyle = bg; g.fillRect(x0, y0, w, h);
-      g.fillStyle = '#22304f'; g.fillRect(x0 - 5 * S, y0 - 4 * S, w + 10 * S, 4 * S);
-      const cols = 10, cw = (w - 16 * S) / cols;
-      for (let r = 0; r < 2; r++) for (let c = 0; c < cols; c++) {
-        const wi = wins[r * cols + c], on = RM ? wi.on > .35 : ((time / wi.per + wi.ph) % 1) < .45 + .5 * wi.on;
-        g.fillStyle = on ? wi.c : 'rgba(40,60,95,.6)';
-        g.fillRect(x0 + 8 * S + c * cw + 1.5 * S, y0 + 6 * S + r * 9 * S, cw - 3 * S, 5 * S);
-      }
-      const gx = x0 + 8 * S, gy = y0 + 25 * S, gw = w - 16 * S, gh = h - 28 * S;
-      const rg = g.createLinearGradient(0, gy, 0, gy + gh); rg.addColorStop(0, '#081326'); rg.addColorStop(1, '#040912');
-      g.fillStyle = rg; g.fillRect(gx, gy, gw, gh);
-
-      // the subsystem video wall
-      const subs = [['EPS', '#3ee6a0'], ['ADCS', '#38e1ff'], ['TT&C', '#7aa2ff'], ['OBC', '#ffcf6b'], ['TCS', '#ff8a5c']];
-      const gap = 3 * S, pw = (gw - 8 * S - gap * 4) / 5, ph = 25 * S, py = gy + 4 * S;
-      const fs = Math.max(6, Math.round(6.5 * S + 1.5));
-      g.save(); g.font = '600 ' + fs + 'px "JetBrains Mono", Consolas, monospace'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.lineWidth = 1;
-      for (let i = 0; i < 5; i++) {
-        const name = subs[i][0], col = subs[i][1], px = gx + 4 * S + i * (pw + gap);
-        g.fillStyle = 'rgba(10,22,42,.96)'; g.fillRect(px, py, pw, ph);
-        g.globalAlpha = .6; g.strokeStyle = col; g.strokeRect(px + .5, py + .5, pw - 1, ph - 1); g.globalAlpha = 1;
-        g.fillStyle = col; g.fillText(name, px + 3 * S, py + 2 * S + fs * .85);
-        const warn = i === 4 && !RM && Math.sin(time * .45) > .82;
-        g.fillStyle = warn ? '#ffb020' : '#3ee6a0'; g.beginPath(); g.arc(px + pw - 4 * S, py + 4.5 * S, 1.7 * S, 0, TAU); g.fill();
-        const vx = px + 3 * S, vy = py + 12 * S, vw = pw - 6 * S, vh = ph - 15 * S;
-        g.strokeStyle = col; g.fillStyle = col;
-        if (i === 0) {            // EPS: battery state of charge
-          const lv = .62 + .3 * Math.sin(time * .3);
-          g.strokeRect(vx + .5, vy + .5, vw * .8, vh - 1); g.fillRect(vx + vw * .8 + .5, vy + vh * .3, 2 * S, vh * .4);
-          g.globalAlpha = .85; g.fillRect(vx + 2, vy + 2, Math.max(0, (vw * .8 - 3) * lv), vh - 4); g.globalAlpha = 1;
-        } else if (i === 2) {     // TT&C: link strength
-          const lit = 3 + Math.round(2 * (.5 + .5 * Math.sin(time * 1.3)));
-          for (let k = 0; k < 5; k++) { const bh = vh * (k + 1) / 5; g.globalAlpha = k < lit ? 1 : .22; g.fillRect(vx + k * vw / 5 + .5, vy + vh - bh, vw / 5 - 1.5, bh); }
-          g.globalAlpha = 1;
-        } else if (i === 3) {     // OBC: task activity
-          for (let r = 0; r < 2; r++) for (let c = 0; c < 6; c++) { const on = RM ? (r + c) % 3 : Math.sin(time * 2.3 + r * 3.1 + c * 1.7) > -.2; g.globalAlpha = on ? .9 : .2; g.fillRect(vx + c * vw / 6 + .5, vy + r * vh / 2 + .5, vw / 6 - 1.5, vh / 2 - 1.5); }
-          g.globalAlpha = 1;
-        } else {                  // ADCS attitude and TCS temperatures: live traces
-          const n = i === 1 ? 2 : 1;
-          for (let k = 0; k < n; k++) {
-            g.globalAlpha = k ? .5 : 1; g.beginPath();
-            for (let s = 0; s <= 12; s++) { const xx = vx + s * vw / 12, yy = vy + vh / 2 + Math.sin(s * .8 + time * (i === 1 ? 1.6 : .7) + k * 1.7) * vh * .38; s ? g.lineTo(xx, yy) : g.moveTo(xx, yy); }
-            g.stroke();
-          }
-          g.globalAlpha = 1;
-        }
-      }
-      g.restore();
-
-      // console desk with small monitors
-      const dy = gy + 41 * S, mons = ['#38e1ff', '#3ee6a0', '#ffcf6b', '#38e1ff'];
-      for (let k = 0; k < 4; k++) {
-        const mw = 15 * S, mh = 8 * S, mx = gx + 12 * S + k * (gw - 24 * S) / 4 + ((gw - 24 * S) / 4 - mw) / 2;
-        g.fillStyle = '#0f1a30'; g.fillRect(mx - 1, dy - mh - 1, mw + 2, mh + 2);
-        g.globalAlpha = .4 + .15 * Math.sin(time * 1.1 + k); g.fillStyle = mons[k]; g.fillRect(mx, dy - mh, mw, mh); g.globalAlpha = 1;
-      }
-      g.fillStyle = '#1b2846'; g.fillRect(gx + 6 * S, dy, gw - 12 * S, 3 * S);
-      g.fillStyle = '#0d1629'; g.fillRect(gx + 10 * S, dy + 3 * S, gw - 20 * S, gy + gh - dy - 3 * S);
-
-      // the operator, seen from behind, watching the wall; the head moves between screens
-      const ox = gx + gw * .43, hy = dy - 3 * S, look = RM ? 0 : Math.sin(time * .35) * 2.4 * S, end = gy + gh, hr = 5.6 * S;
-      const lg = g.createRadialGradient(ox, hy - 8 * S, 0, ox, hy - 8 * S, 34 * S); lg.addColorStop(0, 'rgba(56,225,255,.26)'); lg.addColorStop(1, 'rgba(56,225,255,0)');
-      g.fillStyle = lg; g.fillRect(ox - 34 * S, hy - 42 * S, 68 * S, 68 * S);
-      g.fillStyle = '#0b1324';
-      g.beginPath(); g.moveTo(ox - 10 * S, end); g.lineTo(ox - 9 * S, dy + 8 * S); g.quadraticCurveTo(ox, dy + 5 * S, ox + 9 * S, dy + 8 * S); g.lineTo(ox + 10 * S, end); g.closePath(); g.fill();
-      const body = () => { g.beginPath(); g.moveTo(ox - 12 * S, end); g.lineTo(ox - 12 * S, hy + 11 * S); g.quadraticCurveTo(ox - 11.5 * S, hy + 5 * S, ox - 4 * S, hy + 4.5 * S); g.lineTo(ox + 4 * S, hy + 4.5 * S); g.quadraticCurveTo(ox + 11.5 * S, hy + 5 * S, ox + 12 * S, hy + 11 * S); g.lineTo(ox + 12 * S, end); };
-      const shirt = g.createLinearGradient(0, hy, 0, end); shirt.addColorStop(0, '#2c3d63'); shirt.addColorStop(1, '#18223b');
-      g.fillStyle = shirt; body(); g.closePath(); g.fill();
-      g.strokeStyle = 'rgba(120,235,255,.75)'; g.lineWidth = 1.2; body(); g.stroke();
-      const tap = RM ? 0 : Math.max(0, Math.sin(time * 2.1)) * 1.6 * S;
-      g.strokeStyle = '#2a3a5e'; g.lineWidth = 3.6 * S; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(ox + 9 * S, hy + 9 * S); g.lineTo(ox + 18 * S, dy + 1 * S - tap); g.stroke(); g.lineCap = 'butt';
-      g.fillStyle = '#2b3858'; g.beginPath(); g.arc(ox + look, hy - S, hr, 0, TAU); g.fill();
-      g.fillStyle = '#141c30'; g.beginPath(); g.arc(ox + look, hy - S, hr, Math.PI, TAU); g.fill();
-      g.strokeStyle = 'rgba(120,235,255,.8)'; g.lineWidth = 1.2; g.beginPath(); g.arc(ox + look, hy - S, hr, Math.PI * 1.08, Math.PI * 1.92); g.stroke();
-      g.strokeStyle = '#7f93bd'; g.lineWidth = 1.4 * S; g.beginPath(); g.arc(ox + look, hy - S, hr + 1.1 * S, Math.PI * 1.04, Math.PI * 1.96); g.stroke();
-      g.fillStyle = '#7f93bd'; g.fillRect(ox + look - hr - 2.3 * S, hy - 3 * S, 2.4 * S, 4.4 * S); g.fillRect(ox + look + hr - .1 * S, hy - 3 * S, 2.4 * S, 4.4 * S);
-      g.strokeStyle = '#7f93bd'; g.lineWidth = 1; g.beginPath(); g.moveTo(ox + look + hr + 1.2 * S, hy + 1.2 * S); g.quadraticCurveTo(ox + look + hr + 2 * S, hy + 4.5 * S, ox + look + 2 * S, hy + 5 * S); g.stroke();
-      g.fillStyle = '#3ee6a0'; g.beginPath(); g.arc(ox + look + hr + 1.2 * S, hy - .8 * S, .9 * S, 0, TAU); g.fill();
-
-      // glass: a soft reflection and the frame
-      g.fillStyle = 'rgba(160,210,255,.045)'; g.beginPath(); g.moveTo(gx + gw * .7, gy); g.lineTo(gx + gw * .78, gy); g.lineTo(gx + gw * .68, gy + gh); g.lineTo(gx + gw * .6, gy + gh); g.closePath(); g.fill();
-      g.strokeStyle = 'rgba(56,225,255,.45)'; g.lineWidth = 1; g.strokeRect(gx, gy, gw, gh);
-      g.strokeStyle = 'rgba(150,170,210,.7)'; g.beginPath(); g.moveTo(x0 + w * .86, y0 - 4 * S); g.lineTo(x0 + w * .86, y0 - 28 * S); g.moveTo(x0 + w * .86 - 5 * S, y0 - 20 * S); g.lineTo(x0 + w * .86 + 5 * S, y0 - 20 * S); g.stroke();
-      if (((time * .7) % 1) < .45) { g.fillStyle = 'rgba(255,80,80,.35)'; g.beginPath(); g.arc(x0 + w * .86, y0 - 29 * S, 5, 0, TAU); g.fill(); g.fillStyle = '#ff5a5a'; g.beginPath(); g.arc(x0 + w * .86, y0 - 29 * S, 1.8, 0, TAU); g.fill(); }
-      g.save(); g.font = '700 ' + Math.round(10 * S + 4) + 'px "JetBrains Mono", Consolas, monospace'; g.textAlign = 'center';
-      g.shadowColor = 'rgba(56,225,255,.9)'; g.shadowBlur = 10; g.fillStyle = '#bff3ff'; g.fillText('MCC', cx - w * .12, y0 - 9 * S); g.restore();
-    }
-
-    function drawDish(xc, B, sz, ang, active) {
-      g.fillStyle = '#1a2643'; g.beginPath(); g.moveTo(xc - 8 * sz, B); g.lineTo(xc - 3 * sz, B - 24 * sz); g.lineTo(xc + 3 * sz, B - 24 * sz); g.lineTo(xc + 8 * sz, B); g.closePath(); g.fill();
-      const px = xc, py = B - 26 * sz;
-      g.save(); g.translate(px, py); g.rotate(ang + Math.PI / 2);
-      const dg = g.createLinearGradient(-18 * sz, 0, 18 * sz, 0); dg.addColorStop(0, '#8fa2c0'); dg.addColorStop(.5, '#e8eef8'); dg.addColorStop(1, '#8395b3');
-      g.fillStyle = dg; g.beginPath(); g.moveTo(-18 * sz, -5 * sz); g.quadraticCurveTo(0, 10 * sz, 18 * sz, -5 * sz); g.quadraticCurveTo(0, 3 * sz, -18 * sz, -5 * sz); g.closePath(); g.fill();
-      g.strokeStyle = 'rgba(200,215,235,.85)'; g.lineWidth = 1; g.beginPath(); g.moveTo(-13 * sz, -2 * sz); g.lineTo(0, -16 * sz); g.lineTo(13 * sz, -2 * sz); g.stroke();
-      g.fillStyle = active ? '#3ee6a0' : '#ff9a6b'; g.beginPath(); g.arc(0, -16 * sz, 2 * sz, 0, TAU); g.fill();
-      g.restore();
-      return [px + Math.cos(ang) * 16 * sz, py + Math.sin(ang) * 16 * sz];
-    }
-
-    function beam(f, p, time, col) {
-      const a = Math.atan2(p.y - f[1], p.x - f[0]), ex = p.x - Math.cos(a) * 14 * S, ey = p.y - Math.sin(a) * 14 * S;
-      g.setLineDash([4, 7]); g.lineDashOffset = -time * 30; g.strokeStyle = 'rgba(' + col + ',.32)'; g.lineWidth = 1.2;
-      g.beginPath(); g.moveTo(f[0], f[1]); g.lineTo(ex, ey); g.stroke(); g.setLineDash([]);
-      for (let j = 0; j < 3; j++) { const q = ((time * .5) + j / 3) % 1; g.fillStyle = 'rgba(' + col + ',' + (1 - Math.abs(q - .5) * 2).toFixed(2) + ')'; g.beginPath(); g.arc(f[0] + (ex - f[0]) * q, f[1] + (ey - f[1]) * q, 1.9, 0, TAU); g.fill(); }
-      for (let j = 0; j < 3; j++) { const rr = ((time * 26) + j * 12) % 36; g.strokeStyle = 'rgba(' + col + ',' + (.55 * (1 - rr / 36)).toFixed(2) + ')'; g.beginPath(); g.arc(f[0], f[1], 4 + rr * S, a - .38, a + .38); g.stroke(); }
-    }
-
-    function emit(o) { parts.push(o); if (parts.length > (small ? 280 : 460)) parts.shift(); }
-
-    function updateRocket(dt, padX, padY, L) {
-      const acc = .05 * H + 40;
-      rk.timer -= dt;
-      if (rk.state === 'pad') {
-        rk.alpha = Math.min(1, rk.alpha + dt * .8);
-        if (rk.timer <= 0) { rk.state = 'ignite'; rk.timer = 1.2; }
-      } else if (rk.state === 'ignite') {
-        for (let i = 0; i < dt * 45; i++) emit({ x: padX + (R() - .5) * 16 * S, y: padY - 2, vx: (R() < .5 ? -1 : 1) * (25 + R() * 95) * S, vy: -(4 + R() * 18) * S, r: 5 * S, gr: (14 + R() * 8) * S, life: 2 + R() * 1.2, age: 0, k: 0, m: .2 });
-        if (rk.timer <= 0) { rk.state = 'flight'; rk.t = 0; rk.h = 0; rk.dx = 0; rk.th = 0; }
-      } else if (rk.state === 'flight') {
-        rk.t += dt;
-        const h1 = .5 * acc * rk.t * rk.t, th = .6 * (1 - Math.exp(-h1 / (.6 * H)));
-        rk.dx += (h1 - rk.h) * Math.tan(th); rk.h = h1; rk.th = th;
-        const rx = padX + rk.dx, ry = padY - rk.h, up = rk.stage === 1 ? L * .6 : 0;
-        const nx = rx + Math.sin(th) * up, ny = ry - Math.cos(th) * up, bx = -Math.sin(th), by = Math.cos(th);
-        for (let i = 0; i < dt * 40; i++) emit({ x: nx + (R() - .5) * 3, y: ny + (R() - .5) * 3, vx: bx * (18 + R() * 22) * S + (R() - .5) * 12, vy: by * (18 + R() * 22) * S + (R() - .5) * 8, r: 2.4 * S, gr: (6 + R() * 6) * S, life: 2 + R() * 1.4, age: 0, k: 0, m: .07 });
-        for (let i = 0; i < dt * 60; i++) emit({ x: nx, y: ny, vx: bx * 130 * S + (R() - .5) * 30, vy: by * 130 * S + (R() - .5) * 20, r: 3.6 * S, gr: -6 * S, life: .24, age: 0, k: 1 });
-        if (!rk.sep && rk.t > 3.6) {
-          rk.sep = true; rk.stage = 1;
-          const v = acc * rk.t;
-          debris = { x: rx, y: ry, th, vx: Math.sin(th) * v * .9, vy: -Math.cos(th) * v * .9, w: .9, age: 0, g: acc * 1.05 };
-          flash = { x: rx + Math.sin(th) * L * .6, y: ry - Math.cos(th) * L * .6, age: 0 };
-        }
-        if (ry < -L * 1.6 || rk.t > 16) { rk.state = 'pad'; rk.timer = 10 + R() * 8; rk.alpha = 0; rk.stage = 2; rk.sep = false; rk.h = 0; rk.dx = 0; rk.th = 0; }
-      }
-      for (let i = parts.length - 1; i >= 0; i--) {
-        const q = parts[i]; q.age += dt;
-        if (q.age > q.life) { parts.splice(i, 1); continue; }
-        q.x += q.vx * dt; q.y += q.vy * dt;
-        const dr = Math.max(0, 1 - dt * 1.3); q.vx *= dr; q.vy *= dr;
-        if (!q.k) q.vy -= 3 * dt;
-        q.r = Math.max(.1, q.r + q.gr * dt);
-      }
-      if (debris) { debris.age += dt; debris.vy += debris.g * dt; debris.x += debris.vx * dt; debris.y += debris.vy * dt; debris.th += debris.w * dt; if (debris.age > 4) debris = null; }
-      if (flash) { flash.age += dt; if (flash.age > .45) flash = null; }
-    }
-
-    function drawParts() {
-      for (const q of parts) {
-        if (q.k) continue;
-        const a = q.m * (1 - q.age / q.life) * Math.min(1, q.age / .12);
-        g.fillStyle = (q.age < .35 ? 'rgba(255,175,120,' : 'rgba(165,180,206,') + a.toFixed(3) + ')';
-        g.beginPath(); g.arc(q.x, q.y, q.r, 0, TAU); g.fill();
-      }
-      g.globalCompositeOperation = 'lighter';
-      for (const q of parts) {
-        if (!q.k) continue;
-        g.fillStyle = 'rgba(255,185,105,' + (.85 * (1 - q.age / q.life)).toFixed(3) + ')';
-        g.beginPath(); g.arc(q.x, q.y, q.r, 0, TAU); g.fill();
-      }
-      g.globalCompositeOperation = 'source-over';
-    }
-
-    function frame(ts, still) {
-      if (!W) return;
-      const time = RM ? 15 : ts / 1000;
-      const dt = (last && !still) ? Math.min(.05, (ts - last) / 1000) : 0;
-      if (!still) last = ts;
-      const sy = scrollY, maxS = Math.max(0, document.documentElement.scrollHeight - H);
-      // the ground shows at the top and the end of the page; where the hero stacks (phones, tablets) it fills the first screen, so only at the end
-      // at the end of the page the ground scrolls in with the footer, so it never sits behind the contact card
-      const offTop = W <= 920 ? Infinity : Math.max(0, sy - H * .3) * .55, off = Math.min(offTop, Math.max(0, maxS - sy));
-      const B0 = H - 170 * S * .34, B = B0 + off, L = 66 * S;
-      const padX = Math.max(small ? 14 : 26, W * .03) + 14 * S, towerX = padX + 12 * S;
-      // the launch complex stays in the bottom-left corner for the whole page, on every screen size
-      const PB = B0, padY = PB;
-      const groundVis = B - 150 * S < H;
-      // smoke and the falling stage move with the launch pad, like the rocket does
-      const dP = padPrev === null ? 0 : padY - padPrev; padPrev = padY;
-      if (dP) { for (const q of parts) q.y += dP; if (debris) debris.y += dP; if (flash) flash.y += dP; }
-      if (!RM && dt) updateRocket(dt, padX, padY, L);
-
-      g.clearRect(0, 0, W, H);
-      drawStars(time, sy);
-      drawPlanet(sy);
-      const hzA = Math.min(1, Math.max(0, (B - B0) / (150 * S)));
-      if (hz && hzA > .01) { g.globalAlpha = hzA; g.drawImage(hz, 0, hzTop, W, hzH); g.globalAlpha = 1; }
-
-      const sp = sats.map(st => satAt(st, time));
-      const s0 = sats[0];
-      g.setLineDash([2, 6]); g.strokeStyle = 'rgba(150,200,255,.10)'; g.lineWidth = 1;
-      g.beginPath(); g.moveTo(s0.a[0] * W, s0.a[1] * H); g.quadraticCurveTo(s0.c[0] * W, s0.c[1] * H, s0.b[0] * W, s0.b[1] * H); g.stroke(); g.setLineDash([]);
-      sats.forEach((st, i) => { g.globalAlpha = small ? .75 : .9; drawSat(sp[i], st.s, st.foil, time, st.ph); });
-      g.globalAlpha = 1;
-
-      if (!RM) {
-        if (!shoot && time > nextShoot) { shoot = { x: R() * W * .7, y: R() * H * .45, dx: 300 + R() * 240, dy: 120 + R() * 140, t0: time }; nextShoot = time + 6 + R() * 8; }
-        if (shoot) {
-          const k = (time - shoot.t0);
-          if (k >= 1) shoot = null;
-          else {
-            const hx = shoot.x + shoot.dx * k, hy = shoot.y + shoot.dy * k, tx = hx - shoot.dx * .28, ty = hy - shoot.dy * .28;
-            const sg = g.createLinearGradient(hx, hy, tx, ty); sg.addColorStop(0, 'rgba(255,255,255,' + (1 - k).toFixed(2) + ')'); sg.addColorStop(1, 'rgba(158,234,255,0)');
-            g.strokeStyle = sg; g.lineWidth = 1.5; g.beginPath(); g.moveTo(hx, hy); g.lineTo(tx, ty); g.stroke();
-          }
-        }
-      }
-
-      if (groundVis) {
-        const top = B - 150 * S;
-        const hz = g.createLinearGradient(0, top, 0, B); hz.addColorStop(0, 'rgba(60,130,255,0)'); hz.addColorStop(1, 'rgba(60,140,255,.11)');
-        g.fillStyle = hz; g.fillRect(0, top, W, B - top);
-        const bottom = Math.max(H, B) + 10;
-        g.fillStyle = '#0a1226'; g.beginPath(); g.moveTo(0, bottom);
-        for (let X = 0; X <= W + 24; X += 24) g.lineTo(X, B - 22 * S - 13 * S * Math.sin(X / 190 + 1.3) - 7 * S * Math.sin(X / 67 + .4));
-        g.lineTo(W + 24, bottom); g.closePath(); g.fill();
-        drawMCC(W * .52, B, time);
-        const d1x = W * .885, d2x = W * .955, z1 = S, z2 = .72 * S;
-        const aim = (dx, sz, p) => { const fy = B - 26 * sz, vis = p.y < B - 60 * S && p.x > -20 && p.x < W + 20; let t = vis ? Math.atan2(p.y - fy, p.x - dx) : -Math.PI / 2; t = Math.max(-Math.PI + .2, Math.min(-.2, t)); return { t, vis }; };
-        const a1 = aim(d1x, z1, sp[0]), a2 = aim(d2x, z2, sp[1]);
-        const ease = RM ? 1 : Math.min(1, dt * 2);
-        dish1 += (a1.t - dish1) * ease; dish2 += (a2.t - dish2) * ease;
-        const on1 = a1.vis && Math.abs(dish1 - a1.t) < .15, on2 = a2.vis && Math.abs(dish2 - a2.t) < .15;
-        const f1 = drawDish(d1x, B, z1, dish1, on1), f2 = drawDish(d2x, B, z2, dish2, on2);
-        if (on1) beam(f1, sp[0], time, '62,230,160');
-        if (on2) beam(f2, sp[1], time + .4, '56,225,255');
-        g.fillStyle = '#050913'; g.beginPath(); g.moveTo(0, bottom);
-        for (let X = 0; X <= W + 30; X += 30) g.lineTo(X, B + 1.5 * S + 2 * S * Math.sin(X / 110));
-        g.lineTo(W + 30, bottom); g.closePath(); g.fill();
-        g.strokeStyle = 'rgba(120,180,255,.14)'; g.lineWidth = 1; g.beginPath();
-        for (let X = 0; X <= W + 30; X += 30) { const y = B + 1.5 * S + 2 * S * Math.sin(X / 110); X ? g.lineTo(X, y) : g.moveTo(X, y); }
-        g.stroke();
-      }
-
-      if (B > B0 + 1) drawMound(padX, PB);
-      cone(padX - 28 * S, PB, padX, PB - 90 * S, .22);
-      cone(towerX + 30 * S, PB, padX + 4 * S, PB - 100 * S, .2);
-      drawTower(towerX, PB, padX, time);
-
-      drawParts();
-      if (debris) drawRocket(debris.x, debris.y, debris.th, L, 'lower', 0, Math.max(0, 1 - debris.age / 4));
-      let rx = padX, ry = padY, th = 0, flame = 0;
-      if (rk.state === 'ignite') { flame = .35 + R() * .2; rx += (R() - .5) * 1.4 * S; }
-      if (rk.state === 'flight') { rx = padX + rk.dx; ry = padY - rk.h; th = rk.th; flame = 1; }
-      if (ry - L < H + 10 && ry > -L * 2) drawRocket(rx, ry, th, L, rk.stage === 2 ? 'full' : 'upper', flame, rk.alpha);
-      let gi = 0;
-      if (rk.state === 'ignite') gi = .55; else if (rk.state === 'flight') gi = Math.max(0, .9 - rk.h / (H * .5));
-      g.globalCompositeOperation = 'lighter';
-      if (gi > 0 && padY < H + 60) { const lg2 = g.createRadialGradient(padX, padY - 6 * S, 0, padX, padY - 6 * S, 150 * S); lg2.addColorStop(0, 'rgba(255,140,70,' + (.35 * gi).toFixed(3) + ')'); lg2.addColorStop(1, 'rgba(255,120,60,0)'); g.fillStyle = lg2; g.fillRect(padX - 150 * S, padY - 156 * S, 300 * S, 300 * S); }
-      if (flash) { const fr = 30 * S * (1 + flash.age * 4), fa = 1 - flash.age / .45; const fg2 = g.createRadialGradient(flash.x, flash.y, 0, flash.x, flash.y, fr); fg2.addColorStop(0, 'rgba(255,240,210,' + (.9 * fa).toFixed(3) + ')'); fg2.addColorStop(1, 'rgba(255,160,90,0)'); g.fillStyle = fg2; g.beginPath(); g.arc(flash.x, flash.y, fr, 0, TAU); g.fill(); }
-      g.globalCompositeOperation = 'source-over';
-    }
-
+    // the twinkle is slow, so 30 frames a second (20 on phones) look the same and cost less
     function loop(ts) {
       requestAnimationFrame(loop);
-      if (document.hidden) { last = 0; return; }
-      if (small && ts - lastDraw < 30) return;
+      if (document.hidden || ts - lastDraw < (small ? 48 : 32)) return;
       lastDraw = ts; frame(ts);
     }
     size();
     addEventListener('resize', size);
-    if (RM) { let q = false; addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(t => { q = false; frame(t, true); }); } }, { passive: true }); }
+    if (RM) { let q = false; addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(t => { q = false; frame(t); }); } }, { passive: true }); }
     else requestAnimationFrame(loop);
   });
 
@@ -1652,6 +1251,9 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
     const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
     const rotz = (v, a) => { const c = Math.cos(a), s = Math.sin(a); return [v[0] * c - v[1] * s, v[0] * s + v[1] * c, v[2]]; };
     const GS = vec(13.0, 77.6);
+    /* ground stations: Bengaluru first (the one named on the globe), then a spread of high- and
+       mid-latitude sites so that passes elsewhere on the orbit get a link too */
+    const STATIONS = [GS, vec(-20.2, 57.5), vec(-1.2, 136.1), vec(78.2, 15.4), vec(-25.9, 27.7), vec(-31.8, 115.9), vec(64.8, -147.7), vec(-33.1, -70.7)];
     const INC = 97.5 * rad, RV = 1.16, RREAL = 1 + 550 / 6371, FOOT = Math.acos(1 / RREAL), MASK = 5 * rad;
     let camLon = 60 * rad, camLat = 14 * rad, spin = -47.6 * rad;
     const g0 = rotz(GS, spin), lg = Math.atan2(g0[1], g0[0]), pg = Math.asin(g0[2]);
@@ -1660,6 +1262,13 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
     let u = Math.atan2(dot3(g0, Q), dot3(g0, P)) - 13 * rad, rev = 1;
     const SPIN = TAU / 52, ORB = TAU / 19;
     const orbit = (uu, r) => { const c = Math.cos(uu), s = Math.sin(uu); return [r * (c * P[0] + s * Q[0]), r * (c * P[1] + s * Q[1]), r * (c * P[2] + s * Q[2])]; };
+    /* other satellites in the sky: inclination, ascending node (deg), orbit radius (Earth = 1, heights
+       exaggerated like ours), starting phase, seconds per orbit (higher ones go round slower) */
+    const OTHERS = [[53, 40, 1.09, 1.0, 16], [98, 150, 1.24, 3.1, 25], [30, 255, 1.32, 5.0, 31], [70, 320, 1.13, 2.2, 18]].map(([i, o, r, ph, T]) => {
+      const I = i * rad, O = o * rad;
+      return { r, u: ph, w: TAU / T, P: [Math.cos(O), Math.sin(O), 0], Q: [-Math.sin(O) * Math.cos(I), Math.cos(O) * Math.cos(I), Math.sin(I)] };
+    });
+    const opos = (o, uu) => { const c = Math.cos(uu), s = Math.sin(uu), r = o.r; return [r * (c * o.P[0] + s * o.Q[0]), r * (c * o.P[1] + s * o.Q[1]), r * (c * o.P[2] + s * o.Q[2])]; };
     let W = 0, H = 0, R = 0, cx = 0, cy = 0, glow, body, rim;
     let cc, sc, cp, sp;
     const cam = () => { cc = Math.cos(camLon); sc = Math.sin(camLon); cp = Math.cos(camLat); sp = Math.sin(camLat); };
@@ -1670,7 +1279,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
     /* the real Earth: NASA Blue Marble (July, with topography and bathymetry) wrapped onto the sphere.
        The GPU draws it when WebGL is there; otherwise lookup tables (each pixel's latitude row, longitude
        and lighting) let the CPU repaint it by shifting the longitude only. The dotted Earth is the
-       fallback until the picture is ready, or if neither way can read it (a page opened from disk). */
+       fallback until the picture is ready, or if neither way can read it. */
     let earth = 0;                                  /* 0 dots, 1 CPU, 2 GPU */
     const earthImg = new Image();
     earthImg.decoding = 'async';
@@ -1679,7 +1288,14 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
       cv.dataset.earth = ['dots', 'cpu', 'gpu'][earth];
       if (earth && !running) frame(performance.now());
     };
-    earthImg.src = 'images/earth.webp';
+    /* a page opened straight from disk (file://) is not allowed to read a picture file's pixels, but it can
+       run a script, so there the same picture comes inlined in images/earth-data.js */
+    if (location.protocol === 'file:') {
+      const sc = document.createElement('script');
+      sc.src = 'images/earth-data.js';
+      sc.onload = () => { if (window.EARTH_WEBP) earthImg.src = window.EARTH_WEBP; };
+      document.head.appendChild(sc);
+    } else earthImg.src = 'images/earth.webp';
 
     /* GPU path */
     let gl = null, glc = null, glU = null;
@@ -1832,26 +1448,53 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
       }
     }
 
-    function frame(t) {
-      if (!W) return;
-      const dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
-      if (!RM) { spin += SPIN * dt; const nu = u + ORB * dt; if (Math.floor(nu / TAU) > Math.floor(u / TAU)) rev++; u = nu; dash -= dt * 36; }
-      cam();
-      const k = Math.max(.7, Math.min(1.25, R / 210));
-      ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
-
-      /* orbit ring split into the half behind and the half in front */
+    function ring(at, N) {
       const front = new Path2D(), back = new Path2D();
       let pf = null, ps = null;
-      for (let i = 0; i <= 200; i++) {
-        const p = proj(orbit(i / 200 * TAU, RV)), s = scr(p), f = p[2] >= 0, path = f ? front : back;
+      for (let i = 0; i <= N; i++) {
+        const p = proj(at(i / N * TAU)), s = scr(p), f = p[2] >= 0, path = f ? front : back;
         if (pf === null) path.moveTo(s[0], s[1]);
         else if (pf !== f) { path.moveTo(ps[0], ps[1]); path.lineTo(s[0], s[1]); }
         else path.lineTo(s[0], s[1]);
         pf = f; ps = s;
       }
+      return [front, back];
+    }
+
+    function otherSat(q, k, al) {
+      const o = q.o, f = q.p[2] >= 0;
+      for (let i = 0; i < 14; i++) {
+        const p1 = proj(opos(o, o.u - (i + 1) * .03)), p2 = proj(opos(o, o.u - i * .03));
+        if ((p2[2] >= 0) !== f) continue;
+        const a = 1 - i / 14, s1 = scr(p1), s2 = scr(p2);
+        ctx.strokeStyle = 'rgba(170,205,255,' + (a * a * .6 * al).toFixed(3) + ')'; ctx.lineWidth = (1.8 * a + .3) * k;
+        ctx.beginPath(); ctx.moveTo(s1[0], s1[1]); ctx.lineTo(s2[0], s2[1]); ctx.stroke();
+      }
+      const s = q.s;
+      ctx.save(); ctx.globalAlpha = al; ctx.translate(s[0], s[1]); ctx.rotate(Math.atan2(q.a[1] - s[1], q.a[0] - s[0])); ctx.scale(k * .6, k * .6);
+      ctx.fillStyle = 'rgba(160,200,255,.2)'; ctx.beginPath(); ctx.arc(0, 0, 13, 0, TAU); ctx.fill();
+      ctx.fillStyle = '#7fa6ff'; ctx.strokeStyle = 'rgba(220,235,255,.8)'; ctx.lineWidth = 1;
+      ctx.fillRect(-2.5, -13, 5, 8); ctx.strokeRect(-2.5, -13, 5, 8); ctx.fillRect(-2.5, 5, 5, 8); ctx.strokeRect(-2.5, 5, 5, 8);
+      ctx.fillStyle = '#e8f0ff'; ctx.fillRect(-3.5, -3.5, 7, 7);
+      ctx.restore();
+    }
+
+    function frame(t) {
+      if (!W) return;
+      const dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
+      if (!RM) { spin += SPIN * dt; const nu = u + ORB * dt; if (Math.floor(nu / TAU) > Math.floor(u / TAU)) rev++; u = nu; dash -= dt * 36; for (const o of OTHERS) o.u += o.w * dt; }
+      cam();
+      const k = Math.max(.7, Math.min(1.25, R / 210));
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+
+      /* orbit rings split into the half behind the Earth and the half in front; ours is the bright one */
+      const [front, back] = ring(uu => orbit(uu, RV), 200);
+      const oRings = OTHERS.map(o => ring(uu => opos(o, uu), 120));
+      const oPts = OTHERS.map(o => { const p = proj(opos(o, o.u)); return { o, p, s: scr(p), a: scr(proj(opos(o, o.u + .03))) }; });
+      ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(150,190,255,.07)'; oRings.forEach(r => ctx.stroke(r[1]));
       ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(120,190,255,.2)'; ctx.stroke(back);
+      oPts.forEach(q => { if (q.p[2] < 0) otherSat(q, k, .55); });
 
       const sI = orbit(u, RV), spp = proj(sI), ss = scr(spp), sAhead = scr(proj(orbit(u + .03, RV)));
       const sFront = spp[2] >= 0;
@@ -1900,30 +1543,43 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
       if (allFront) { ctx.fillStyle = 'rgba(255,122,69,.08)'; ctx.fill(fp); }
       ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(255,150,100,.5)'; ctx.lineWidth = 1.2; ctx.stroke(fp); ctx.setLineDash([]);
 
-      /* ground station and link */
-      const gI = rotz(GS, spin), gp = proj(gI), gs = scr(gp);
-      const sr = [n[0] * RREAL, n[1] * RREAL, n[2] * RREAL], dv = [sr[0] - gI[0], sr[1] - gI[1], sr[2] - gI[2]];
-      const el = Math.asin(dot3(dv, gI) / Math.hypot(dv[0], dv[1], dv[2]));
-      const contact = el > MASK;
+      /* ground stations: each one that sees the satellite more than 5 degrees above its horizon gets a link */
+      const sr = [n[0] * RREAL, n[1] * RREAL, n[2] * RREAL];
       const sHidden = !sFront && (spp[0] * spp[0] + spp[1] * spp[1]) < 1;
-      if (gp[2] > 0) {
-        const col = contact ? '62,230,160' : '255,150,100';
-        if (contact && !sHidden) {
+      let el = -Math.PI / 2, nIn = 0, bIn = false;
+      ctx.font = '500 ' + Math.round(12 * Math.min(1.1, k)) + 'px "JetBrains Mono", monospace';
+      ctx.lineJoin = 'round';
+      STATIONS.forEach((v, i) => {
+        const gI = rotz(v, spin), gp = proj(gI), gs = scr(gp);
+        const dv = [sr[0] - gI[0], sr[1] - gI[1], sr[2] - gI[2]];
+        const e = Math.asin(dot3(dv, gI) / Math.hypot(dv[0], dv[1], dv[2])), on = e > MASK;
+        if (e > el) el = e;
+        if (on) { nIn++; if (!i) bIn = true; }
+        if (gp[2] <= 0) return;
+        ctx.globalAlpha = Math.min(1, gp[2] * 6);
+        const col = on ? '62,230,160' : i ? '150,215,255' : '255,150,100';
+        if (on && !sHidden) {
           ctx.strokeStyle = 'rgba(62,230,160,.18)'; ctx.lineWidth = 6 * k; ctx.beginPath(); ctx.moveTo(gs[0], gs[1]); ctx.lineTo(ss[0], ss[1]); ctx.stroke();
           ctx.setLineDash([5, 6]); ctx.lineDashOffset = dash; ctx.strokeStyle = 'rgba(62,230,160,.95)'; ctx.lineWidth = 1.6 * k;
           ctx.beginPath(); ctx.moveTo(gs[0], gs[1]); ctx.lineTo(ss[0], ss[1]); ctx.stroke(); ctx.setLineDash([]);
           for (let j = 0; j < 2; j++) { const f = ((t / 1100) + j * .5) % 1; ctx.fillStyle = 'rgba(200,255,235,' + (1 - Math.abs(f - .5)).toFixed(2) + ')'; ctx.beginPath(); ctx.arc(ss[0] + (gs[0] - ss[0]) * f, ss[1] + (gs[1] - ss[1]) * f, 2.4 * k, 0, TAU); ctx.fill(); }
         }
-        const ph = RM ? .4 : (t / 1700) % 1;
-        ctx.strokeStyle = 'rgba(' + col + ',' + ((1 - ph) * .85).toFixed(2) + ')'; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.arc(gs[0], gs[1], (4 + 16 * ph) * k, 0, TAU); ctx.stroke();
-        ctx.fillStyle = 'rgb(' + col + ')'; ctx.beginPath(); ctx.arc(gs[0], gs[1], 3.6 * k, 0, TAU); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(gs[0], gs[1], 1.5 * k, 0, TAU); ctx.fill();
-        ctx.font = '500 ' + Math.round(12 * Math.min(1.1, k)) + 'px "JetBrains Mono", monospace';
-        ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(5,7,13,.85)'; ctx.lineJoin = 'round';
-        ctx.strokeText('Bengaluru GS', gs[0] + 10 * k, gs[1] + 16 * k); ctx.fillStyle = 'rgba(234,242,255,.92)'; ctx.fillText('Bengaluru GS', gs[0] + 10 * k, gs[1] + 16 * k);
-      }
+        if (!i || on) {
+          const ph = RM ? .4 : (t / 1700 + i * .37) % 1;
+          ctx.strokeStyle = 'rgba(' + col + ',' + ((1 - ph) * .85).toFixed(2) + ')'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(gs[0], gs[1], (4 + 16 * ph) * k, 0, TAU); ctx.stroke();
+        }
+        ctx.fillStyle = 'rgb(' + col + ')'; ctx.beginPath(); ctx.arc(gs[0], gs[1], (i ? 3 : 3.6) * k, 0, TAU); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(gs[0], gs[1], (i ? 1.2 : 1.5) * k, 0, TAU); ctx.fill();
+        if (!i) {
+          ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(5,7,13,.85)';
+          ctx.strokeText('Bengaluru GS', gs[0] + 10 * k, gs[1] + 16 * k); ctx.fillStyle = 'rgba(234,242,255,.92)'; ctx.fillText('Bengaluru GS', gs[0] + 10 * k, gs[1] + 16 * k);
+        }
+        ctx.globalAlpha = 1;
+      });
 
+      ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(150,200,255,.16)'; oRings.forEach(r => ctx.stroke(r[0]));
+      oPts.forEach(q => { if (q.p[2] >= 0) otherSat(q, k, 1); });
       ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(120,200,255,.08)'; ctx.stroke(front);
       ctx.lineWidth = 1.3; ctx.strokeStyle = 'rgba(150,215,255,.6)'; ctx.stroke(front);
       if (sFront) { trail(true, k); satGlyph(ss, sAhead, k); }
@@ -1932,8 +1588,8 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
         hudT = t;
         const se = rotz(n, -spin), lat = Math.asin(se[2]) / rad, lon = Math.atan2(se[1], se[0]) / rad;
         hud.ssp.textContent = Math.abs(lat).toFixed(1) + '°' + (lat >= 0 ? 'N' : 'S') + ' ' + Math.abs(lon).toFixed(1) + '°' + (lon >= 0 ? 'E' : 'W');
-        hud.link.textContent = contact ? 'Link acquired' : 'No contact';
-        hud.link.className = contact ? 'ok' : 'no';
+        hud.link.textContent = bIn ? (nIn > 1 ? 'Bengaluru +' + (nIn - 1) : 'Bengaluru') : nIn ? nIn + (nIn > 1 ? ' stations' : ' station') : 'No contact';
+        hud.link.className = nIn ? 'ok' : 'no';
         hud.el.textContent = (el / rad).toFixed(1) + '°';
         hud.rev.textContent = String(rev);
       }
