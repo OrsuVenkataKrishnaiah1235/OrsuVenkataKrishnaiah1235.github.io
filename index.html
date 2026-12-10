@@ -45,7 +45,7 @@
 <style>
 /* VOICE  a modern, cinematic personal portfolio for a satellite operations engineer
    IDEA   a mission control screen at night: live orbit, telemetry, phase tracker
-   PICTURE a rotating dotted Earth with an SSO orbit, satellite, footprint and Bengaluru ground-station link
+   PICTURE a rotating Earth (NASA Blue Marble) with an SSO orbit, satellite, footprint and Bengaluru ground-station link
    COLOUR deep space #05070d, ink #eaf2ff, cyan #38e1ff, blue #5b8cff, thruster orange #ff7a45, link green #3ee6a0
    TYPE   Space Grotesk display, Inter text, JetBrains Mono telemetry
    LAYOUT laptop: name and story left, globe right; phone: globe, name, story, stats */
@@ -598,7 +598,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 
     <div class="globe-wrap">
       <div class="stage">
-        <canvas id="globe" role="img" aria-label="Rotating dotted Earth with a satellite in a sun-synchronous orbit, its coverage footprint, and a link to a ground station in Bengaluru"></canvas>
+        <canvas id="globe" role="img" aria-label="Rotating Earth from NASA Blue Marble imagery, with a satellite in a sun-synchronous orbit, its coverage footprint, and a link to a ground station in Bengaluru"></canvas>
         <div class="chip chip-tl mono"><span class="pulse"></span>Live orbit simulation</div>
         <div class="chip chip-tr mono">LEO SSO, 550 km</div>
         <div class="hint mono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h8M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg>Drag to rotate</div>
@@ -1186,7 +1186,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 <footer>
   <div class="foot">
     <span class="sky"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#0b1222" stroke="rgba(150,180,255,.25)"/><circle cx="32" cy="32" r="10" fill="url(#lg)"/><ellipse cx="32" cy="32" rx="23" ry="8.5" fill="none" stroke="url(#lg)" stroke-width="3" transform="rotate(-28 32 32)"/><circle cx="51.5" cy="21.5" r="4.5" fill="#ff7a45"/></svg>Clear skies ahead.</span>
-    <span>© <span id="yr">2026</span> Orsu Venkata Krishnaiah, India</span>
+    <span>© <span id="yr">2026</span> Orsu Venkata Krishnaiah, India · <span style="white-space:nowrap">Earth imagery: <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/">NASA Blue Marble</a></span></span>
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>
@@ -1666,6 +1666,134 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
     const proj = v => { const X = v[0] * cc + v[1] * sc, Y = -v[0] * sc + v[1] * cc, Z = v[2]; return [Y, cp * Z - sp * X, sp * Z + cp * X]; };
     const scr = p => [cx + R * p[0], cy - R * p[1]];
     const L = [-.45, .5, .74];
+
+    /* the real Earth: NASA Blue Marble (July, with topography and bathymetry) wrapped onto the sphere.
+       The GPU draws it when WebGL is there; otherwise lookup tables (each pixel's latitude row, longitude
+       and lighting) let the CPU repaint it by shifting the longitude only. The dotted Earth is the
+       fallback until the picture is ready, or if neither way can read it (a page opened from disk). */
+    let earth = 0;                                  /* 0 dots, 1 CPU, 2 GPU */
+    const earthImg = new Image();
+    earthImg.decoding = 'async';
+    earthImg.onload = () => {
+      earth = glInit() ? 2 : cpuInit() ? 1 : 0;
+      cv.dataset.earth = ['dots', 'cpu', 'gpu'][earth];
+      if (earth && !running) frame(performance.now());
+    };
+    earthImg.src = 'images/earth.webp';
+
+    /* GPU path */
+    let gl = null, glc = null, glU = null;
+    function glInit() {
+      try {
+        glc = document.createElement('canvas');
+        gl = glc.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true });
+        if (!gl) return false;
+        const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error('shader'); return s; };
+        const pr = gl.createProgram();
+        gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}'));
+        gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, [
+          '#ifdef GL_FRAGMENT_PRECISION_HIGH', 'precision highp float;', '#else', 'precision mediump float;', '#endif',
+          'uniform sampler2D t;uniform float a,cp,sp,re,k;uniform vec3 L;varying vec2 v;',
+          'void main(){',
+          ' vec2 p=v*k;float d=length(p),cov=clamp((1.-d)*re+.5,0.,1.);',
+          ' if(cov<=0.){gl_FragColor=vec4(0.);return;}',
+          ' if(d>1.)p/=d;',
+          ' float z=sqrt(max(0.,1.-dot(p,p)));',
+          ' float la=asin(clamp(cp*p.y+sp*z,-1.,1.)),lo=atan(p.x,cp*z-sp*p.y)-a;',
+          ' vec3 c=texture2D(t,vec2(lo/6.2831853+.5,.5-la/3.1415927)).rgb;',
+          ' float lit=max(0.,dot(vec3(p,z),L)),hz=.62*pow(max(1.-z,1e-4),2.4);',
+          ' gl_FragColor=vec4((c*(.32+.68*lit)*(1.-hz)+vec3(.216,.588,.843)*hz)*cov,cov);',
+          '}'].join('\n')));
+        gl.linkProgram(pr);
+        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error('link');
+        gl.useProgram(pr);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, earthImg);   /* throws if the picture cannot be read */
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        glU = {}; ['a', 'cp', 'sp', 're', 'k', 'L'].forEach(n => { glU[n] = gl.getUniformLocation(pr, n); });
+        gl.uniform3f(glU.L, L[0], L[1], L[2]);
+        if (gl.getError() !== gl.NO_ERROR) throw new Error('gl');
+        glc.addEventListener('webglcontextlost', e => {
+          e.preventDefault(); gl = null; earth = cpuInit() ? 1 : 0; cv.dataset.earth = ['dots', 'cpu', 'gpu'][earth];
+          if (!running) frame(performance.now());
+        });
+        return true;
+      } catch (err) { gl = null; return false; }
+    }
+    function drawEarthGL(a) {
+      const q = Math.min(2, devicePixelRatio || 1), RE = R * q, S = 2 * Math.ceil(RE) + 2;
+      if (glc.width !== S) { glc.width = glc.height = S; gl.viewport(0, 0, S, S); }
+      gl.uniform1f(glU.a, ((a % TAU) + TAU) % TAU); gl.uniform1f(glU.cp, cp); gl.uniform1f(glU.sp, sp);
+      gl.uniform1f(glU.re, RE); gl.uniform1f(glU.k, S / 2 / RE);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      const s = S / q; ctx.drawImage(glc, cx - s / 2, cy - s / 2, s, s);
+    }
+
+    /* CPU path */
+    let tex = null, TW = 0, TH = 0, ekey = '', eb = null, ebx = null, ebi = null, eo = null, eq = 1, etick = 0;
+    let tRow, tCol, tSh, tHz, spO, spN, nSp = 0;
+    function cpuInit() {
+      try {
+        const w = earthImg.naturalWidth, h = earthImg.naturalHeight;
+        if (!w || (w & (w - 1))) return false;      /* the wrap below needs a power-of-two width */
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(earthImg, 0, 0);
+        tex = new Int32Array(x.getImageData(0, 0, w, h).data.buffer); TW = w; TH = h; ekey = '';
+        return true;
+      } catch (err) { tex = null; return false; }
+    }
+    function earthTables(q) {
+      const RE = R * q, S = 2 * Math.ceil(RE) + 2, h = S / 2, n = S * S, lim = 1 + .5 / RE;
+      if (!eb) { eb = document.createElement('canvas'); ebx = eb.getContext('2d'); }
+      if (eb.width !== S) { eb.width = eb.height = S; ebi = ebx.createImageData(S, S); eo = new Int32Array(ebi.data.buffer); }
+      else eo.fill(0);
+      if (!tRow || tRow.length < n) { tRow = new Int32Array(n); tCol = new Int32Array(n); tSh = new Uint16Array(n); tHz = new Int32Array(n); }
+      if (!spO || spO.length < S) { spO = new Int32Array(S); spN = new Int32Array(S); }
+      let k = 0; nSp = 0;
+      for (let py = 0; py < S; py++) {
+        const y0 = (h - py - .5) / RE, yy = y0 * y0;
+        if (yy >= lim * lim) continue;
+        const xr = Math.sqrt(lim * lim - yy) * RE, x0 = Math.max(0, Math.floor(h - xr)), x1 = Math.min(S - 1, Math.ceil(h + xr));
+        spO[nSp] = py * S + x0; spN[nSp++] = x1 - x0 + 1;
+        for (let px = x0; px <= x1; px++, k++) {
+          let x = (px + .5 - h) / RE, y = y0;
+          const d = Math.sqrt(x * x + y * y), cov = Math.max(0, Math.min(1, (1 - d) * RE + .5));
+          if (d > 1) { x /= d; y /= d; }
+          const z = Math.sqrt(Math.max(0, 1 - x * x - y * y));
+          const la = Math.asin(Math.max(-1, Math.min(1, cp * y + sp * z))), lo = Math.atan2(x, cp * z - sp * y);
+          const lit = Math.max(0, x * L[0] + y * L[1] + z * L[2]), hz = .62 * Math.pow(1 - z, 2.4);
+          tRow[k] = Math.min(TH - 1, ((.5 - la / Math.PI) * TH) | 0) * TW;
+          tCol[k] = Math.round(lo / TAU * TW * 16);
+          tSh[k] = Math.round(256 * (.32 + .68 * lit) * (1 - hz));
+          tHz[k] = Math.round(255 * cov) << 24 | Math.round(215 * hz) << 16 | Math.round(150 * hz) << 8 | Math.round(55 * hz);
+        }
+      }
+      eq = q;
+    }
+    function drawEarth(a) {
+      const q = Math.min(1.25, devicePixelRatio || 1) * (drag ? .8 : 1), key = R + '|' + camLat + '|' + q, fresh = key !== ekey;
+      if (fresh) { earthTables(q); ekey = key; }
+      /* the Earth turns about half a pixel a frame, so it is repainted every other frame unless something moved */
+      if (fresh || drag || RM || !running || (etick++ & 1)) {
+        const aw = ((a % TAU) + TAU) % TAU, off = Math.round((Math.PI - aw) / TAU * TW * 16) + TW * 64, m = TW - 1;
+        for (let r = 0, i = 0; r < nSp; r++) {
+          for (let o = spO[r], e = o + spN[r]; o < e; o++, i++) {
+            const t = tex[tRow[i] + ((tCol[i] + off) >> 4 & m)], s = tSh[i];
+            eo[o] = ((t >> 16 & 255) * s >> 8 << 16 | (t >> 8 & 255) * s >> 8 << 8 | (t & 255) * s >> 8) + tHz[i];
+          }
+        }
+        ebx.putImageData(ebi, 0, 0);
+      }
+      const S = eb.width / eq;
+      ctx.drawImage(eb, cx - S / 2, cy - S / 2, S, S);
+    }
+
     const hud = { ssp: document.getElementById('t-ssp'), link: document.getElementById('t-link'), el: document.getElementById('t-el'), rev: document.getElementById('t-rev') };
     let hudT = 0, dash = 0, last = 0, running = false, visible = true;
 
@@ -1730,29 +1858,32 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
       if (!sFront) { trail(false, k); satGlyph(ss, sAhead, k * .85); }
 
       ctx.fillStyle = body; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
+      const a = spin - camLon, ca = Math.cos(a), sa = Math.sin(a);
+      if (earth === 2) drawEarthGL(a); else if (earth === 1) drawEarth(a);
 
       /* graticule, fixed to the Earth */
-      const a = spin - camLon, ca = Math.cos(a), sa = Math.sin(a);
       const ep = (e) => { const X = e[0] * ca - e[1] * sa, Y = e[0] * sa + e[1] * ca; return [Y, cp * e[2] - sp * X, sp * e[2] + cp * X]; };
       const grat = new Path2D();
       const addLine = (pts) => { let on = false; for (const v of pts) { const p = ep(v); if (p[2] > 0) { const s = scr(p); on ? grat.lineTo(s[0], s[1]) : grat.moveTo(s[0], s[1]); on = true; } else on = false; } };
       for (let la = -60; la <= 60; la += 30) { const pts = []; for (let lo = 0; lo <= 360; lo += 6) pts.push(vec(la, lo)); addLine(pts); }
       for (let lo = 0; lo < 360; lo += 30) { const pts = []; for (let la = -84; la <= 84; la += 6) pts.push(vec(la, lo)); addLine(pts); }
-      ctx.strokeStyle = 'rgba(120,200,255,.07)'; ctx.lineWidth = 1; ctx.stroke(grat);
+      ctx.strokeStyle = earth ? 'rgba(170,220,255,.13)' : 'rgba(120,200,255,.07)'; ctx.lineWidth = 1; ctx.stroke(grat);
 
-      /* land dots, lit from the upper left */
-      const bk = [new Path2D(), new Path2D(), new Path2D(), new Path2D()], r0 = R * .0068;
-      for (let i = 0; i < ND; i++) {
-        const ex = D[i * 3], ey = D[i * 3 + 1], ez = D[i * 3 + 2];
-        const X = ex * ca - ey * sa, Y = ex * sa + ey * ca, z = sp * ez + cp * X;
-        if (z <= .03) continue;
-        const y = cp * ez - sp * X, lit = Y * L[0] + y * L[1] + z * L[2];
-        const b = lit > .6 ? 3 : lit > .3 ? 2 : lit > 0 ? 1 : 0;
-        const px = cx + R * Y, py = cy - R * y, r = r0 * (.5 + .65 * z);
-        bk[b].moveTo(px + r, py); bk[b].arc(px, py, r, 0, TAU);
+      /* land dots, lit from the upper left, until the real Earth is ready */
+      if (!earth) {
+        const bk = [new Path2D(), new Path2D(), new Path2D(), new Path2D()], r0 = R * .0068;
+        for (let i = 0; i < ND; i++) {
+          const ex = D[i * 3], ey = D[i * 3 + 1], ez = D[i * 3 + 2];
+          const X = ex * ca - ey * sa, Y = ex * sa + ey * ca, z = sp * ez + cp * X;
+          if (z <= .03) continue;
+          const y = cp * ez - sp * X, lit = Y * L[0] + y * L[1] + z * L[2];
+          const b = lit > .6 ? 3 : lit > .3 ? 2 : lit > 0 ? 1 : 0;
+          const px = cx + R * Y, py = cy - R * y, r = r0 * (.5 + .65 * z);
+          bk[b].moveTo(px + r, py); bk[b].arc(px, py, r, 0, TAU);
+        }
+        const cols = ['rgba(60,100,160,.6)', 'rgba(80,160,225,.8)', 'rgba(120,215,255,.92)', 'rgba(210,246,255,1)'];
+        bk.forEach((p, i) => { ctx.fillStyle = cols[i]; ctx.fill(p); });
       }
-      const cols = ['rgba(60,100,160,.6)', 'rgba(80,160,225,.8)', 'rgba(120,215,255,.92)', 'rgba(210,246,255,1)'];
-      bk.forEach((p, i) => { ctx.fillStyle = cols[i]; ctx.fill(p); });
       ctx.fillStyle = rim; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
 
       /* coverage footprint of the satellite */
@@ -1824,7 +1955,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
       camLat = Math.max(-1.2, Math.min(1.2, drag.lat + (e.clientY - drag.y) * .006));
       if (!running) frame(performance.now());
     });
-    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => cv.addEventListener(ev, () => { drag = null; }));
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => cv.addEventListener(ev, () => { if (!drag) return; drag = null; if (!running) frame(performance.now()); }));
   });
 
   /* typing line */
