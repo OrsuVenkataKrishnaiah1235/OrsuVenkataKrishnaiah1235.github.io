@@ -50,13 +50,13 @@
    TYPE   Space Grotesk display, Inter text, JetBrains Mono telemetry
    LAYOUT laptop: name and story left, globe right; phone: globe, name, story, stats */
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
-:root{--bg:#05070d;--ink:#f5f8ff;--soft:#e1e8f4;--mute:#c9d3e3;--dim:#a6b3c8;--line:rgba(150,180,255,.12);--line-2:rgba(150,180,255,.22);--cyan:#38e1ff;--blue:#5b8cff;--orange:#ff7a45;--green:#3ee6a0;--grad:linear-gradient(110deg,#38e1ff 0%,#5b8cff 48%,#ff7a45 100%);--card:linear-gradient(180deg,rgba(19,26,43,.9),rgba(9,13,24,.92));--r:22px;color-scheme:dark}
+:root{--bg:#05070d;--ink:#eef4fb;--soft:#cddcee;--mute:#b2c4dc;--dim:#93a7c2;--line:rgba(150,180,255,.12);--line-2:rgba(150,180,255,.22);--cyan:#38e1ff;--blue:#5b8cff;--orange:#ff7a45;--green:#3ee6a0;--grad:linear-gradient(110deg,#38e1ff 0%,#5b8cff 48%,#ff7a45 100%);--card:linear-gradient(180deg,rgba(19,26,43,.9),rgba(9,13,24,.92));--r:22px;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{margin:0;font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.025em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+h1,h2,h3{margin:0;font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.025em;color:#f2f7fd;text-shadow:0 2px 18px rgba(0,0,0,.55)}
 p{margin:0}
 .mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
@@ -66,7 +66,7 @@ main:focus{outline:none}
 ::selection{background:rgba(56,225,255,.3)}
 
 #stars{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
-.nebula{position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(60vw 50vw at 88% 6%,rgba(56,225,255,.12),transparent 62%),radial-gradient(55vw 50vw at -5% 38%,rgba(70,110,255,.15),transparent 60%),radial-gradient(70vw 45vw at 40% 100%,rgba(40,110,255,.13),transparent 65%),radial-gradient(45vw 40vw at 75% 105%,rgba(255,122,69,.07),transparent 60%),radial-gradient(90vw 70vw at 50% 45%,rgba(20,40,110,.22),transparent 70%),var(--bg)}
+.nebula{position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(60vw 50vw at 88% 4%,rgba(56,225,255,.20),transparent 62%),radial-gradient(55vw 55vw at -8% 35%,rgba(70,110,255,.22),transparent 60%),radial-gradient(70vw 45vw at 45% 105%,rgba(40,110,255,.20),transparent 65%),radial-gradient(40vw 35vw at 80% 75%,rgba(255,122,69,.09),transparent 60%),radial-gradient(90vw 70vw at 50% 45%,rgba(20,40,110,.25),transparent 70%),#04060c}
 .cursor-glow{position:fixed;left:0;top:0;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;background:radial-gradient(circle,rgba(56,225,255,.075),transparent 62%);pointer-events:none;z-index:-1;transform:translate3d(-999px,-999px,0)}
 .progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:70;pointer-events:none}
 .progress span{display:block;height:100%;background:var(--grad);transform-origin:0 50%;transform:scaleX(0);box-shadow:0 0 12px rgba(56,225,255,.7)}
@@ -119,8 +119,13 @@ main:focus{outline:none}
 @keyframes pulseo{0%{box-shadow:0 0 0 0 rgba(255,122,69,.6)}70%{box-shadow:0 0 0 10px rgba(255,122,69,0)}100%{box-shadow:0 0 0 0 rgba(255,122,69,0)}}
 .name{margin-top:24px;font-size:clamp(46px,5.7vw,88px);font-weight:700;line-height:.95;letter-spacing:-.04em}
 .name span{display:block}
-.grad-text{background:linear-gradient(100deg,#ffffff 0%,#d2f8ff 30%,#a6ecff 65%,#8fc4ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 16px rgba(80,170,255,.35))}
-.motto{margin-top:16px;font:600 clamp(20px,2.1vw,28px)/1.2 "Space Grotesk",sans-serif;letter-spacing:-.015em;color:#fff}
+.grad-text{background:linear-gradient(90deg,#38e1ff 0%,#6f9bff 55%,#ff8a5c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 18px rgba(56,160,255,.4))}
+/* the photo beside the status line */
+.hero-id{display:flex;align-items:center;gap:14px}
+.hero-id .status{min-width:0}
+.avatar{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid rgba(56,225,255,.65);box-shadow:0 0 0 5px rgba(56,225,255,.08),0 0 28px rgba(56,225,255,.35)}
+@media (max-width:480px){.avatar{width:54px;height:54px}.hero-id{gap:12px}}
+.motto{margin-top:16px;font:600 clamp(20px,2.1vw,28px)/1.2 "Space Grotesk",sans-serif;letter-spacing:-.015em;color:var(--soft)}
 .typer{margin-top:12px;font-size:clamp(16px,1.55vw,20px);font-weight:500;color:var(--cyan);min-height:1.5em}
 .typer .pr{color:var(--orange);margin-right:8px}
 .caret{display:inline-block;width:.55em;height:1.1em;margin-left:3px;vertical-align:-.17em;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:blink 1s steps(1) infinite}
@@ -533,6 +538,10 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
   .kr-k{padding-right:4px;border-right:0}
   html{scroll-behavior:auto}
 }
+/* one accent for what matters: key words in cyan, card titles in light cyan, section labels in orange */
+.intro b,.bul b,.lede b{color:#67e4ff}
+.card h3,.step h3,.proj h3{color:#9eeaff}
+.kicker{color:#ffa77a}
 </style>
 </head>
 <body>
@@ -566,7 +575,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 <section class="hero" id="top">
   <div class="hero-in">
     <div class="hero-text">
-      <a class="status" href="#experience"><span class="pulse"></span><span>Satellite Mission Operations Engineer at Digantara</span></a>
+      <div class="hero-id"><img class="avatar" src="images/profile.jpg" alt="Orsu Venkata Krishnaiah" width="64" height="64" decoding="async"><a class="status" href="#experience"><span class="pulse"></span><span>Satellite Mission Operations Engineer at Digantara</span></a></div>
       <h1 class="name"><span>Orsu Venkata</span> <span class="grad-text">Krishnaiah</span></h1>
       <p class="motto">From electronics <span class="grad-text">to orbit.</span></p>
       <p class="typer mono" aria-label="Spacecraft operations, LEOP, EM and FM testing, mission planning, telemetry and telecommand, systems engineering"><span class="pr" aria-hidden="true">&gt;</span><span id="typed" aria-hidden="true">Spacecraft operations</span><span class="caret" aria-hidden="true"></span></p>
@@ -657,7 +666,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 
 <section class="section" id="experience">
   <div class="wrap exp-top reveal">
-      <span class="kicker roll"><span class="kr-k">Experience</span><span class="kr-win" aria-hidden="true"><span class="kr-track"><span style="--c:#38e1ff">Azista · 2 yrs 4 mos</span><span class="now" style="--c:#ff7a45">Digantara · 1+ yr</span><span style="--c:#3ee6a0">3+ yrs in mission ops</span><span style="--c:#f472b6">LEOP: SCOT-2</span><span style="--c:#a78bfa">CDR · EM · FM testing</span><span style="--c:#5b8cff">In-orbit LEO operations</span><span style="--c:#ffcf6b">24/7 anomaly support</span></span></span></span>
+      <span class="kicker roll"><span class="kr-k">Experience</span><span class="kr-win" aria-hidden="true"><span class="kr-track"><span style="--c:#38e1ff">Azista · 2 yrs 4 mos</span><span class="now" style="--c:#ff7a45">Digantara · since Jan 2026</span><span style="--c:#3ee6a0">3+ yrs in mission ops</span><span style="--c:#f472b6">LEOP: SCOT-2</span><span style="--c:#a78bfa">CDR · EM · FM testing</span><span style="--c:#5b8cff">In-orbit LEO operations</span><span style="--c:#ffcf6b">24/7 anomaly support</span></span></span></span>
   </div>
   <div class="wrap exp">
     <div class="exp-side reveal">
