@@ -76,12 +76,9 @@ main:focus{outline:none}
 .logo{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;font:600 17px/1 "Space Grotesk",sans-serif;letter-spacing:-.01em;white-space:nowrap}
 .logo svg{width:30px;height:30px}
 .logo-t{display:flex;flex-direction:column;gap:5px;min-width:0}
-.logo-sub{display:block;width:0;min-width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.ls-track{display:flex;width:max-content}
-.js .ls-track{animation:slide 14s linear infinite}
-.logo:hover .ls-track{animation-play-state:paused}
-.ls-track span{display:inline-flex;align-items:center;gap:14px;padding-right:14px;font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.03em;color:#9eeaff;white-space:nowrap}
-.ls-track span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--orange);box-shadow:0 0 8px var(--orange)}
+.logo-sub{display:block;font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.03em;color:#9eeaff;white-space:nowrap}
+.logo-sub .s{display:none}
+@media (max-width:600px){.logo-sub .l{display:none}.logo-sub .s{display:inline}}
 .links{display:flex;gap:2px}
 .links a{padding:9px 14px;border-radius:999px;color:var(--mute);text-decoration:none;font-size:14.5px;font-weight:500;transition:color .2s,background .2s,box-shadow .2s}
 .links a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
@@ -104,7 +101,7 @@ main:focus{outline:none}
 .ticker::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
 .ticker::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
 .tk-track{display:flex;width:max-content}
-.js .tk-track{animation:slide 70s linear infinite}
+.js .tk-track{animation:slide 130s linear infinite}
 .ticker:hover .tk-track{animation-play-state:paused}
 .tk-track span{display:inline-flex;align-items:center;gap:12px;padding:17px 28px;font:600 16.5px/1 "Space Grotesk",Inter,sans-serif;color:var(--soft);white-space:nowrap}
 .tk-track span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c);flex:none}
@@ -164,19 +161,10 @@ main:focus{outline:none}
 .sec-head>:not(.kicker){max-width:780px}
 .kicker{display:inline-flex;align-items:center;gap:12px;font:600 14px/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
 .kicker::before{content:"";width:30px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan))}
-.kicker.roll{display:flex;width:100%;gap:12px;padding:9px 6px 9px 14px;border-radius:999px;border:1px solid rgba(56,225,255,.35);background:rgba(56,225,255,.06);box-shadow:0 0 26px -10px rgba(56,225,255,.7)}
+.kicker.roll{gap:12px;padding:10px 18px 10px 14px;border-radius:999px;border:1px solid rgba(56,225,255,.35);background:rgba(56,225,255,.06);box-shadow:0 0 26px -10px rgba(56,225,255,.7)}
 .kicker.roll::before{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);flex:none;animation:led 2.6s ease-in-out infinite}
 @keyframes led{50%{opacity:.35;box-shadow:0 0 3px var(--cyan)}}
-.kr-k{flex:none;padding-right:14px;border-right:1px solid rgba(56,225,255,.3);white-space:nowrap}
-@media (max-width:520px){.kicker.roll{gap:10px;font-size:12px}.kr-k{letter-spacing:.1em;padding-right:10px}}
-.kr-win{display:block;flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
-.kr-track{display:flex;width:max-content}
-.js .kr-track{animation:slide 18s linear infinite}
-.kicker.roll:hover .kr-track{animation-play-state:paused}
-.kr-track span{display:inline-flex;align-items:center;gap:9px;padding-right:24px;white-space:nowrap;letter-spacing:.07em;color:#eef3fb}
-.kr-track span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c,var(--orange));box-shadow:0 0 8px var(--c,var(--orange));flex:none}
-.kr-track .now::before{animation:led 1.6s ease-in-out infinite}
-.kr-track .lc{text-transform:none;letter-spacing:.03em}
+@media (max-width:520px){.kicker.roll{gap:10px;font-size:12px;letter-spacing:.12em}}
 .exp-top{margin-bottom:0}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .sec-head h2{margin-top:18px;font-size:clamp(36px,5vw,64px);font-weight:700;line-height:1.02;letter-spacing:-.035em}
@@ -242,13 +230,14 @@ main:focus{outline:none}
 .bul li{position:relative;padding-left:24px;color:var(--soft);font-size:15.5px;line-height:1.55}
 .bul li::before{content:"";position:absolute;left:3px;top:.6em;width:8px;height:8px;border-radius:2px;transform:rotate(45deg);background:var(--grad)}
 .bul b{color:var(--ink);font-weight:600}
-.pills{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
 
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .bx{position:relative;padding:clamp(22px,2.4vw,30px);display:flex;flex-direction:column;gap:14px;overflow:hidden;transition:border-color .35s,transform .35s cubic-bezier(.2,.7,.2,1)}
 .bx:hover{border-color:rgba(56,225,255,.3)}
 .bx-a{grid-column:span 2;grid-row:span 2}
-.bx-b,.bx-e,.bx-f{grid-column:span 2}
+.bx-b,.bx-f{grid-column:span 2}
+.bx-e{grid-column:1/-1}
+@media (min-width:721px){.bx-e .tools{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}}
 .bx h3{font-size:22px;font-weight:600}
 .bx>p{color:var(--mute);font-size:15px}
 .bx .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(56,225,255,.08);border:1px solid rgba(56,225,255,.25);color:var(--cyan)}
@@ -275,9 +264,6 @@ main:focus{outline:none}
 .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .chips li{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:13.5px;color:var(--soft);transition:border-color .25s,color .25s,background .25s}
 .chips li:hover{border-color:rgba(56,225,255,.45);color:var(--ink);background:rgba(56,225,255,.07)}
-.rows{display:grid}
-.rows div{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--soft)}
-.rows b{font:600 13.5px/1.6 "JetBrains Mono",monospace;color:var(--orange)}
 .packet{display:flex;gap:3px;font-size:12px}
 .packet span{padding:9px 10px;border-radius:8px;line-height:1.35}
 .packet .p1{flex:4;background:rgba(56,225,255,.14);color:#bfefff}
@@ -414,7 +400,6 @@ main:focus{outline:none}
 
 /* Work tools (projects) */
 .works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
-.works .art{aspect-ratio:21/8}
 .works .pbody>p{font-size:15px;color:var(--soft)}
 .pdet{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
 .pdet summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:10px;padding:6px 0;color:var(--cyan);font-weight:600;font-size:15px}
@@ -439,6 +424,7 @@ main:focus{outline:none}
 .cform input:focus,.cform textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(56,225,255,.18)}
 .cf-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
 .cf-foot small{color:var(--mute);font-size:13.5px}
+.cf-foot small a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
 .closing{margin-top:34px;font:600 clamp(17px,1.8vw,21px)/1.4 "Space Grotesk",sans-serif;color:var(--soft)}
 .toast{position:fixed;left:50%;bottom:28px;z-index:80;display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;background:rgba(10,15,28,.92);border:1px solid rgba(62,230,160,.4);color:#c4f7e0;font-size:14.5px;font-weight:500;transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .35s}
 .toast.show{transform:translate(-50%,0);opacity:1}
@@ -510,7 +496,6 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 @media (max-width:920px){
   .sys{grid-template-columns:minmax(0,1fr)}
   .works{grid-template-columns:minmax(0,1fr)}
-  .works .art{aspect-ratio:auto}
 }
 @media (max-width:720px){
   .loop-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -520,7 +505,6 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
   .se-cols{grid-template-columns:minmax(0,1fr)}
   .cf-row{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:600px){.works .art{aspect-ratio:21/9}}
 @media (max-width:520px){
   .sn{padding:6px 9px;gap:6px;font-size:10.5px;letter-spacing:.02em}
   .sn.big{padding:8px 11px;font-size:11.5px}
@@ -533,11 +517,22 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
   .js .reveal{opacity:1;transform:none}
   .js .art [pathLength]{stroke-dashoffset:0}
   .js .art .f,.js .art .fr{opacity:1}
-  .kicker.roll{display:inline-flex;width:auto}
-  .kr-win{display:none}
-  .kr-k{padding-right:4px;border-right:0}
   html{scroll-behavior:auto}
 }
+/* project pictures: illustrations of the four tools with simulated data; a click opens them large */
+.art.shot{display:block;place-items:normal;aspect-ratio:auto;height:auto;overflow:hidden;cursor:zoom-in;background:#070c18;border-right:0;border-bottom:1px solid var(--line);text-decoration:none}
+.art.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:0 0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.art.shot:hover img{transform:scale(1.02)}
+.shot-cap{position:relative;display:flex;justify-content:space-between;gap:12px;padding:8px 14px;border-top:1px solid var(--line);background:#070c18;font:500 11.5px/1.3 "JetBrains Mono",monospace;color:var(--mute)}
+.shot-cap span:last-child{color:var(--cyan)}
+@media (max-width:920px){.works .proj{display:flex}}
+.lb{width:min(1440px,94vw,(88vh - 54px) * 1.6);max-width:none;max-height:none;padding:0;border:1px solid var(--line-2);border-radius:14px;background:#050913;color:var(--ink);overflow:hidden}
+.lb::backdrop{background:rgba(2,5,12,.84)}
+.lb img{display:block;width:100%;height:auto}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 16px;border-top:1px solid var(--line)}
+.lb-cap{font-size:14px;color:var(--mute)}
+.lb-x{flex:none;height:36px;padding:0 15px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:var(--ink);font:600 13.5px/1 Inter,sans-serif;cursor:pointer}
+.lb-x:hover{border-color:rgba(56,225,255,.5);background:rgba(56,225,255,.08)}
 /* one accent for what matters: key words in cyan, card titles in light cyan, section labels in orange */
 .intro b,.bul b,.lede b{color:#67e4ff}
 .card h3,.step h3,.proj h3{color:#9eeaff}
@@ -554,7 +549,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 <header class="nav">
   <nav class="nav-in" aria-label="Main">
     <a class="logo" href="#top" aria-label="Orsu Venkata Krishnaiah, back to top">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38e1ff"/><stop offset=".55" stop-color="#5b8cff"/><stop offset="1" stop-color="#ff7a45"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="#0b1222" stroke="rgba(150,180,255,.25)"/><circle cx="32" cy="32" r="10" fill="url(#lg)"/><ellipse cx="32" cy="32" rx="23" ry="8.5" fill="none" stroke="url(#lg)" stroke-width="3" transform="rotate(-28 32 32)"/><circle cx="51.5" cy="21.5" r="4.5" fill="#ff7a45"/></svg><span class="logo-t"><span>Orsu Venkata Krishnaiah</span><span class="logo-sub" aria-hidden="true"><span class="ls-track"><span>3+ yrs · Satellite Mission Operations Engineer</span></span></span></span></a>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38e1ff"/><stop offset=".55" stop-color="#5b8cff"/><stop offset="1" stop-color="#ff7a45"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="#0b1222" stroke="rgba(150,180,255,.25)"/><circle cx="32" cy="32" r="10" fill="url(#lg)"/><ellipse cx="32" cy="32" rx="23" ry="8.5" fill="none" stroke="url(#lg)" stroke-width="3" transform="rotate(-28 32 32)"/><circle cx="51.5" cy="21.5" r="4.5" fill="#ff7a45"/></svg><span class="logo-t"><span>Orsu Venkata Krishnaiah</span><span class="logo-sub" aria-hidden="true"><span class="l">3+ yrs · Satellite Mission Operations Engineer</span><span class="s">Satellite Mission Operations</span></span></span></a>
     <div class="links" id="links">
       <a href="#missions">Missions</a>
       <a href="#experience">Experience</a>
@@ -570,7 +565,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 </header>
 
 <main id="main" tabindex="-1">
-<div class="ticker" aria-hidden="true"><div class="tk-track"><span style="--c:#38e1ff">Critical Design Review</span><span style="--c:#5b8cff">CONOPS</span><span style="--c:#a78bfa">FlatSat testing</span><span style="--c:#3ee6a0">EM testing</span><span style="--c:#ff7a45">FM testing</span><span style="--c:#ffcf6b">Pre-launch readiness</span><span style="--c:#f472b6">LEOP: SCOT-2</span><span style="--c:#3ee6a0">Routine operations</span><span style="--c:#38e1ff">SOO preparation</span><span style="--c:#5b8cff">Command uplink planning</span><span style="--c:#ffcf6b">Telemetry analysis</span><span style="--c:#ff7a45">Anomaly resolution</span><span style="--c:#f472b6">24/7 ground ops</span><span style="--c:#3ee6a0">FlatSat command validation</span><span style="--c:#5b8cff">Yamcs</span><span style="--c:#a78bfa">STK</span><span style="--c:#38e1ff">GMAT</span><span style="--c:#3ee6a0">Gpredict</span><span style="--c:#ffcf6b">Skyfield</span><span style="--c:#f472b6">Orekit</span><span style="--c:#38e1ff">Systems engineering</span><span style="--c:#5b8cff">CCSDS TM/TC</span><span style="--c:#cbd5e1">SLE protocols</span><span style="--c:#f472b6">UHF / S / X-band</span><span style="--c:#ffcf6b">Python</span><span style="--c:#94a3b8">C</span><span style="--c:#ff7a45">GitLab</span><span style="--c:#e2e8f0">Linux</span><span style="--c:#a78bfa">I2C · SPI · UART</span><span style="--c:#38e1ff">Verilog</span></div></div>
+<div class="ticker" aria-hidden="true"><div class="tk-track"><span style="--c:#a78bfa">STK</span><span style="--c:#38e1ff">GMAT</span><span style="--c:#3ee6a0">Gpredict</span><span style="--c:#ffcf6b">Skyfield</span><span style="--c:#f472b6">Orekit</span><span style="--c:#5b8cff">Yamcs</span><span style="--c:#38e1ff">CCSDS TM/TC</span><span style="--c:#cbd5e1">SLE protocols</span><span style="--c:#ff7a45">UHF / S / X-band</span><span style="--c:#ffcf6b">Python</span><span style="--c:#94a3b8">C</span><span style="--c:#3ee6a0">Tkinter</span><span style="--c:#ff7a45">GitLab</span><span style="--c:#e2e8f0">Linux</span><span style="--c:#a78bfa">I2C · SPI · UART</span><span style="--c:#5b8cff">Verilog</span></div></div>
 
 <section class="hero" id="top">
   <div class="hero-in">
@@ -614,29 +609,29 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 <section class="section" id="missions">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker roll"><span class="kr-k">Mission lifecycle</span><span class="kr-win" aria-hidden="true"><span class="kr-track"><span style="--c:#38e1ff">CDR</span><span style="--c:#5b8cff">CONOPS</span><span style="--c:#a78bfa">FlatSat testing</span><span style="--c:#3ee6a0">EM testing</span><span style="--c:#ff7a45">FM testing</span><span style="--c:#ffcf6b">Pre-launch</span><span style="--c:#f472b6">LEOP: SCOT-2</span><span style="--c:#3ee6a0">Routine ops</span></span></span></span>
+      <span class="kicker roll">Mission lifecycle</span>
       <h2>From design review <span class="grad-text">to orbit</span></h2>
-      <p class="lede">Eight stages of a spacecraft's life that I have worked in: in-orbit operations at Azista since 2023, then the whole SCOT lifecycle at Digantara, from the Critical Design Review to LEOP and daily passes.</p>
+      <p class="lede">Eight stages of a satellite mission, from the design review to daily passes, and where I worked on each. The details are under Experience.</p>
     </div>
     <div class="track-wrap reveal">
       <div class="tr-view">
       <ol class="track">
         <li class="step" style="--i:0"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="m10 14 2 2 4-4"/></svg></div>
-          <div class="card"><h3>Critical Design Review</h3><p>Mission operations inputs on spacecraft and ground segment design.</p><span class="tag">Digantara</span></div></li>
+          <div class="card"><h3>Critical Design Review</h3><p>The last design review before the build, where operations checks that the design can be flown.</p><span class="tag">Digantara</span></div></li>
         <li class="step" style="--i:1"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6.2 7.8l4.6 8.4M17.8 7.8l-4.6 8.4"/></svg></div>
-          <div class="card"><h3>CONOPS</h3><p>Concept of Operations: mission phases, operational scenarios and spacecraft&ndash;ground interactions.</p><span class="tag">Digantara</span></div></li>
+          <div class="card"><h3>CONOPS</h3><p>How the mission will be flown, phase by phase, in orbit and on the ground.</p><span class="tag">Digantara</span></div></li>
         <li class="step" style="--i:2"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><rect x="6" y="9" width="4" height="4" rx=".5"/><path d="M13 10h5M13 13h3M7 18v2M17 18v2M10 11h3"/></svg></div>
-          <div class="card"><h3>FlatSat testing</h3><p>Command sequences and procedures run on the FlatSat through the Mission Control System.</p><span class="tag">Digantara</span></div></li>
+          <div class="card"><h3>FlatSat testing</h3><p>Flight-like boards on a bench, where command sequences are proven before they fly.</p><span class="tag">Digantara</span></div></li>
         <li class="step" style="--i:3"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/></svg></div>
-          <div class="card"><h3>EM testing</h3><p>Validating subsystems and operational procedures on the Engineering Model.</p><span class="tag">Digantara</span></div></li>
+          <div class="card"><h3>EM testing</h3><p>The Engineering Model: flight-like hardware for proving subsystems and procedures.</p><span class="tag">Digantara</span></div></li>
         <li class="step" style="--i:4"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="9" width="4" height="6" rx="1"/><rect x="2" y="10" width="6" height="4"/><rect x="16" y="10" width="6" height="4"/><path d="M8 12h2M14 12h2M12 9V6M10.5 6h3"/></svg></div>
-          <div class="card"><h3>FM testing</h3><p>Flight Model checks to confirm the spacecraft is ready to fly.</p><span class="tag">Digantara</span></div></li>
+          <div class="card"><h3>FM testing</h3><p>The Flight Model: the spacecraft that will fly, checked before launch.</p><span class="tag">Digantara</span></div></li>
         <li class="step" style="--i:5"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 2.5 4.5 6 4.5 10.5L14.5 15h-5l-2-2.5C7.5 8 9 4.5 12 2z"/><circle cx="12" cy="9" r="1.6"/><path d="M9.5 15 8 19l2.5-1.5M14.5 15l1.5 4-2.5-1.5M12 17v4"/></svg></div>
-          <div class="card"><h3>Pre-launch readiness</h3><p>Procedures, spacecraft and ground segment readiness for launch.</p><span class="tag">Digantara</span></div></li>
+          <div class="card"><h3>Pre-launch readiness</h3><p>Spacecraft, ground segment and procedures made ready for launch day.</p><span class="tag">Digantara</span></div></li>
         <li class="step" style="--i:6"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-25 12 12)"/><circle cx="20.2" cy="8.2" r="1.6" fill="currentColor"/></svg></div>
-          <div class="card"><h3>LEOP</h3><p>Initial acquisition, early spacecraft health checks and commissioning preparation.</p><span class="tag hl">SCOT-2</span></div></li>
+          <div class="card"><h3>LEOP</h3><p>The first days in orbit: first contact, health checks, then commissioning.</p><span class="tag hl">SCOT-2</span></div></li>
         <li class="step now" style="--i:7"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 13.5a7 7 0 0 0 9.9 0L4.5 3.6a7 7 0 0 0 0 9.9z"/><path d="M9.5 8.5 14 4M11.5 4H14v2.5"/><path d="M7.5 16 6 21h8l-1.5-4"/><path d="M17 8a4 4 0 0 1 0 5M19.5 6a7 7 0 0 1 0 9"/></svg></div>
-          <div class="card"><h3>Routine operations</h3><p>In-orbit health monitoring, command uplink plans, SOO, telemetry analysis and anomaly resolution.</p><div class="tags"><span class="tag hl">Azista 2+&nbsp;yrs</span><span class="tag live"><span class="pulse o"></span><span>Digantara 1+&nbsp;yr</span></span></div></div></li>
+          <div class="card"><h3>Routine operations</h3><p>Every pass, every day: health, command plans, telemetry and anomalies.</p><div class="tags"><span class="tag hl">Azista · 2+&nbsp;yrs</span><span class="tag live"><span class="pulse o"></span><span>Digantara · now</span></span></div></div></li>
       </ol>
       </div>
     </div>
@@ -666,7 +661,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 
 <section class="section" id="experience">
   <div class="wrap exp-top reveal">
-      <span class="kicker roll"><span class="kr-k">Experience</span><span class="kr-win" aria-hidden="true"><span class="kr-track"><span style="--c:#38e1ff">Azista · 2 yrs 4 mos</span><span class="now" style="--c:#ff7a45">Digantara · since Jan 2026</span><span style="--c:#3ee6a0">3+ yrs in mission ops</span><span style="--c:#f472b6">LEOP: SCOT-2</span><span style="--c:#a78bfa">CDR · EM · FM testing</span><span style="--c:#5b8cff">In-orbit LEO operations</span><span style="--c:#ffcf6b">24/7 anomaly support</span></span></span></span>
+      <span class="kicker roll">Experience</span>
   </div>
   <div class="wrap exp">
     <div class="exp-side reveal">
@@ -694,7 +689,6 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
           <li>Prepare <b>Sequences of Operations (SOO)</b> with command timelines, and write command plans and operations procedures.</li>
           <li>Monitor spacecraft health and performance in orbit, and work through anomalies with the mission operations and ground systems teams.</li>
         </ul>
-        <div class="pills"><span class="tag hl">SCOT-2 LEOP</span><span class="tag">CDR</span><span class="tag">EM / FM testing</span><span class="tag">FlatSat</span><span class="tag">CONOPS</span><span class="tag">SOO</span></div>
       </article>
       <article class="job card spot reveal">
         <span class="dot"></span>
@@ -712,7 +706,6 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
           <li>Worked with the other engineering teams to identify and resolve <b>anomalies</b>.</li>
           <li>Supported <b>24/7 ground operations</b>, including on-call anomaly response.</li>
         </ul>
-        <div class="pills"><span class="tag hl">In-orbit LEO ops</span><span class="tag">Command planning</span><span class="tag">SOPS</span><span class="tag">Telemetry analysis</span><span class="tag">24/7 on-call</span><span class="tag">Automation</span></div>
       </article>
     </div>
   </div>
@@ -721,7 +714,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 <section class="section" id="systems">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker roll"><span class="kr-k">Spacecraft systems</span><span class="kr-win" aria-hidden="true"><span class="kr-track"><span style="--c:#38e1ff">CDH / OBC</span><span style="--c:#ffcf6b">EPS</span><span style="--c:#a78bfa">ADCS</span><span style="--c:#5b8cff">COMMS</span><span style="--c:#94a3b8">GNSS</span><span style="--c:#ff7a45">Thermal</span><span style="--c:#f472b6">Payload</span><span style="--c:#3ee6a0">Ground segment</span></span></span></span>
+      <span class="kicker roll">Spacecraft systems</span>
       <h2>Inside the spacecraft, <span class="grad-text">system by system</span></h2>
       <p class="lede">Operating a satellite means knowing what each subsystem does and how they depend on each other. Select a subsystem to see its job, its interfaces, the telemetry that matters and how it is tested. Each one is marked as hands-on or still learning.</p>
     </div>
@@ -778,7 +771,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
         <div class="se-col card">
           <span class="tag live"><span class="pulse o"></span>In practice</span>
           <ul>
-            <li><b>Design reviews</b><span>Mission operations inputs on spacecraft and ground segment design at the SCOT CDR.</span></li>
+            <li><b>Design reviews</b><span>Operations inputs at the SCOT CDR.</span></li>
             <li><b>Verification and validation</b><span>EM and FM testing, FlatSat command runs and regression tests.</span></li>
             <li><b>Test and operational procedures</b><span>Written, validated and kept current before they are used.</span></li>
             <li><b>Anomaly investigation</b><span>Identifying and resolving anomalies with operations and ground systems teams.</span></li>
@@ -803,9 +796,9 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 <section class="section" id="toolkit">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker roll"><span class="kr-k">Toolkit</span><span class="kr-win" aria-hidden="true"><span class="kr-track"><span style="--c:#a78bfa">STK · GMAT · Gpredict</span><span style="--c:#3ee6a0">Yamcs</span><span style="--c:#ffcf6b">Skyfield · Orekit</span><span style="--c:#5b8cff">CCSDS TM/TC</span><span style="--c:#f472b6">UHF / S / X-band</span><span style="--c:#ffcf6b">Python · C</span></span></span></span>
-      <h2>Orbit analysis, ground links <span class="grad-text">and the spacecraft</span></h2>
-      <p class="lede">The software I use to predict passes and plan around the orbit, and the spacecraft and ground segment knowledge behind every pass.</p>
+      <span class="kicker roll">Toolkit</span>
+      <h2>Orbit analysis, ground links <span class="grad-text">and code</span></h2>
+      <p class="lede">The software I use to predict passes and plan around the orbit, the ground links behind every pass, and the code I write to automate telemetry work.</p>
     </div>
     <div class="bento">
       <article class="bx bx-a card spot reveal">
@@ -889,38 +882,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
         <ul class="chips"><li>CCSDS telemetry</li><li>CCSDS telecommand</li><li>SLE protocols</li><li>Mission Control Center</li><li>Yamcs</li></ul>
       </article>
 
-      <article class="bx card spot reveal" style="--d:.12s">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
-        <h3>Mission operations</h3>
-        <ul class="chips"><li>FlatSat testing</li><li>Command sequence validation</li><li>EM and FM testing</li><li>CDR support</li><li>Pre-launch</li><li>LEOP</li><li>Commissioning prep</li><li>CONOPS</li><li>SOO</li><li>Command planning</li><li>Anomaly resolution</li></ul>
-      </article>
-
-      <article class="bx card spot reveal" style="--d:.16s">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="8" width="6" height="8" rx="1"/><rect x="2" y="9.5" width="5" height="5"/><rect x="17" y="9.5" width="5" height="5"/><path d="M7 12h2M15 12h2M12 8V5"/></svg></div>
-        <h3>Spacecraft subsystems</h3>
-        <div class="rows">
-          <div><b>CDH</b><span>On-board computer</span></div>
-          <div><b>EPS</b><span>Solar panels, batteries, PCU</span></div>
-          <div><b>COMMS</b><span>GPS and band antennas</span></div>
-          <div><b>ADCS</b><span>Actuators and sensors</span></div>
-          <div><b>TCS</b><span>Heaters</span></div>
-          <div><b>PL</b><span>Payload</span></div>
-        </div>
-        <a class="more" href="#systems">Explore the spacecraft <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-
-      <article class="bx bx-e card spot reveal" style="--d:.08s">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></div>
-        <h3>Programming and automation</h3>
-        <div class="tools">
-          <div><b>Python</b><span>Automation tools for telemetry and satellite health data; object-oriented design.</span></div>
-          <div><b>C</b><span>Pointers, dynamic memory, structures and unions, preprocessor directives.</span></div>
-          <div><b>GitLab</b><span>Documentation, repositories, issues, merge requests, tags and labels.</span></div>
-          <div><b>Tkinter</b><span>GUI tools for operations, such as a telemetry monitor.</span></div>
-        </div>
-      </article>
-
-      <article class="bx bx-f card spot reveal" style="--d:.12s">
+      <article class="bx bx-f card spot reveal" style="--d:.08s">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13v8M8 21h8"/><path d="M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M6.3 4.3a8 8 0 0 0 0 11.4M17.7 4.3a8 8 0 0 1 0 11.4"/></svg></div>
         <h3>RF bands, interfaces and systems</h3>
         <div class="bands mono" aria-label="Antenna bands: UHF around 0.4 gigahertz, S-band 2 to 4 gigahertz, X-band 8 to 12 gigahertz">
@@ -932,6 +894,17 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
         </div>
         <ul class="chips"><li>I2C</li><li>SPI</li><li>UART</li><li>Linux (Ubuntu)</li><li>Windows</li></ul>
       </article>
+
+      <article class="bx bx-e card spot reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></div>
+        <h3>Programming and automation</h3>
+        <div class="tools">
+          <div><b>Python</b><span>Automation tools for telemetry and satellite health data; object-oriented design.</span></div>
+          <div><b>C</b><span>Pointers, dynamic memory, structures and unions, preprocessor directives.</span></div>
+          <div><b>GitLab</b><span>Documentation, repositories, issues, merge requests, tags and labels.</span></div>
+          <div><b>Tkinter</b><span>GUI tools for operations, such as a telemetry monitor.</span></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -939,21 +912,14 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 <section class="section" id="projects">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker roll"><span class="kr-k">Projects</span><span class="kr-win" aria-hidden="true"><span class="kr-track"><span style="--c:#ffcf6b">Eclipse tracker</span><span style="--c:#38e1ff">Telemetry GUI</span><span style="--c:#3ee6a0">Command validation</span><span style="--c:#a78bfa">Orbit analysis</span><span style="--c:#ff7a45">B.Tech: Verilog · C</span></span></span></span>
+      <span class="kicker roll">Projects</span>
       <h2>Tools for <span class="grad-text">flying spacecraft</span></h2>
       <p class="lede">Engineering tools I build and use around operations, then the digital design and embedded projects from my B.Tech.</p>
     </div>
     <div class="works">
       <div class="reveal">
         <article class="proj card spot">
-          <div class="art"><svg viewBox="0 0 240 92" aria-hidden="true">
-            <circle class="fr" cx="22" cy="46" r="9"/>
-            <path class="r" pathLength="1" d="M36 46H58M34 34l16 6M34 58l16-6"/>
-            <path class="k" pathLength="1" d="M120 26L232 36M120 66L232 56"/>
-            <circle class="k" pathLength="1" cx="120" cy="46" r="20"/>
-            <ellipse class="k" pathLength="1" cx="120" cy="46" rx="62" ry="22"/>
-            <circle class="f" cx="178" cy="54" r="3.6"/><circle class="fr" cx="64" cy="38" r="3.6"/>
-          </svg></div>
+          <a class="art shot" href="images/tool-eclipse.webp" data-cap="Auto eclipse tracker: illustration with simulated data"><img src="images/tool-eclipse.webp" alt="Illustration of the eclipse tracker with simulated data: the satellite's ground track on a world map, coloured by sunlight and eclipse, a countdown to the next eclipse entry and a table of upcoming eclipses" width="1440" height="900" loading="lazy" decoding="async"><span class="shot-cap"><span>Illustration · simulated data</span><span>View full size</span></span></a>
           <div class="pbody">
             <h3>Auto eclipse tracker</h3>
             <div class="pmeta"><span>Python</span><span>Skyfield</span><span>TLE</span><span>Orbital mechanics</span></div>
@@ -968,14 +934,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
       </div>
       <div class="reveal" style="--d:.08s">
         <article class="proj card spot">
-          <div class="art"><svg viewBox="0 0 240 92" aria-hidden="true">
-            <rect class="k" pathLength="1" x="52" y="8" width="136" height="76" rx="6"/>
-            <path class="k" pathLength="1" d="M52 22H188"/>
-            <circle class="fr" cx="62" cy="15" r="2.6"/><circle class="f" cx="71" cy="15" r="2.6"/>
-            <path class="k" pathLength="1" d="M62 34H96M62 44H88M62 54H100"/>
-            <path class="r" pathLength="1" d="M110 72L126 58L140 64L156 42L170 50L180 36"/>
-            <path class="k" pathLength="1" d="M8 30H40M8 46H40M8 62H40M200 46H232"/>
-          </svg></div>
+          <a class="art shot" href="images/tool-telemetry.webp" data-cap="Satellite telemetry monitoring GUI: illustration with simulated data"><img src="images/tool-telemetry.webp" alt="Illustration of the telemetry monitoring GUI with simulated data: decoded parameters with their values, limits and status, one warning, and a battery voltage trend through an eclipse" width="1440" height="900" loading="lazy" decoding="async"><span class="shot-cap"><span>Illustration · simulated data</span><span>View full size</span></span></a>
           <div class="pbody">
             <h3>Satellite telemetry monitoring GUI</h3>
             <div class="pmeta"><span>Python</span><span>Tkinter</span><span>Binary data processing</span></div>
@@ -990,15 +949,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
       </div>
       <div class="reveal">
         <article class="proj card spot">
-          <div class="art"><svg viewBox="0 0 240 92" aria-hidden="true">
-            <ellipse class="k" pathLength="1" cx="36" cy="18" rx="22" ry="7"/>
-            <path class="k" pathLength="1" d="M14 18V74A22 7 0 0 0 58 74V18M14 46A22 7 0 0 0 58 46"/>
-            <path class="r" pathLength="1" d="M66 46H92M84 39l8 7-8 7"/>
-            <rect class="k" pathLength="1" x="100" y="12" width="70" height="68" rx="6"/>
-            <path class="k" pathLength="1" d="M110 30l4 4 8-9M110 48l4 4 8-9M110 66l4 4 8-9M130 30H160M130 48H160M130 66H152"/>
-            <path class="r" pathLength="1" d="M178 46H204M196 39l8 7-8 7"/>
-            <circle class="fr" cx="220" cy="46" r="6"/>
-          </svg></div>
+          <a class="art shot" href="images/tool-commands.webp" data-cap="Satellite command sequence validation: illustration with simulated data"><img src="images/tool-commands.webp" alt="Illustration of the command sequence validation tool with simulated data: nine commands run on the FlatSat, each acknowledged, executed and checked in telemetry, and the sequence marked ready for uplink" width="1440" height="900" loading="lazy" decoding="async"><span class="shot-cap"><span>Illustration · simulated data</span><span>View full size</span></span></a>
           <div class="pbody">
             <h3>Satellite command sequence validation</h3>
             <div class="pmeta"><span>Mission Control System</span><span>FlatSat</span><span>Command sequences</span></div>
@@ -1013,14 +964,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
       </div>
       <div class="reveal" style="--d:.08s">
         <article class="proj card spot">
-          <div class="art"><svg viewBox="0 0 240 92" aria-hidden="true">
-            <path class="k" pathLength="1" d="M14 84H226"/>
-            <path class="k" pathLength="1" d="M114 84l5-12h4l5 12"/>
-            <path class="k" pathLength="1" d="M106 70a16 16 0 0 0 27-12z"/>
-            <path class="r" pathLength="1" d="M34 82Q120 -18 206 82"/>
-            <circle class="fr" cx="120" cy="32" r="4"/>
-            <path class="k" pathLength="1" d="M52 62l-8 6M188 62l8 6"/>
-          </svg></div>
+          <a class="art shot" href="images/tool-passes.webp" data-cap="Orbital analysis and mission tools: illustration with simulated data"><img src="images/tool-passes.webp" alt="Illustration of an orbit analysis plot with simulated data: passes over the Bengaluru ground station on a sky plot, a table of AOS and LOS times, elevation over time, and a 24-hour timeline of passes and eclipses" width="1440" height="900" loading="lazy" decoding="async"><span class="shot-cap"><span>Illustration · simulated data</span><span>View full size</span></span></a>
           <div class="pbody">
             <h3>Orbital analysis and mission tools</h3>
             <div class="pmeta"><span>STK</span><span>GMAT</span><span>Skyfield</span><span>Orekit</span></div>
@@ -1127,7 +1071,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 <section class="section" id="education">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker roll"><span class="kr-k">Education</span><span class="kr-win" aria-hidden="true"><span class="kr-track"><span style="--c:#38e1ff">B.Tech ECE · IIIT RGUKT</span><span style="--c:#5b8cff">2019 – 2023</span><span style="--c:#3ee6a0">CGPA 8.2</span><span style="--c:#ffcf6b">PUC (MPC) · CGPA 7.8</span><span style="--c:#a78bfa">STK Level-1 certified</span><span style="--c:#ff7a45">VLSI digital design · Sure Trust</span><span style="--c:#f472b6">Python 101 · Cognitive Class</span></span></span></span>
+      <span class="kicker roll">Education</span>
       <h2>Electronics and communication <span class="grad-text">at IIIT RGUKT</span></h2>
     </div>
     <div class="edu">
@@ -1150,7 +1094,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 <section class="section" id="contact">
   <div class="wrap">
     <div class="contact-card reveal">
-      <span class="kicker roll"><span class="kr-k">Contact</span><span class="kr-win" aria-hidden="true"><span class="kr-track"><span class="lc" style="--c:#38e1ff">orsuvenkatakrishnaiah2@gmail.com</span><span style="--c:#3ee6a0">+91 63049 68047</span><span style="--c:#ff7a45">India</span><span style="--c:#5b8cff">LinkedIn · GitHub</span></span></span></span>
+      <span class="kicker roll">Contact</span>
       <h2>The next mission starts <span class="grad-text">with a connection</span></h2>
       <p class="lede">Satellite operations, mission planning or ground segment work: email is the fastest way to reach me.</p>
       <div class="mailrow">
@@ -1171,7 +1115,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
         <label>Message<textarea name="msg" rows="4" required></textarea></label>
         <div class="cf-foot">
           <button class="btn btn-grad" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>Send message</button>
-          <small>Opens your email app with the message ready to send.</small>
+          <small id="cf-help" aria-live="polite">Opens your email app with the message ready to send.</small>
         </div>
       </form>
       <p class="closing">Curious about space. Driven by engineering. Focused on systems.</p>
@@ -1187,6 +1131,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>
+<dialog class="lb" id="lb" aria-label="Tool illustration"><div class="lb-bar"><p class="lb-cap" id="lb-cap"></p><button class="lb-x" type="button">Close ✕</button></div></dialog>
 <div class="toast" id="toast" role="status"><span class="pulse"></span><span id="toast-t">Email copied</span></div>
 
 <script>
@@ -1198,7 +1143,8 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 
   /* the background: calm stars; for the whole page the launch tower and rocket in the bottom-left corner
      (it launches every 10-18 s) and the ground station in the bottom-right, its two dishes slowly turning;
-     at the end of the page the ground rises in with the footer */
+     at the end of the page the ground rises in with the footer. On phones the rocket and the dishes only
+     show there, on that ground, so they never sit behind buttons */
   safe('universe', () => {
     const cvs = document.getElementById('stars'), g = cvs.getContext('2d');
     const R = Math.random;
@@ -1307,11 +1253,13 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 
     function emit(o) { parts.push(o); if (parts.length > (small ? 280 : 460)) parts.shift(); }
 
-    function updateRocket(dt, padX, padY, L) {
+    function updateRocket(dt, padX, padY, L, padOn) {
       const acc = .05 * H + 40;
       rk.timer -= dt;
       if (rk.state === 'pad') {
         rk.alpha = Math.min(1, rk.alpha + dt * .8);
+        // on phones the pad can be out of sight: hold the countdown until it is back in view
+        if (!padOn) rk.timer = Math.max(rk.timer, 1.5);
         if (rk.timer <= 0) { rk.state = 'ignite'; rk.timer = 1.2; }
       } else if (rk.state === 'ignite') {
         for (let i = 0; i < dt * 45; i++) emit({ x: padX + (R() - .5) * 16 * S, y: padY - 2, vx: (R() < .5 ? -1 : 1) * (25 + R() * 95) * S, vy: -(4 + R() * 18) * S, r: 5 * S, gr: (14 + R() * 8) * S, life: 2 + R() * 1.2, age: 0, k: 0, m: .2 });
@@ -1369,12 +1317,13 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
       // the full ground only shows at the end of the page: it scrolls in with the footer
       const B0 = H - 170 * S * .34, B = B0 + Math.max(0, maxS - sy), L = 66 * S;
       const padX = Math.max(small ? 14 : 26, W * .03) + 14 * S, towerX = padX + 12 * S;
-      // the launch complex stays in the bottom-left corner for the whole page, on every screen size
-      const PB = B0;
+      // the launch complex (bottom-left) and the ground station (bottom-right) stay in the corners for the whole
+      // page; on phones they would sit behind buttons and cards, so there they stand on the ground at the end
+      const PB = small ? B : B0, padOn = PB - 150 * S < H;
       // smoke and the falling stage move with the launch pad, like the rocket does
       const dP = padPrev === null ? 0 : PB - padPrev; padPrev = PB;
       if (dP) { for (const q of parts) q.y += dP; if (debris) debris.y += dP; if (flash) flash.y += dP; }
-      if (!RM && dt) updateRocket(dt, padX, PB, L);
+      if (!RM && dt) updateRocket(dt, padX, PB, L, padOn);
 
       g.clearRect(0, 0, W, H);
       drawStars(time, sy);
@@ -1395,19 +1344,20 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
         g.stroke();
       }
 
-      if (B > B0 + 1) {
+      if (!small && B > B0 + 1) {
         drawMound(padX, PB);
         // the same hill, mirrored, under the ground station in the bottom-right corner
         g.save(); g.translate(W, 0); g.scale(-1, 1); drawMound(padX + 10 * S, PB); g.restore();
       }
-      // the ground station stays in the bottom-right corner for the whole page; its two dishes sweep slowly
-      // across the sky, out of step with each other
-      const sw = time * .3;
-      drawDish(W - padX - 32 * S, PB, S, -Math.PI / 2 - .95 * Math.sin(sw), true);
-      drawDish(W - padX + 18 * S, PB, .72 * S, -Math.PI / 2 - .95 * Math.sin(sw + 2.2), true);
-      cone(padX - 28 * S, PB, padX, PB - 90 * S, .22);
-      cone(towerX + 30 * S, PB, padX + 4 * S, PB - 100 * S, .2);
-      drawTower(towerX, PB, padX, time);
+      if (padOn) {
+        // the ground station's two dishes sweep slowly across the sky, out of step with each other
+        const sw = time * .3;
+        drawDish(W - padX - 32 * S, PB, S, -Math.PI / 2 - .95 * Math.sin(sw), true);
+        drawDish(W - padX + 18 * S, PB, .72 * S, -Math.PI / 2 - .95 * Math.sin(sw + 2.2), true);
+        cone(padX - 28 * S, PB, padX, PB - 90 * S, .22);
+        cone(towerX + 30 * S, PB, padX + 4 * S, PB - 100 * S, .2);
+        drawTower(towerX, PB, padX, time);
+      }
 
       drawParts();
       if (debris) drawRocket(debris.x, debris.y, debris.th, L, 'lower', 0, Math.max(0, 1 - debris.age / 4));
@@ -1418,7 +1368,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
       let gi = 0;
       if (rk.state === 'ignite') gi = .55; else if (rk.state === 'flight') gi = Math.max(0, .9 - rk.h / (H * .5));
       g.globalCompositeOperation = 'lighter';
-      if (gi > 0) { const lg2 = g.createRadialGradient(padX, PB - 6 * S, 0, padX, PB - 6 * S, 150 * S); lg2.addColorStop(0, 'rgba(255,140,70,' + (.35 * gi).toFixed(3) + ')'); lg2.addColorStop(1, 'rgba(255,120,60,0)'); g.fillStyle = lg2; g.fillRect(padX - 150 * S, PB - 156 * S, 300 * S, 300 * S); }
+      if (gi > 0 && padOn) { const lg2 = g.createRadialGradient(padX, PB - 6 * S, 0, padX, PB - 6 * S, 150 * S); lg2.addColorStop(0, 'rgba(255,140,70,' + (.35 * gi).toFixed(3) + ')'); lg2.addColorStop(1, 'rgba(255,120,60,0)'); g.fillStyle = lg2; g.fillRect(padX - 150 * S, PB - 156 * S, 300 * S, 300 * S); }
       if (flash) { const fr = 30 * S * (1 + flash.age * 4), fa = 1 - flash.age / .45; const fg2 = g.createRadialGradient(flash.x, flash.y, 0, flash.x, flash.y, fr); fg2.addColorStop(0, 'rgba(255,240,210,' + (.9 * fa).toFixed(3) + ')'); fg2.addColorStop(1, 'rgba(255,160,90,0)'); g.fillStyle = fg2; g.beginPath(); g.arc(flash.x, flash.y, fr, 0, TAU); g.fill(); }
       g.globalCompositeOperation = 'source-over';
     }
@@ -1942,9 +1892,12 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
     f.addEventListener('submit', e => {
       e.preventDefault();
       if (!f.reportValidity()) return;
-      const subject = 'Portfolio: message from ' + val('name');
+      const to = 'orsuvenkatakrishnaiah2@gmail.com', subject = 'Portfolio: message from ' + val('name');
       const body = val('msg') + '\n\n' + val('name') + '\n' + val('email');
-      location.href = 'mailto:orsuvenkatakrishnaiah2@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      /* many PCs have no email app, so the mailto link opens nothing: offer Gmail in the browser as well */
+      const help = document.getElementById('cf-help');
+      if (help) help.innerHTML = 'No email app opened? <a target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=' + to + '&amp;su=' + encodeURIComponent(subject) + '&amp;body=' + encodeURIComponent(body) + '">Send it with Gmail</a> or write to ' + to + '.';
+      location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     });
   });
   safe('count', () => {
@@ -1982,22 +1935,13 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
     addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; if (!init) { x = tx; y = ty; init = true; } if (!moving) { moving = true; requestAnimationFrame(mv); } }, { passive: true });
   });
 
-  /* marquee rows loop seamlessly */
+  /* the top strip loops seamlessly, slowly enough to read (~30 px/s) */
   safe('marquee', () => {
-    document.querySelectorAll('.mrow,.tk-track,.ls-track').forEach(r => { r.innerHTML += r.innerHTML; });
-    // section-label pills run the full width: repeat their items until one copy fills the pill, then double it
-    // for a seamless loop, all at one reading speed (~38 px/s)
-    const pills = [...document.querySelectorAll('.kr-track')].map(r => ({ r, base: r.innerHTML }));
-    const fill = () => pills.forEach(({ r, base }) => {
-      r.innerHTML = base;
-      if (!RM) for (let n = 0, w = r.parentElement.clientWidth; r.offsetWidth < w + 40 && n < 16; n++) r.innerHTML += base;
-      r.innerHTML += r.innerHTML;
-      r.style.animationDuration = Math.max(10, r.offsetWidth / 2 / 38).toFixed(1) + 's';
-    });
-    fill();
-    if (document.fonts) document.fonts.ready.then(fill);
-    let vw = innerWidth, wait = 0;
-    addEventListener('resize', () => { if (innerWidth === vw) return; vw = innerWidth; clearTimeout(wait); wait = setTimeout(fill, 250); });
+    const tk = document.querySelector('.tk-track'); if (!tk) return;
+    tk.innerHTML += tk.innerHTML;
+    const speed = () => { tk.style.animationDuration = Math.max(40, tk.offsetWidth / 2 / 30).toFixed(1) + 's'; };
+    speed();
+    if (document.fonts) document.fonts.ready.then(speed);
   });
 
   /* mission lifecycle: the eight stage cards slide past in a loop (hover or focus pauses it) */
@@ -2007,6 +1951,22 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
     const speed = () => { tr.style.animationDuration = Math.max(30, tr.offsetWidth / 2 / 42).toFixed(1) + 's'; };
     speed(); addEventListener('resize', speed);
     tr.parentElement.classList.add('run'); tr.classList.add('go');
+  });
+
+  /* project pictures open large in a dialog; on phones (and without JavaScript) the link opens the picture by
+     itself, where it can be pinch-zoomed */
+  safe('lightbox', () => {
+    const dlg = document.getElementById('lb'); if (!dlg || typeof dlg.showModal !== 'function') return;
+    const cap = document.getElementById('lb-cap'); let img = null;
+    const phone = matchMedia('(max-width: 700px)');
+    document.querySelectorAll('a.shot').forEach(a => a.addEventListener('click', e => {
+      if (phone.matches) return;
+      e.preventDefault();
+      if (!img) { img = document.createElement('img'); dlg.prepend(img); }
+      img.src = a.getAttribute('href'); img.alt = a.querySelector('img').alt; cap.textContent = a.dataset.cap || '';
+      dlg.showModal();
+    }));
+    dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.lb-x')) dlg.close(); });
   });
 
   /* eclipse diagram: a LEO orbit around a sunlit Earth. Sunlight comes from the left, so the shadow is the
