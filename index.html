@@ -785,7 +785,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
     <div class="sec-head reveal" data-n="03">
       <span class="kicker roll"><span class="kn">03</span>Spacecraft systems</span>
       <h2>Spacecraft <span class="grad-text">subsystems</span></h2>
-      <p class="lede">Operating a satellite means knowing what each subsystem does and how they depend on each other. Select a subsystem to see its job, its interfaces, the telemetry that matters and how it is tested. Each one is marked as hands-on or still learning.</p>
+      <p class="lede">Operating a satellite means knowing what each subsystem does and how they depend on each other. Select a subsystem to see its job, its interfaces, the telemetry that matters and how it is tested.</p>
     </div>
     <div class="sys reveal">
       <div class="sys-map">
@@ -879,16 +879,14 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
         <button class="sn big" type="button" data-k="obc" aria-pressed="true" style="left:18.3%;top:61.7%">CDH / OBC</button>
         <button class="sn" type="button" data-k="eps" aria-pressed="false" style="left:15%;top:27.2%">EPS</button>
         <button class="sn" type="button" data-k="adcs" aria-pressed="false" style="left:25%;top:16.6%">ADCS</button>
-        <button class="sn learn" type="button" data-k="gnss" aria-pressed="false" style="left:45%;top:7.2%">GNSS</button>
+        <button class="sn" type="button" data-k="gnss" aria-pressed="false" style="left:45%;top:7.2%">GNSS</button>
         <button class="sn" type="button" data-k="comms" aria-pressed="false" style="left:31%;top:74.9%">COMMS</button>
         <button class="sn" type="button" data-k="tcs" aria-pressed="false" style="left:79.7%;top:56%">THERMAL</button>
         <button class="sn" type="button" data-k="payload" aria-pressed="false" style="left:80%;top:11.1%">PAYLOAD</button>
         <button class="sn" type="button" data-k="ground" aria-pressed="false" style="left:84%;top:72.5%">GROUND</button>
-        <div class="sys-key" aria-hidden="true"><span><i></i>Hands-on</span><span><i class="l"></i>Learning</span><span><i class="p"></i>Power</span></div>
       </div>
       <div class="sys-panel card" id="sys-panel" aria-live="polite">
         <h3 id="sp-name">Command and Data Handling (CDH / OBC)</h3>
-        <span class="tag hl" id="sp-badge">Hands-on: testing and operations</span>
         <p class="sp-p" id="sp-purpose">Runs the flight software, executes and schedules commands, collects and stores telemetry, and manages modes and fault protection.</p>
         <dl>
           <div><dt>Key components</dt><dd id="sp-comp">On-board computer, mass memory, data buses (I2C, SPI, UART, CAN), real-time clock, watchdog.</dd></div>
@@ -1935,8 +1933,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
       const d = S[k]; if (!d) return;
       nodes.forEach(n => n.setAttribute('aria-pressed', n.dataset.k === k ? 'true' : 'false'));
       lines.forEach(l => l.classList.toggle('on', l.dataset.l.split(' ').includes(k)));
-      set('sp-name', d.n); set('sp-badge', d.b); set('sp-purpose', d.p); set('sp-comp', d.c); set('sp-if', d.i); set('sp-tm', d.t); set('sp-vv', d.v); set('sp-ops', d.o);
-      document.getElementById('sp-badge').className = d.learn ? 'tag learn' : 'tag hl';
+      set('sp-name', d.n); set('sp-purpose', d.p); set('sp-comp', d.c); set('sp-if', d.i); set('sp-tm', d.t); set('sp-vv', d.v); set('sp-ops', d.o);
     };
     nodes.forEach(n => n.addEventListener('click', () => pick(n.dataset.k)));
     pick('obc');
