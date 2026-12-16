@@ -796,31 +796,15 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
             <linearGradient id="tube" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d6776"/><stop offset=".35" stop-color="#d7dde6"/><stop offset="1" stop-color="#4a5361"/></linearGradient>
             <linearGradient id="cellsh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ec5ff" stop-opacity=".28"/><stop offset=".5" stop-color="#9ec5ff" stop-opacity="0"/><stop offset="1" stop-color="#9ec5ff" stop-opacity=".12"/></linearGradient>
             <pattern id="cells" width="10.5" height="10.5" patternUnits="userSpaceOnUse"><rect width="10.5" height="10.5" fill="#0b1f4d"/><rect x=".7" y=".7" width="9.1" height="9.1" fill="#163a86"/><path d="M5.25 .7V9.8" stroke="#2b56aa" stroke-width=".5"/></pattern>
-            <radialGradient id="sunG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d6"/><stop offset=".25" stop-color="#ffd36b" stop-opacity=".9"/><stop offset=".55" stop-color="#ff9a3c" stop-opacity=".25"/><stop offset="1" stop-color="#ff7a45" stop-opacity="0"/></radialGradient>
-            <linearGradient id="sunRay" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd98a" stop-opacity=".22"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></linearGradient>
-            <linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a8fe0"/><stop offset=".35" stop-color="#1b5aa8"/><stop offset="1" stop-color="#061a3c"/></linearGradient>
-            <clipPath id="earthClip"><path d="M0 470V430Q300 346 600 430V470Z"/></clipPath>
             <radialGradient id="beam" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#38e1ff" stop-opacity=".35"/><stop offset="1" stop-color="#38e1ff" stop-opacity="0"/></radialGradient>
           </defs>
           <g fill="#cfe0ff" opacity=".55"><circle cx="40" cy="40" r=".9"/><circle cx="118" cy="22" r=".7"/><circle cx="210" cy="64" r=".8"/><circle cx="420" cy="30" r=".9"/><circle cx="560" cy="58" r=".7"/><circle cx="530" cy="130" r=".8"/><circle cx="60" cy="320" r=".7"/><circle cx="560" cy="300" r=".9"/><circle cx="250" cy="330" r=".6"/><circle cx="400" cy="345" r=".8"/></g>
           <!-- Sun, Moon and the orbit -->
-          <polygon points="58,34 34,62 150,252 228,182" fill="url(#sunRay)"/>
-          <circle cx="44" cy="44" r="62" fill="url(#sunG)"/>
-          <circle cx="44" cy="44" r="15" fill="#fff4cc"/>
-          <circle cx="562" cy="30" r="10" fill="#d9dde6"/><circle cx="559" cy="27" r="2.4" fill="#b7bdc9"/><circle cx="566" cy="33" r="1.8" fill="#b7bdc9"/><circle cx="565" cy="25" r="1.2" fill="#b7bdc9"/>
+          <image href="images/sys-sun.webp" x="-20" y="-20" width="128" height="128"/>
+          <image href="images/sys-moon.webp" x="550" y="18" width="24" height="24"/>
           <path d="M-10 262Q300 112 610 262" fill="none" stroke="rgba(150,180,255,.28)" stroke-width="1.2" stroke-dasharray="3 6"/>
-          <!-- Earth: ocean, land, clouds, atmosphere -->
-          <path d="M0 470V430Q300 346 600 430V470Z" fill="url(#ocean)"/>
-          <g clip-path="url(#earthClip)">
-            <path d="M40 450q30-22 72-16t60 14q-20 16-70 18t-62-16z" fill="#3e7a48"/>
-            <path d="M210 410q34-14 70-6t34 18q-24 10-58 8t-46-20z" fill="#6f7a3c"/>
-            <path d="M380 440q40-20 92-12t56 18q-30 16-84 16t-64-22z" fill="#3e7a48"/>
-            <path d="M520 420q24-10 54-2t8 18q-26 6-50 0t-12-16z" fill="#7d6a3e"/>
-            <path d="M90 420q40-8 90 0M300 432q50-10 110 2M150 458q60-8 120 0M460 412q30-6 70 2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".35"/>
-            <path d="M0 470V430Q300 346 600 430V470Z" fill="url(#hz)" opacity=".45"/>
-          </g>
-          <path d="M0 430Q300 346 600 430" fill="none" stroke="rgba(120,200,255,.25)" stroke-width="7"/>
-          <path d="M0 430Q300 346 600 430" fill="none" stroke="rgba(150,215,255,.75)" stroke-width="1.5"/>
+          <!-- Earth from orbit over India: NASA Blue Marble rendered on a sphere (source/render_bodies.py) -->
+          <image href="images/sys-earth.webp" x="0" y="330" width="600" height="140" preserveAspectRatio="none"/>
 
           <!-- far solar wing (right), on a yoke from the side face -->
           <path class="pw" data-l="eps" d="M390 184H408"/>
@@ -1212,7 +1196,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
 <footer>
   <div class="foot">
     <span class="sky"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#0b1222" stroke="rgba(150,180,255,.25)"/><circle cx="32" cy="32" r="10" fill="url(#lg)"/><ellipse cx="32" cy="32" rx="23" ry="8.5" fill="none" stroke="url(#lg)" stroke-width="3" transform="rotate(-28 32 32)"/><circle cx="51.5" cy="21.5" r="4.5" fill="#ff7a45"/></svg>Orsu Venkata Krishnaiah</span>
-    <span>© <span id="yr">2026</span> Orsu Venkata Krishnaiah, India · <span style="white-space:nowrap">Earth imagery: <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/">NASA Blue Marble</a></span></span>
+    <span>© <span id="yr">2026</span> Orsu Venkata Krishnaiah, India · <span style="white-space:nowrap">Imagery: <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/">NASA Blue Marble</a>, NASA SDO and LRO</span></span>
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>
