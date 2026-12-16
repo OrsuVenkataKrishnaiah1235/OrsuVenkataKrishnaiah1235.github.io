@@ -653,7 +653,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
       </div>
       <div class="stats">
         <div class="stat"><b><span data-count="3">3</span>+</b><span>Years in satellite mission operations</span></div>
-        <div class="stat"><b>LEOP</b><span>Supported SCOT-2 through its first 30 days in orbit</span></div>
+        <div class="stat"><b>LEOP</b><span>Supported SCOT-2 for 30+ days, through commissioning to normal operations</span></div>
         <div class="stat"><b>24/7</b><span>Ground ops and on-call anomaly support</span></div>
       </div>
     </div>
@@ -750,7 +750,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
         </div>
         <ul class="bul">
           <li>Support mission planning and daily satellite operations on the <b>SCOT</b> project for Space Situational Awareness (SSA) and Space Domain Awareness (SDA) missions.</li>
-          <li>Supported <b>SCOT-2</b> through the first <b>30 days of LEOP (Launch and Early Orbit Phase)</b>: initial acquisition, health checks, commissioning preparation.</li>
+          <li>Supported <b>SCOT-2</b> through <b>30+ days of LEOP (Launch and Early Orbit Phase)</b>: initial acquisition, health checks, commissioning and the transition to normal operations.</li>
           <li>Gave mission operations inputs at the <b>Critical Design Review (CDR)</b> and develop the <b>Concept of Operations (CONOPS)</b>: mission phases, scenarios and spacecraft–ground interactions.</li>
           <li>Prepare <b>Sequences of Operations (SOO)</b>, command plans and procedures, keep <b>command sequences</b> in one structured database, and validate each one on the <b>FlatSat</b> through the Mission Control System before uplink.</li>
           <li>Carry out <b>Engineering Model (EM)</b> and <b>Flight Model (FM)</b> testing of spacecraft subsystems and procedures, and support spacecraft and ground segment readiness before launch.</li>
@@ -1981,7 +1981,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
   });
   safe('count', () => {
     if (RM) return;
-    const run = el => { const to = +el.dataset.count, t0 = performance.now(); const step = t => { const q = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - q, 3))); if (q < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+    const run = el => { const to = +el.dataset.count, t0 = performance.now(); const step = t => { const q = Math.max(0, Math.min(1, (t - t0) / 1400)); el.textContent = Math.round(to * (1 - Math.pow(1 - q, 3))); if (q < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
     const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { run(en.target); io.unobserve(en.target); } }), { threshold: .6 });
     document.querySelectorAll('[data-count]').forEach(el => io.observe(el));
   });
