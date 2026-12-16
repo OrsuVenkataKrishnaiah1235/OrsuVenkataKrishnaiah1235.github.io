@@ -750,13 +750,13 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
         </div>
         <ul class="bul">
           <li>Support mission planning and daily satellite operations on the <b>SCOT</b> project for Space Situational Awareness (SSA) and Space Domain Awareness (SDA) missions.</li>
-          <li>Supported <b>SCOT-2</b> through <b>LEOP (Launch and Early Orbit Phase)</b>: initial acquisition, early health checks and commissioning preparation.</li>
+          <li>Supported <b>SCOT-2</b> through <b>LEOP (Launch and Early Orbit Phase)</b>: initial acquisition, health checks, commissioning preparation.</li>
           <li>Gave mission operations inputs at the <b>Critical Design Review (CDR)</b> and develop the <b>Concept of Operations (CONOPS)</b>: mission phases, scenarios and spacecraft–ground interactions.</li>
           <li>Prepare <b>Sequences of Operations (SOO)</b>, command plans and procedures, keep <b>command sequences</b> in one structured database, and validate each one on the <b>FlatSat</b> through the Mission Control System before uplink.</li>
           <li>Carry out <b>Engineering Model (EM)</b> and <b>Flight Model (FM)</b> testing of spacecraft subsystems and procedures, and support spacecraft and ground segment readiness before launch.</li>
           <li>Developed the protocol for the <b>FlatSat emulator</b>.</li>
           <li>Built a Python <b>image reconstruction tool</b> for Engineering Model (EM) testing.</li>
-          <li>Monitor spacecraft health and performance in orbit, and work through anomalies with the mission operations and ground systems teams.</li>
+          <li>Monitor spacecraft health in orbit and work through anomalies with the operations and ground systems teams.</li>
           <li>Built a Python (Tkinter) <b>telemetry GUI</b> that decodes binary telemetry files and shows the latest values for quick health checks.</li>
         </ul>
       </article>
@@ -1071,7 +1071,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
             <ul>
               <li><b>Use case:</b> operations need passes, eclipses and close approaches worked out ahead of time.</li>
               <li>Works out passes (AOS and LOS) and visibility over the ground stations in STK and GMAT.</li>
-              <li>Predicts eclipse timing and checks conjunctions in STK, alongside my own Skyfield scripts.</li>
+              <li>Predicts eclipse timing and checks conjunctions in STK; for daily passes I also use my own Python ground pass predictor and automatic satellite tracker.</li>
             </ul>
             <details class="pdet"><summary>How it works</summary><dl>
               <div><dt>Objective</dt><dd>Grow a set of orbit analysis tools for mission support, from established tools to my own scripts.</dd></div>
