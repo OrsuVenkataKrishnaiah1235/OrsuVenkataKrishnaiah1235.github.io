@@ -737,9 +737,9 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
     <div class="exp-side reveal">
       <h2 style="margin-top:18px;font-size:clamp(36px,4.6vw,60px);font-weight:700;line-height:1.02;letter-spacing:-.035em">Work <span class="grad-text">experience</span></h2>
       <p class="lede">Over two years of in-orbit operations and procedures at Azista BST Aerospace, then the full mission lifecycle for the SCOT space situational awareness program at Digantara.</p>
-      <div class="bandbar" aria-hidden="true"><span class="a" id="seg-a" style="flex:28"></span><span class="d" id="seg-d" style="flex:12"></span></div>
-      <div class="legend mono"><span><b>Azista</b> <span id="dur-a">2 yrs 4 mos</span></span><span><b>Digantara</b> <span id="dur-d">1 yr</span></span></div>
-      <div class="total"><b id="dur-t">3 yrs 4 mos</b><span>in satellite operations</span></div>
+      <div class="bandbar" aria-hidden="true"><span class="a" id="seg-a" style="flex:28"></span><span class="d" id="seg-d" style="flex:11"></span></div>
+      <div class="legend mono"><span><b>Azista</b> <span id="dur-a">2 yrs 4 mos</span></span><span><b>Digantara</b> <span id="dur-d">11 mos</span></span></div>
+      <div class="total"><b id="dur-t">3 yrs 3 mos</b><span>in satellite operations</span></div>
     </div>
     <div class="exp-list">
       <article class="job card spot cur reveal">
@@ -751,12 +751,12 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
         <ul class="bul">
           <li>Support mission planning and daily satellite operations on the <b>SCOT</b> project for Space Situational Awareness (SSA) and Space Domain Awareness (SDA) missions.</li>
           <li>Supported <b>SCOT-2</b> through <b>30+ days of LEOP (Launch and Early Orbit Phase)</b>: initial acquisition, health checks, commissioning and the transition to normal operations.</li>
-          <li>Gave mission operations inputs at the <b>Critical Design Review (CDR)</b> and develop the <b>Concept of Operations (CONOPS)</b>: mission phases, scenarios and spacecraft–ground interactions.</li>
+          <li>Gave mission operations inputs at the <b>Critical Design Review (CDR)</b> and developed the <b>Concept of Operations (CONOPS)</b>: mission phases, scenarios and spacecraft–ground interactions.</li>
           <li>Prepare <b>Sequences of Operations (SOO)</b>, command plans and procedures, keep <b>command sequences</b> in one structured database, and validate each one on the <b>FlatSat</b> through the Mission Control System before uplink.</li>
           <li>Carry out <b>Engineering Model (EM)</b> and <b>Flight Model (FM)</b> testing of spacecraft subsystems and procedures, and support spacecraft and ground segment readiness before launch.</li>
-          <li>Developed the protocol for the <b>FlatSat emulator</b>.</li>
-          <li>Built a Python <b>image reconstruction tool</b> for Engineering Model (EM) testing.</li>
           <li>Monitor spacecraft health in orbit and work through anomalies with the operations and ground systems teams.</li>
+          <li>Developed the protocol for the <b>FlatSat emulator</b>.</li>
+          <li>Built a Python <b>image reconstruction tool</b> for EM testing.</li>
           <li>Built a Python (Tkinter) <b>telemetry GUI</b> that decodes binary telemetry files and shows the latest values for quick health checks.</li>
         </ul>
       </article>
@@ -775,7 +775,7 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
           <li>Built <b>Python and Excel tools</b> to automate telemetry and spacecraft health data processing.</li>
           <li>Built a Python (Skyfield) <b>eclipse tracker</b> that predicts eclipse entry and exit from the TLE for power and thermal planning.</li>
           <li>Built a <b>ground pass predictor</b> in Python and an <b>automatic satellite tracker</b>.</li>
-          <li>Worked with the other engineering teams to identify and resolve <b>anomalies</b>.</li>
+          <li>Worked with other engineering teams to identify and resolve <b>anomalies</b>.</li>
           <li>Supported <b>24/7 ground operations</b>, including on-call anomaly response.</li>
         </ul>
       </article>
@@ -1889,58 +1889,57 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
   });
   safe('systems', () => {
     const map = document.querySelector('.sys-map'); if (!map) return;
-    const HANDS = 'Hands-on: testing and operations';
     const S = {
-      obc: { n: 'Command and Data Handling (CDH / OBC)', b: HANDS,
+      obc: { n: 'Command and Data Handling (CDH / OBC)',
         p: "Runs the flight software, executes and schedules commands, collects and stores telemetry, and manages modes and fault protection (FDIR).",
         c: 'On-board computer, mass memory, data buses (I2C, SPI, UART, CAN), real-time clock, watchdog.',
         i: 'Every subsystem over the data buses; COMMS for telecommands in and telemetry out; EPS for power.',
         t: 'Operating mode, onboard time, reset and boot counters, memory use, command accept and reject counters.',
         v: 'FlatSat command runs, time-tagged sequence tests, reset and recovery checks.',
         o: 'Command sequences and time tags are planned in the SOO and checked on the ground before uplink.' },
-      eps: { n: 'Electrical Power System (EPS)', b: HANDS,
+      eps: { n: 'Electrical Power System (EPS)',
         p: 'Generates, stores, regulates and distributes power to every subsystem, through sunlight and eclipse.',
         c: 'Solar panels, battery, power conditioning unit (PCU), regulators, switchable power lines.',
         i: 'Powers every subsystem; reports to and is commanded by the OBC; supplies the heaters for thermal control.',
         t: 'Bus and battery voltage, battery current and temperature, state of charge, solar array currents, switch states.',
         v: 'Power budget checks, charge and discharge tests, power line switching tests on the EM and FM.',
         o: 'Eclipse times set the power budget for each orbit; loads are shed in safe mode.' },
-      adcs: { n: 'Attitude Determination and Control System (ADCS)', b: HANDS,
+      adcs: { n: 'Attitude Determination and Control System (ADCS)',
         p: 'Knows which way the spacecraft points and turns it: to the Sun for power, to the ground station for links, to the target for the payload.',
         c: 'Sun sensors, magnetometers, gyros and star tracker; reaction wheels and magnetorquers.',
         i: 'OBC for modes and commands, EPS for power, GNSS for time and position, the payload for pointing.',
         t: 'Attitude quaternion, body rates, wheel speeds, pointing error, ADCS mode.',
         v: 'Sensor and actuator polarity checks, mode transition tests.',
         o: 'Detumbling right after separation in LEOP, then mode changes and momentum management.' },
-      comms: { n: 'Communication System (COMMS)', b: HANDS,
+      comms: { n: 'Communication System (COMMS)',
         p: 'Carries telecommands up and telemetry and mission data down, in the minutes of each ground station pass.',
         c: 'UHF and S-band transceivers, X-band transmitter, antennas.',
         i: 'OBC for telemetry and telecommand frames, EPS for power, ground stations over the RF link.',
         t: 'Receiver lock, signal strength, transmit power, frame counters, transceiver temperature.',
         v: 'RF link tests and end-to-end telemetry and telecommand checks with the ground segment.',
         o: 'Passes follow the AOS and LOS windows; the band depends on what has to go up or come down.' },
-      gnss: { n: 'GNSS and navigation', b: 'Learning: conceptual knowledge', learn: true,
+      gnss: { n: 'GNSS and navigation',
         p: 'Gives the spacecraft its own position, velocity and precise time.',
         c: 'GNSS receiver and antenna.',
         i: 'OBC for time synchronisation, ADCS for orbit knowledge, the payload for time-tagging data.',
         t: 'Fix status, satellites tracked, position and velocity, time synchronisation.',
         v: 'Tests with a GNSS signal simulator.',
         o: 'Onboard time and orbit knowledge feed planning and data tagging.' },
-      tcs: { n: 'Thermal Control System (TCS)', b: HANDS,
+      tcs: { n: 'Thermal Control System (TCS)',
         p: 'Keeps every unit inside its temperature limits, through sunlight, eclipse and changing loads.',
         c: 'Heaters, thermistors, thermostats, multi-layer insulation (MLI), radiators.',
         i: 'EPS for heater power, OBC for heater control and temperature readings.',
         t: 'Unit temperatures, heater states and duty cycles.',
         v: 'Thermal vacuum (TVAC) testing, heater functional checks.',
         o: 'Cold cases in eclipse and in safe mode set the heater thresholds.' },
-      payload: { n: 'Payload system', b: HANDS,
+      payload: { n: 'Payload system',
         p: 'The instrument the mission exists for; the rest of the spacecraft is there to support it.',
         c: 'Instrument or sensor, payload electronics, onboard data storage.',
         i: 'OBC for commands and schedules, ADCS for pointing, EPS for power, COMMS for the data downlink.',
         t: 'Payload mode, temperatures, currents, data volume stored and downlinked.',
         v: 'Functional tests on the EM and FM.',
         o: 'Payload tasks are scheduled around pointing, power and downlink windows.' },
-      ground: { n: 'Ground segment', b: 'Hands-on: daily operations',
+      ground: { n: 'Ground segment',
         p: 'Plans, commands and monitors the spacecraft from Earth.',
         c: 'Ground stations and antennas, the Mission Control System, CCSDS and SLE links, flight dynamics tools such as STK and GMAT.',
         i: 'The spacecraft over the RF link through COMMS; operators, flight dynamics and the payload team.',
