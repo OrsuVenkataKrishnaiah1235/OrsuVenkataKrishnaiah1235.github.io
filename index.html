@@ -1003,9 +1003,12 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
           <div class="pbody">
             <h3>Auto eclipse tracker</h3>
             <div class="pmeta"><span>Python</span><span>Skyfield</span><span>TLE</span><span>Orbital mechanics</span></div>
-            <p>Tracks the satellite from its TLE and predicts when it enters and leaves Earth's shadow, with automated calculations and a live view.</p>
+            <ul>
+              <li><b>Use case:</b> power and thermal planning need the eclipse entry and exit times for every orbit.</li>
+              <li>Propagates the orbit from the latest TLE with Skyfield and predicts each eclipse entry and exit automatically.</li>
+              <li>Shows the spacecraft's position live, so the next eclipse can be seen before it starts.</li>
+            </ul>
             <details class="pdet"><summary>How it works</summary><dl>
-              <div><dt>Problem</dt><dd>Power and thermal planning need the eclipse entry and exit times for every orbit.</dd></div>
               <div><dt>Objective</dt><dd>Predict eclipses automatically from the latest TLE and show the spacecraft's position in real time.</dd></div>
               <div><dt>Workflow</dt><dd><div class="flow"><span>TLE input</span><i aria-hidden="true">→</i><span>Skyfield propagation</span><i aria-hidden="true">→</i><span>Eclipse entry / exit</span><i aria-hidden="true">→</i><span>Live tracking view</span></div></dd></div>
             </dl></details>
@@ -1018,9 +1021,12 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
           <div class="pbody">
             <h3>Satellite telemetry monitoring GUI</h3>
             <div class="pmeta"><span>Python</span><span>Tkinter</span><span>Binary data processing</span></div>
-            <p>A GUI tool that watches binary telemetry files at a set interval, decodes the parameters and shows the latest values.</p>
+            <ul>
+              <li><b>Use case:</b> raw telemetry arrives as binary files that cannot be read until they are decoded.</li>
+              <li>Watches the telemetry files at a set interval and decodes the parameters automatically.</li>
+              <li>Keeps the latest value of every parameter in one window for quick health checks.</li>
+            </ul>
             <details class="pdet"><summary>How it works</summary><dl>
-              <div><dt>Problem</dt><dd>Raw telemetry arrives as binary files that can't be read until they are decoded.</dd></div>
               <div><dt>Objective</dt><dd>Watch the files, decode the parameters and keep the latest values in one window.</dd></div>
               <div><dt>Workflow</dt><dd><div class="flow"><span>Binary TM file</span><i aria-hidden="true">→</i><span>Periodic check</span><i aria-hidden="true">→</i><span>Decode parameters</span><i aria-hidden="true">→</i><span>Updated GUI values</span></div></dd></div>
             </dl></details>
@@ -1033,9 +1039,12 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
           <div class="pbody">
             <h3>Satellite command sequence validation</h3>
             <div class="pmeta"><span>Mission Control System</span><span>FlatSat</span><span>Command sequences</span></div>
-            <p>A structured command sequence database and a ground validation workflow, so sequences are tested before they fly.</p>
+            <ul>
+              <li><b>Use case:</b> a wrong command sequence can put the spacecraft at risk, and in orbit there is no undo.</li>
+              <li>Keeps all command sequences in one structured database.</li>
+              <li>Runs each sequence on the FlatSat through the Mission Control System and checks its execution before it is cleared for uplink.</li>
+            </ul>
             <details class="pdet"><summary>How it works</summary><dl>
-              <div><dt>Problem</dt><dd>A wrong command sequence can put a spacecraft at risk, and in orbit there is no undo.</dd></div>
               <div><dt>Objective</dt><dd>Keep command sequences in one structured database and validate them on the ground before uplink.</dd></div>
               <div><dt>Workflow</dt><dd><div class="flow"><span>Command database</span><i aria-hidden="true">→</i><span>Sequence</span><i aria-hidden="true">→</i><span>FlatSat run via MCS</span><i aria-hidden="true">→</i><span>Execution verified</span><i aria-hidden="true">→</i><span>Ready for uplink</span></div></dd></div>
             </dl></details>
@@ -1048,9 +1057,12 @@ footer{padding:34px max(5vw,16px) clamp(130px,14.5vw,190px);border-top:1px solid
           <div class="pbody">
             <h3>Orbital analysis and mission tools</h3>
             <div class="pmeta"><span>STK</span><span>GMAT</span><span>Skyfield</span><span>Orekit (learning)</span></div>
-            <p>Orbit analysis for mission planning: passes, visibility, eclipses and conjunctions, worked out in STK and GMAT and in my own Skyfield scripts.</p>
+            <ul>
+              <li><b>Use case:</b> operations need passes, eclipses and close approaches worked out ahead of time.</li>
+              <li>Works out passes (AOS and LOS) and visibility over the ground stations in STK and GMAT.</li>
+              <li>Predicts eclipse timing and checks conjunctions in STK, alongside my own Skyfield scripts.</li>
+            </ul>
             <details class="pdet"><summary>How it works</summary><dl>
-              <div><dt>Problem</dt><dd>Operations need passes, eclipses and close approaches worked out ahead of time.</dd></div>
               <div><dt>Objective</dt><dd>Grow a set of orbit analysis tools for mission support, from established tools to my own scripts.</dd></div>
               <div><dt>Workflow</dt><dd><div class="flow"><span>Orbit (TLE / state)</span><i aria-hidden="true">→</i><span>Passes: AOS / LOS</span><i aria-hidden="true">→</i><span>Eclipses, conjunctions</span><i aria-hidden="true">→</i><span>Mission planning</span></div></dd></div>
             </dl></details>
